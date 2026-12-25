@@ -86,3 +86,10 @@ def test_trust_region_hard_case():
     B, g = np.diag([-2.0, 1.0, 3.0]), np.array([0.0, 1.0, 1.0])
     p, lam = trust_region_step(B, g, 5.0)
     assert lam == pytest.approx(2) and np.linalg.norm(p) == pytest.approx(5)
+
+
+def test_wolfe_is_not_fooled_by_a_lucky_last_bit():
+    # Every change of phi is below rounding noise, and phi seems to fall only far beyond the minimum at 1e-3.
+    phi0, slope = -30.0, -1e-16
+    a, _ = strong_wolfe(lambda t: phi0 + (-1e-14 if t > 0.05 else 1e-14), lambda t: slope * (1 - t / 1e-3), phi0, slope)
+    assert abs(slope * (1 - a / 1e-3)) <= 0.9 * abs(slope)

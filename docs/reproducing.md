@@ -23,7 +23,10 @@ times left out, with a tolerance of 1e-6 relative.
 
 What to expect: in our rebuild with another Python and NumPy all verdicts repeated, and all but 45 of 374,504 values. The exceptions
 were bounds of searches stopped by a time limit, a curve with differences of 1e-5, and three iteration counts. The full list is in
-`results/phase7/rebuild.md`. On another processor more iteration counts can move. Times always do.
+`results/phase7/rebuild.md`. Times always differ.
+
+On another type of processor more values move, because the last bits of matrix products differ. We repeated Phases 1 and 2 and
+experiment N3 on one: about 5 % of the stored values of Phases 1 and 2 changed, mostly evaluation counts, and no verdict did.
 
 Single experiments: `python experiments/phase3/run.py t1`. The names are listed at the end of each `run.py`.
 

@@ -3,23 +3,33 @@ on: [push, pull_request]
 jobs:
   test:
     strategy:
+      fail-fast: false          # let every system finish, so that one failure does not hide another
       matrix:
         os: [ubuntu-latest, windows-latest]
         python: ["3.12", "3.13"]
     runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: "1"
     defaults:
       run:
         shell: bash
     steps:
       # a folder with a space and non-ASCII letters, on purpose
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with: { path: "klasör ş ü" }
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "${{ matrix.python }}" }
       - run: pip install -e ".[dev]"
         working-directory: "klasör ş ü"
-      - run: python -m pytest -q
+      - name: processor type used by OpenBLAS
+        run: python -c "import numpy, scipy.linalg, threadpoolctl; print([(i['prefix'], i.get('architecture')) for i in threadpoolctl.threadpool_info()])"
+      - name: tests
         working-directory: "klasör ş ü"
+        run: |
+          python -m pytest -q --tb=short | tee tests.log || {
+            grep -E "^(FAILED|ERROR)" tests.log | cut -c1-300 | sed 's/^/::error::/'
+            exit 1
+          }
       # one quick phase from run to table, to test the rebuild on both systems
       - run: python experiments/phase4/run.py && python experiments/phase4/report_numbers.py && python experiments/phase4/figures.py
         working-directory: "klasör ş ü"

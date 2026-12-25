@@ -8,7 +8,7 @@ from .verify import VerificationReport, verify
 from .verify_bound import verify_bound
 from .verify_kkt import KKTReport, verify_infeasibility, verify_kkt
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 __all__ = ["Problem", "ProblemClass", "Reference", "Scaling", "Budget", "RunRecord", "Stop",
            "SOLVERS", "get_solver", "verify", "VerificationReport", "from_functions",
            "verify_kkt", "KKTReport", "verify_infeasibility", "truss_lower_bound", "verify_bound", "__version__"]

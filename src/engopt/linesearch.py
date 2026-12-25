@@ -30,21 +30,38 @@ def strong_wolfe(phi, dphi, phi0, dphi0, a0=1.0, c1=1e-4, c2=0.9, a_max=1e10, ma
     There the derivative form of the condition is used, dphi(a) <= (2 c1 - 1) dphi0, which is
     equivalent for a quadratic (Hager and Zhang's approximate Wolfe condition).
     """
+    args = (phi, dphi, phi0, dphi0, a0, c1, c2, a_max, max_eval)
+    try:
+        return _strong_wolfe(*args, slope_only=False)
+    except _BlindSearchFailed:
+        # A step can pass the Armijo test by a lucky last bit, although it lies far beyond the minimum.
+        # The bracket then excludes the minimum. Search again and trust only the slope.
+        return _strong_wolfe(*args, slope_only=True)
+
+
+class _BlindSearchFailed(LineSearchFailed):
+    """The search failed where every change of f is below its rounding noise."""
+
+
+def _strong_wolfe(phi, dphi, phi0, dphi0, a0, c1, c2, a_max, max_eval, slope_only):
     if not dphi0 < 0:
         raise LineSearchFailed("not a descent direction")
     noise = F_NOISE * max(1.0, abs(phi0))
     n = 0
 
+    def failed(message, a):
+        return (_BlindSearchFailed if -a * dphi0 < noise and not slope_only else LineSearchFailed)(message)
+
     def ev(a):
         nonlocal n
         n += 1
         if n > max_eval:
-            raise LineSearchFailed("too many trial steps")
+            raise failed("too many trial steps", a)
         v = phi(a)
         return (v, dphi(a)) if np.isfinite(v) else (np.inf, np.nan)
 
     def decrease(a, v, d):
-        return v <= phi0 + c1 * a * dphi0 or (v <= phi0 + noise and d <= (2 * c1 - 1) * dphi0)
+        return (v <= phi0 + c1 * a * dphi0 and not slope_only) or (v <= phi0 + noise and d <= (2 * c1 - 1) * dphi0)
 
     def zoom(lo, hi):
         while True:
@@ -62,7 +79,7 @@ def strong_wolfe(phi, dphi, phi0, dphi0, a0=1.0, c1=1e-4, c2=0.9, a_max=1e10, ma
             if not (min(al, ah) + 0.1 * abs(w) <= a <= max(al, ah) - 0.1 * abs(w)):
                 a = al + 0.5 * w                              # safeguard: stay inside
             if abs(w) <= 1e-16 * max(1.0, abs(al)):
-                raise LineSearchFailed("bracket shrank to rounding level")
+                raise failed("bracket shrank to rounding level", max(al, ah))
             v, d = ev(a)
             if not decrease(a, v, d) or v > vl + noise:
                 hi = (a, v, d)
