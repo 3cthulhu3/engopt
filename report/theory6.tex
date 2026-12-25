@@ -1,0 +1,64 @@
+\section{Integer choices, uncertain data, derivatives of solutions}
+\label{sec:theory6}
+
+\subsection{A truss from a catalogue is a linear program with binaries}
+Let bar $e$ take one of the areas $A_1<\dots<A_S$. With its elongation $v_e=(B^Tu)_e$ the bar force is $q_e=(E/L_e)\,a_ev_e$, a product of two unknowns. For a \emph{fixed} section it is linear. So introduce a binary $x_{es}$ for each bar and
+section and split the elongation into parts $v_{es}$:
+\begin{equation}
+\textstyle\sum_sx_{es}=1,\qquad v_e=\sum_sv_{es},\qquad \underline v_{es}x_{es}\le v_{es}\le\overline v_{es}x_{es},\qquad \sum_eB_e\sum_s\frac{EA_s}{L_e}v_{es}=f .
+\label{eq:cat}
+\end{equation}
+The mass $\rho\sum L_eA_sx_{es}$ is linear too. With binary $x$ the model is exact. Models of this kind are established for trusses \cite{shahabsafa2018,brutting2022}. Because the list of designs is finite, a completed tree search is a proof of global optimality, up to
+floating-point tolerances.
+
+\paragraph{The bounds decide everything.} Without integrality, \eqref{eq:cat} describes for each bar the convex hull of the points $(a,v,av)$ with $v$ in its interval. For a common interval this is the McCormick relaxation \cite{mccormick1976}. It is as wide as the
+interval $[\underline v,\overline v]$, and the stress and displacement limits leave that interval symmetric around zero: the relaxation does not even know which bars are in tension.
+
+\paragraph{Force space.} Equilibrium gives $q=q_0+Nr$ with the redundant forces $r$ (Section~\ref{sec:theory3}). If $r$ lies in a small box, every bar force lies in a small interval $[\underline q,\overline q]$, and then
+\[
+\underline v_{es}=\max\Bigl(-\overline v_e,\frac{L_e\underline q_e}{EA_s}\Bigr),\qquad \overline v_{es}=\min\Bigl(\overline v_e,\frac{L_e\overline q_e}{EA_s}\Bigr).
+\]
+Sections for which this interval is empty are impossible and disappear. The ten-bar truss has two redundant forces, so splitting a \emph{plane} into cells tightens all ten bars at once. The own tree search splits first in $r$, then in the range of sections of
+the least decided bar.
+
+\paragraph{Bounds that do not trust the solver.} For $\min c^Tz$ with rows $l\le Az\le h$ and bounded columns $\underline z\le z\le\overline z$, \emph{any} vector $y$ gives, by weak duality,
+\[
+c^Tz\ \ge\ \sum_i\bigl(y_i^+l_i+y_i^-h_i\bigr)+\sum_j\min\bigl((c-A^Ty)_j\underline z_j,\,(c-A^Ty)_j\overline z_j\bigr),
+\]
+with $y^+=\max(y,0)$ and $y^-=\min(y,0)$. The linear-programming solver only suggests $y$. A wrong or inaccurate answer from it weakens the bound but cannot make it false.
+
+\subsection{T10. The hottest case of the insulation}
+\emph{Claim. For every design, the interface temperature rises with the wool conductivity, the pipe temperature and the air temperature, and falls with the foam conductivity.}
+
+\emph{Proof.} Scale the conductivities by $\alpha_w$ and $\alpha_f$, and write $x,y$ for the two logarithmic thicknesses. For an assumed interface temperature $T_i$ the wool delivers
+$q_{in}(T_i)=2\pi\alpha_w\int_{T_i}^{T_p}k_w\,dT/x$, which falls with $T_i$ and rises with $\alpha_w$ and $T_p$. Foam and surface remove $q_{out}(T_i)$, defined by $q_{out}\,y=2\pi\alpha_f\int_{T_s}^{T_i}k_f\,dT$ and $q_{out}=q_s(T_s,T_a)$. As $q_s$ rises with
+$T_s$, $q_{out}$ rises with $T_i$ and with $\alpha_f$; as $q_s$ falls with $T_a$, so does $q_{out}$. The interface temperature is the crossing of a falling and a rising curve. Raising the falling one or lowering the rising one moves the crossing to the right. $\square$
+
+The two properties of $q_s$ (convection with temperature-dependent air data, plus radiation) are checked numerically on a grid, not proven.
+
+\paragraph{Robust counterpart.} Safety for all data in a box is therefore safety in one corner: the infinitely many constraints collapse to one. This is special to monotone problems. In general the inner maximization is a problem of its own
+\cite{bental1998}, and the box itself is a choice that no optimizer can justify.
+
+\paragraph{Weaker demands.} \emph{Chance constraint:} allow a violation in 1\,\% of the cases. \emph{Scenarios:} demand safety in $N$ random cases. For convex programs with $d$ variables the violation probability of the scenario solution then has mean at most $d/(N+1)$
+\cite{campi2008}. The insulation problem is not convex, so that theorem does not apply directly. But if all scenarios can be ordered from cool to hot in the same way for all designs of interest, only the hottest matters, and the violation probability of the design
+is that of exceeding the largest of $N$ independent draws: mean $1/(N+1)$, and $P(\text{violation}>p)=(1-p)^N$. The ordering holds only approximately here, so this is a prediction to be tested.
+
+\paragraph{Uncertain price.} Heat loss $Q$ and investment $M$ depend on the design, and the cost $M+pQ$ is \emph{linear} in the price $p$. Two consequences. The expected cost is the cost at the expected price, so a stochastic program for the price gives nothing
+beyond using the mean. And the regret $M+pQ-C^*(p)$ is convex in $p$, because the optimal cost $C^*$ is a minimum of linear functions and thus concave: the largest regret occurs at an end of the price range.
+
+\subsection{T11. Differentiating an optimal solution}
+Let $x(\theta)$ solve $\min f(x,\theta)$ subject to $g\le0$, $h=0$. \emph{Assume at $\theta_0$: the active constraint gradients are linearly independent, the second-order sufficient condition holds, and every active inequality has a positive multiplier.} Then the active set
+stays the same nearby, and the KKT conditions are smooth equations $F(x,y,\theta)=0$ with a regular Jacobian. By the implicit function theorem \cite{fiacco1976}
+\begin{equation}
+\begin{pmatrix}\nabla^2_{xx}L&C^T\\C&0\end{pmatrix}\begin{pmatrix}\partial x/\partial\theta\\\partial y/\partial\theta\end{pmatrix}=-\begin{pmatrix}\nabla^2_{x\theta}L\\\partial c/\partial\theta\end{pmatrix},
+\label{eq:implicit}
+\end{equation}
+with $c$ the active constraints and $C$ their Jacobian. One factorization serves all data at once. If an active multiplier is zero, the solution has a kink and \eqref{eq:implicit} describes at most one side of it. The code refuses such points.
+
+\paragraph{Learning through an optimizer.} If an optimizer is one step of a computation, \eqref{eq:implicit} is its contribution to the chain rule \cite{amos2017}. Example: an MPC with terminal cost $\frac12x_N^TPx_N$, where $P=LL^T$ is to be learned. With the free controls $W$ of the
+quadratic program, $\Gamma=\partial x_N/\partial U$ and $H$ its Hessian,
+\[
+\delta u_0=-\,e_0^TH_{WW}^{-1}\Gamma_W^T\,\delta P\,x_N ,
+\]
+and the adjoint equation backwards through the closed loop gives the gradient of the total cost with respect to all ten numbers in $L$ at about the price of a second simulation. For three steps and one force the controller is a piecewise linear function with at most 27 pieces
+\cite{bemporad2002}, so thousands of closed loops can be simulated at once. The total cost is only piecewise smooth in $L$, and it is not convex: training finds a good $P$, not provably the best.

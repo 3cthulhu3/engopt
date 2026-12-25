@@ -1,0 +1,49 @@
+{
+ "rows": [
+  {
+   "source": "Sedaghati",
+   "variant": "classical",
+   "published": 5060.85,
+   "recomputed": 5060.851638237515,
+   "lower_bound": 5060.805353755681,
+   "use_stress": 0.9999991597366251,
+   "use_displacement": 1.0000004353495529
+  },
+  {
+   "source": "Schmit and Miura",
+   "variant": "classical",
+   "published": 5076.85,
+   "recomputed": 5077.149887549336,
+   "lower_bound": 5060.805353755681,
+   "use_stress": 0.8139761540860022,
+   "use_displacement": 0.9999426854520963
+  },
+  {
+   "source": "arXiv:1306.1454",
+   "variant": "classical",
+   "published": 5058.66,
+   "recomputed": 5058.653777719112,
+   "lower_bound": 5060.805353755681,
+   "use_stress": 1.0000302420674085,
+   "use_displacement": 1.0004529028583875
+  },
+  {
+   "source": "Rizzi",
+   "variant": "loads 150/50",
+   "published": 4676.92,
+   "recomputed": 4677.078568403944,
+   "lower_bound": 4676.8806316950895,
+   "use_stress": 1.0000634305370257,
+   "use_displacement": 0.9999575509990264
+  },
+  {
+   "source": "arXiv:1306.1454",
+   "variant": "loads 150/50",
+   "published": 4675.43,
+   "recomputed": 4675.417729202719,
+   "lower_bound": 4676.8806316950895,
+   "use_stress": 1.0000377496217383,
+   "use_displacement": 1.0005029945255273
+  }
+ ]
+}

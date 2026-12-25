@@ -1,0 +1,7 @@
+{
+ "holds": false,
+ "same_verdicts": true,
+ "values": 374504,
+ "differing": 45,
+ "text": "The rebuild took two and a half hours. \\textbf{All verdicts are the same, but N7 failed as registered}: 45 of 374\\,504 stored values differ by more than $10^{-6}$, and the statement allowed this only for times and work. Twelve are bounds and node counts of searches that a time limit stops, so they depend on the speed of the computer; the bound of the plain formulation after one hour rose from 1302 to 1304\\,kg. Twenty are points on the regret curve of the learning example, which differ by about $10^{-5}$ of their value. Three are median iterations of L-BFGS on stiff quadratics, where the last bit of a sum changes the path; they moved by up to 3\\,\\%. Ten are empty fields that an earlier version of the program wrote. No statement of this report depends on any of them. Times did vary, by a factor of up to about three, because two processes shared the computer: the factor of \\ZRatio{} between BFGS and L-BFGS was 113 in the rebuild. Only the order of magnitude of a time should be quoted."
+}

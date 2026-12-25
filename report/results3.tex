@@ -1,0 +1,124 @@
+\section{Results of Phase 3}
+\label{sec:results3}
+The design problems were solved with SLSQP, trust-constr and IPOPT. Own SQP is listed for comparison only. Every design below was analysed again by code that shares nothing with the optimizer's model: the
+force method for trusses, finite elements for beams. Starts are random, with areas between 1 and 35 square inches and beam sizes between 5 and 400\,mm.
+
+\begin{table}[h]\centering\small
+\caption{Outcome of every statement registered before the runs.}\label{tab:verdicts3}
+\begin{tabular}{llp{104mm}}
+\toprule
+Statement & Outcome & Content\\\midrule
+S1 & \VSOne & Self-weight raises the beam's mass by 2.5 to 4\,\%\\
+S2 & \VSTwo, fragile & With self-weight, 100 of 100 starts of three solvers give the same mass\\
+S3 & \VSThree & One multiplier predicts the mass for a limit changed by $\pm10\,\%$ to 0.5\,\%\\
+S4 & \VSFour & Separate finite elements confirm the deflection to $10^{-6}$\\
+S5 & \VSFive & The buckling formula gives a beam at least 10\,\% lighter than the rule $h\le3b$\\
+T1 & \VTOne & Two solvers in two formulations reach the published truss optimum\\
+T2 & \VTTwo & In raw SI units SLSQP finds an optimum from fewer than half of the starts, in scaled variables from at least 95\\
+T3 & \VTThree & Self-weight raises the truss mass by 0.5 to 4\,\%\\
+T4 & \VTFour & The classical optimum buckles if built from tubes, and respecting this costs more than 1\,\%\\
+T5 & \VTFive & Multipliers match re-solved slopes to $10^{-3}$\\
+T6 & \VTSix & Branch and bound proves at least 90\,\% of the best known mass within 10 minutes\\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{The beam (S1 to S5)}
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{beam}
+\caption{(a) Design space of the cantilever with self-weight. Grey lines are contours of the mass. A design is allowed above the deflection and stress curves and below the line $h=3b$ or, in the second
+version, to the right of the buckling curve. The circle and the square are the two optima. (b) Least mass against the deflection limit, solved again and predicted by the multiplier of the
+original solution. The shaded band is $\pm10\,\%$.}\label{fig:beam}\end{figure}
+\begin{table}[h]\centering\small
+\caption{Optimal beams. The last two columns come from the separate models: the deflection with shear deformation included, and the factor on both loads at which buckling starts.}\label{tab:beams}\setlength{\tabcolsep}{5pt}\input{generated/beams}\end{table}
+
+Self-weight adds \BeamInc\,\% to the mass. Deflection and the height rule are active, and the stress is less than half of its limit: this beam is sized by stiffness, not by strength. The problem is convex in $\log b$,
+$\log h$, so the optimum is \emph{proven} global within the model. The finite elements agree with the formulas to \BeamErr.
+
+The multiplier of the deflection limit is \BeamPrice\,kg per 100\,\% change. It predicts the optimal mass for limits 10\,\% tighter or looser to \BeamPriceErr\,\% (Figure~\ref{fig:beam}b). For larger changes the
+straight line drifts away from the true curve, always on the optimistic side.
+
+\textbf{The rule of thumb costs more than half of the mass.} $h\le3b$ leaves a factor of \BeamStiff{} against lateral buckling. The buckling formula with a safety factor of 2 gives a section with $h/b=\BeamRatio$ that is
+\BeamLight\,\% lighter. The eigenvalue solver gives a factor of \BeamTrue{} for it, so Dunkerley's rule costs almost nothing here. This does not make the slender beam a good design: it is ideal, straight,
+and loaded on its axis. A load on the top edge, an initial bend or a side load would reduce the factor. The lesson is that a limit chosen for convenience deserves a question when its multiplier is large.
+
+\textbf{A model error larger than the solver error.} Plane sections ignore shear deformation. Finite elements with shear give deflections slightly above the limit of 6\,mm (Table~\ref{tab:beams}). The violation is
+below 1\,\%, but it is about $10^5$ times larger than the tolerance given to SLSQP.
+
+\subsection{The ten-bar truss: reproduced and proven (T1, T3, T4, T6)}
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{trusses}
+\caption{Local optima of the ten-bar truss for the classical loads (a, b) and for 150\,kip down with 50\,kip up (c, d). Line width grows with the square root of the area. Blue bars are in tension, orange bars in
+compression, dotted bars sit at the minimum area. Squares are supports. Arrows show directions only.}\label{fig:trusses}\end{figure}
+\begin{table}[h]\centering\small
+\caption{Best designs. Published values are the lightest in the comparison tables of \cite{ga2013} that respect the limits to $10^{-4}$. The bound is recomputed by the certificate checker.}\label{tab:truss}
+\setlength{\tabcolsep}{4.5pt}\input{generated/truss}\end{table}
+
+The published optima for both load sets are reproduced (Table~\ref{tab:truss}), and the areas for stress limits alone agree with those of \cite{haftka1992}, as listed in a public example collection.
+
+\textbf{The classical optimum is now bounded from below as tightly as from above.} Branch and bound over the two redundant forces solved \TNodes{} small convex problems in \TSec\,s and proves that no feasible design is
+lighter than \TLow\,kg. The best known design has \TBest\,kg. Across the four problems that the method covers, the gap is at most \TGap\,\%. The relaxation used in Phase~0 stops at \TOld\,kg, a gap of
+\TOldGap\,\%. T6 asked for 90\,\% and was far too modest: the reduction to two dimensions was found only while the code was being written.
+
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{bounds}
+\caption{(a) The proven gap closes with the number of subproblems. (b) Time to a gap of 0.1\,\% for cantilever trusses with one to four bays. Each bay adds five bars and one redundant force. Single
+runs on one core.}\label{fig:bounds}\end{figure}
+
+\emph{Follow-up.} The price is dimension. Trusses with one to four redundant forces were solved to a gap of 0.1\,\% (Figure~\ref{fig:bounds}b). With \ScRed{} redundant forces and \ScBars{} bars it took \ScSec\,s and \ScNodes{}
+subproblems, and each further force multiplied the time by about \ScFactor. For ten or more redundant forces this approach is not practical without better bounds.
+
+\textbf{Self-weight} adds \TGrav\,\%. \textbf{Buckling} is where T4 failed, but only in its second half. If the bars are tubes with a radius of ten wall thicknesses, one bar of the classical design carries \TUse{} times its
+buckling load. The optimum that respects buckling is nevertheless only \TBuck\,\% heavier, not more than 1\,\% as predicted. The forces can be rerouted at almost no cost, because a second design with
+almost the same mass and different bars in use exists anyway (Figure~\ref{fig:trusses}b). The design that ignores buckling would still collapse. A small change in mass says nothing about the importance of
+a constraint.
+
+\subsection{Starts, solvers and units (T2)}
+\begin{table}[h]\centering\small
+\caption{Classical problem, 100 shared starts: how many ended at the best optimum, at the second one, or at neither. An end point counts if the violation is below $10^{-6}$ and the mass agrees to $10^{-5}$. The work of the
+two forms is not comparable, because the simultaneous form has more variables.}\label{tab:starts}\input{generated/starts}\end{table}
+
+The second optimum is only 0.3\,\% heavier, but a single run can end in it (Table~\ref{tab:starts}), and trust-constr did so \TTC{} times. For the other load set, SLSQP ended \TPoorHits{} time in 100 in a
+design \TPoor\,\% heavier than the best (Figure~\ref{fig:trusses}d). It is a confirmed local minimum, and the solver reported success. Several starts are cheap insurance. A lower bound is better.
+
+\begin{table}[h]\centering\small
+\caption{Follow-up: SLSQP on the same problem in eight combinations of units, 100 starts each.}\label{tab:units}\input{generated/units}\end{table}
+
+In raw SI units SLSQP solved nothing. Table~\ref{tab:units} shows why. The units of the limits hardly matter. The units of areas and mass each cost some runs, and together they cost all of them. This matches the
+calculation at the end of Section~\ref{sec:theory3}: the starting curvature is too small by a factor of $10^7$. \textbf{Rule for the next phases: scale variables and objective to the order of one before choosing a solver.}
+
+\subsection{Prices of the limits (T5)}
+For the \TPriceN{} active constraints of the classical optimum, multipliers and re-solved slopes agree to \TPriceErr{} or better. The displacement limit dominates: allowing 1\,\% more displacement saves about
+\TPricePct\,kg. The limits on the thinnest bars and the stress limit are worth far less.
+
+\subsection{Follow-up: published designs under the same check}
+\begin{table}[h]\centering\small
+\caption{Published areas analysed again with the force method. The mass is recomputed from the areas. 100\,\% means exactly at the limit.}\label{tab:published}\input{generated/published}\end{table}
+Two designs in Table~\ref{tab:published} are lighter than the proven bound, so they cannot satisfy all limits exactly. The check confirms it: they exceed the displacement limit by \TPubUse{} to
+\TPubMax\,\%. This is harmless in practice and may come from the tolerance used there. It does show why weights that differ in the fourth digit cannot be compared without stating the constraint violation. The
+areas were read from the tables of \cite{ga2013} through an automatic text extraction. The recomputed weights agree with the printed ones to 0.01\,\%, which makes a reading error unlikely.
+
+\section{Gate of Phase 3}
+\begin{description}\setlength\itemsep{1pt}
+\item[G1 \VJOne, with a reservation.] The beam design is globally optimal by convexity and confirmed by separate finite elements. The gate also refers to S2, which held in the registered run but not in every environment (Section~\ref{sec:failed3}).
+\item[G2 \VJTwo.] The published truss optimum is reproduced by SLSQP in the nested and IPOPT in the simultaneous form.
+\item[G3 \VJThree.] Displacements and stresses of all reported designs agree with the independent analysis to \TAgree. The largest excess over a limit is \TOver.
+\item[G4 \VJFour.] Every claimed bound passes the certificate checker.
+\item[G5 held.] S1 to S5 and T1 to T6 have been run and are reported above, including the failure of T4.
+\end{description}
+
+\section{What failed in Phase 3}
+\label{sec:failed3}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{T4 was half wrong}, as described above. The prediction confused the importance of a constraint with its price.
+\item \textbf{IPOPT first looked like a complete failure} (development observation: 0 of 100). The judge measured the minimum area relative to its tiny value, and IPOPT relaxes bounds by $10^{-8}$ in its
+own units. Violations are now judged in the units of the scaled problem for all solvers. The change was made before the final runs.
+\item \textbf{The buckling formula has no meaning for sections wider than $h/0.63$.} Starts in that region gave invalid numbers. For that version of the beam the starts are now drawn with $h\ge b$.
+\item \textbf{S2 is fragile.} It held in the registered run, but in two other Python environments on the same machine SLSQP missed 2 of 100 starts. The weightless beam showed the same in all three. The missed end points
+have the right mass to $10^{-6}$ and violate a limit by 1 to $2\times10^{-6}$, just over the tolerance, and SLSQP itself reported a failed line search. A follow-up found the reason: the mass was left in kg. Divided by the
+optimal mass, all \BeamScaled{} starts are solved in all three environments, with a violation below \BeamScaledV{} in the registered one. My own unit rule was not applied to my own beam. That the optimum is global does not depend on
+this, since it follows from convexity.
+\end{itemize}
+
+\section{Reproducibility of Phase 3}
+The suite was repeated from a fresh install with NumPy 2.5.5, in a folder whose name contains spaces and non-ASCII letters. Apart from S2, all verdicts came out the same. All optimal masses agree to $10^{-10}$ relative and all
+certified bounds to $10^{-9}$. IPOPT's split between the two local optima moved by one run in three problems, and the counts in Table~\ref{tab:units} by up to four runs. Times depend on the machine.
+
+\section{Limits of Phase 3}
+The models are linear and static. Fatigue, dynamics, joints, imperfections and post-buckling are ignored. Areas are continuous, whereas real tubes come in fixed sizes; discrete choices belong to Phase~6. The global
+bound covers one load case without self-weight. The sizing code itself accepts several load cases, but no such study was made. These are designs for a mathematical model and not for construction.

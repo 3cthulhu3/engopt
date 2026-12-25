@@ -1,0 +1,118 @@
+\section{Results of Phase 4}
+\label{sec:results4}
+
+\begin{table}[h]\centering\small
+\caption{Data and their status. Every result in euros depends on placeholder prices.}\label{tab:data}
+\begin{tabular}{p{35mm}p{66mm}p{44mm}}
+\toprule
+Quantity & Value & Status\\\midrule
+Wool conductivity & 0.040 / 0.046 / 0.054 / 0.064 / 0.077 / 0.092 / 0.112\,W/mK at 50 / 100 / 150 / 200 / 250 / 300 / 350\,$^\circ$C & Data sheet \cite{prorox}, EN ISO 8497\\
+Foam conductivity & 0.022 at $-20$ and 0.027\,W/mK at 50\,$^\circ$C, straight line & Brochure \cite{logstor}; \emph{extrapolated} to 120\,$^\circ$C\\
+Foam limit & 120\,$^\circ$C in continuous use & Same brochure\\
+Pipe and air & 114.3\,mm, 250\,$^\circ$C; still air at 20\,$^\circ$C & Assumed\\
+Jacket emissivity & 0.9 & Assumed\\
+Wool, foam & 250 and 400\,\texteuro/m$^3$ & \textbf{Placeholder}\\
+Jacket & 25\,\texteuro/m$^2$ & \textbf{Placeholder}\\
+Heat & 0.08\,\texteuro/kWh, 8000\,h a year, 10 years at 5\,\% & \textbf{Placeholder}\\
+\bottomrule\end{tabular}\end{table}
+
+The arrangement is not invented: the same manufacturer sells pipes for media between 120 and 250\,$^\circ$C with an inner layer of mineral wool and an outer layer of polyurethane \cite{logstor}. The temperatures on the data sheet
+are mean temperatures of a test specimen. They are used here as local values, which is a common approximation.
+
+\begin{table}[h]\centering\small
+\caption{Outcome of every statement registered before any code was written.}\label{tab:verdicts4}
+\begin{tabular}{llp{108mm}}
+\toprule
+Statement & Outcome & Content\\\midrule
+B1 & \VBOne & The simple model's design overheats the foam by 10 to 30\,K\\
+B2 & \VBTwo & A detailed surface model changes thicknesses by less than 2\,mm, cost by less than 0.5\,\%\\
+B3 & \VBThree & Temperature-dependent conductivities raise the optimal cost by at least 10\,\%\\
+B4 & \VBFour & Conductivities at each layer's mean temperature reproduce the full model\\
+B5 & \VBFive & SLSQP and IPOPT solve 100 of 100 starts; 99.9\,\% of the cost is proven\\
+B6 & \VBSix & The temperature limit is active, and its multiplier is its price\\
+B7 & \VBSeven & Leaving out the foam costs less than 5\,\% more\\
+B8 & \VBEight & Below the critical radius a local solver gets stuck at zero thickness\\
+B9 & \VBNine & Present heat loss alone predicts the effect of a $\pm10\,\%$ heat price to 0.5\,\%\\
+B10 & \VBTen & 10\,\% more conductive wool overheats the foam by 3 to 7\,K\\
+\bottomrule\end{tabular}\end{table}
+
+All ten statements held. That is less impressive than it looks: Phase~0 had already explored a similar case with assumed data, so these were informed guesses.
+
+\subsection{What the model assumptions change (B1 to B4)}
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{insulation}
+\caption{(a) Cost in \texteuro/m in the full model. In the shaded region the foam is too hot. The design of the simple model lies inside it. (b) Temperature through the insulation. Dots mark the boundary between wool and foam.}\label{fig:insulation}
+\end{figure}
+\begin{table}[h]\centering\small
+\caption{Designs from five models, and what they would really do according to the full model. Costs in \texteuro/m, temperatures in $^\circ$C.}\label{tab:insulation}\setlength{\tabcolsep}{4.5pt}\input{generated/insulation}\end{table}
+
+The best design has \HWool\,mm of wool and \HFoam\,mm of foam, loses \HHeat\,W/m and costs \HCost\,\texteuro/m over ten years.
+
+\textbf{The simple model gives an unsafe design that looks better.} With both conductivities at 50\,$^\circ$C, the foam would reach \HHot\,$^\circ$C instead of 120. In the full model this design costs \HBaseTrue\,\texteuro/m, less than
+the correct one, because it violates the limit. Comparing costs alone would select it.
+
+\textbf{Effort belongs to the right part of the model.} Replacing the fixed surface coefficient by convection and radiation laws moves the thicknesses by at most \HSurfT\,mm and the cost by \HSurfC\,\%. The temperature dependence of the
+conductivity raises the cost by \HMore\,\%. And a table lookup is enough: constant conductivities at the mean temperature of each layer, \HMeanKw{} and \HMeanKf\,W/mK, give thicknesses within \HMeanD\,mm and a foam temperature of
+\HMeanT\,$^\circ$C.
+
+\subsection{Is it the best design? (B5, G1)}
+\begin{table}[h]\centering\small
+\caption{100 random starts, thicknesses between 5 and 400\,mm.}\label{tab:heatstarts}\input{generated/heatstarts}\end{table}
+Branch and bound over the two thicknesses examined \HBoxes{} boxes in \HBSec\,s and proves that no design costs less than \HLow\,\texteuro/m, 0.01\,\% below the best one. This includes designs without foam. A grid of \HGridN{} points with 1\,mm spacing
+has its best point at \HGridW{} and \HGridF\,mm, \HGridE\,\% more expensive.
+
+trust-constr reached the solution from most starts but never reported success, since its own test is disabled for problems with inequalities (Section~\ref{sec:failed2}). Its message cannot be used here either way.
+
+\subsection{Is the foam worth it? (B7, follow-up)}
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{choices}
+\caption{(a) Saving of the layered design against wool alone, as a function of the foam price. (b) Foam temperature if the best design meets other conditions. Squares exceed the limit.}\label{fig:choices}\end{figure}
+
+\HWoolMm\,mm of wool without any foam costs \HWoolOnly\,\texteuro/m, only \HWoolMore\,\% more than the best design, and has no temperature limit to violate. The follow-up shows how fragile the choice is. Two local optima compete, and at a foam price of
+\HEven\,\texteuro/m$^3$ they cost the same. There the best design \emph{jumps} from \HSwitchW\,mm of wool with \HSwitchF\,mm of foam to \HWoolMm\,mm of wool. On each side a local solver can end in the wrong one, depending on its start. Branch and bound
+confirmed the winner 10\,\texteuro{} below and above that price. Halving or doubling the heat price hardly moves it (\HEvenLo{} to \HEvenHi).
+
+\textbf{Consequence.} The foam price of 400\,\texteuro/m$^3$ is a placeholder. A real quote above about \HEven{} reverses the design decision. No thickness from this section should be used before the prices are replaced.
+
+\subsection{Prices and margins (B6, B9, B10)}
+Allowing the foam 1\,K more would save \HPrice\,\texteuro/m; the re-solved slope agrees to \HPriceErr. For a heat price 10\,\% higher or lower, the present heat loss alone predicts the new optimal cost to \HEnv\,\%, as the envelope theorem says.
+
+\begin{table}[h]\centering\small
+\caption{Follow-up: the best design under changed conditions, and the design that would then be best (each confirmed by branch and bound to 0.1\,\%).}\label{tab:changes}\input{generated/changes}\end{table}
+
+\textbf{An optimum sits on its limit and has no margin.} If the wool conducts 10\,\% more than declared, the foam exceeds its limit by \HWorse\,K. Warm surrounding air is worse: \HAir\,$^\circ$C at 35\,$^\circ$C (Table~\ref{tab:changes}). More conductive foam, in contrast,
+cools the boundary. An experimental study found mineral wool within its declared values up to 130\,$^\circ$C and polyurethane mostly 7 to 8\,\% above them \cite{porzuczek2024}. That is the harmless direction for the limit, but it costs heat.
+
+\textbf{Safety is cheap here.} Designing for wool that is 10\,\% worse gives \HSafeW\,mm and \HSafeF\,mm. Under nominal conditions this costs \HSafeMore\,\% more and leaves the foam at \HSafeT\,$^\circ$C. The cost is flat around the optimum, while the limit is not. This is the
+starting point for the robust version in Phase~6.
+
+\textbf{Ageing questions the foam altogether.} A thesis abstract states that complete ageing adds about 10\,mW/mK \cite{chalmersthesis} over a time much longer than ten years. If the foam had this value from the beginning, wool alone would be the
+best design. The truth lies between, and the model does not cover it.
+
+\subsection{Below the critical radius (B8)}
+\begin{figure}[t]\centering\includegraphics[width=0.55\textwidth]{thin}
+\caption{Cost of insulating a tube of 3\,mm radius with $k/h=8$\,mm. The bare tube is a local minimum.}\label{fig:thin}\end{figure}
+On a thin tube the bare surface costs \HThinBare\,\texteuro/m and is a local minimum (Figure~\ref{fig:thin}). SLSQP, IPOPT and own SQP all stay there, report success, and the verifier agrees that it is a local minimum. The cheapest thickness is \HThinT\,mm, with a cost
+\HThinS\,\% lower, behind a barrier of \HThinPeak\,\texteuro/m. Nothing is wrong with the solvers. ``No insulation'' was simply a bad starting guess, although it looks like the natural one.
+
+\section{Gate of Phase 4}
+\begin{description}\setlength\itemsep{1pt}
+\item[G1 \VLOne.] The grid search finds nothing cheaper and comes within \HGridE\,\%.
+\item[G2 \VLTwo.] A finite-volume model with its own implementation of the convection law and tabulated air properties confirms all reported designs: interface temperatures to \HFvT\,K, heat flows to \HFvQ, energy balances to \HFvB.
+\item[G3 held.] Table~\ref{tab:data} names a source for every material value and marks every price as a placeholder. Two inputs are weaker than the word ``sourced'' suggests: the foam law above 50\,$^\circ$C is an extrapolation, and the emissivity is an
+assumption.
+\item[G4 held.] B1 to B10 have been run and are reported above.
+\end{description}
+
+\section{What failed in Phase 4}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{The simple model first used 0.0399 instead of the printed 0.040\,W/mK}, because it evaluated the fitted polynomial. A test against a hand calculation found it. All results are from after the correction, which moved the simple design by
+0.1\,mm. The fit itself deviates from the table by less than half a unit of the last digit. With straight interpolation of the table the foam temperature of the best design is \HTableT\,$^\circ$C.
+\item \textbf{The case was framed too narrowly in the specification.} It compared layered designs only. That wool alone nearly ties, and that the choice hinges on an invented price, came out only because B7 asked for it.
+\end{itemize}
+
+\section{Reproducibility of Phase 4}
+The suite was repeated from a fresh install with NumPy 2.5.5, in a folder whose name contains spaces and non-ASCII letters. All verdicts, solved counts, designs, costs and bounds came out the same, to a relative difference below $10^{-7}$. Only the median
+work of trust-constr changed, by 1.3\,\%.
+
+\section{Limits of Phase 4}
+The model is one-dimensional, steady and dry. Joints, supports, fittings, moisture, sagging and settling are ignored, and each of them usually increases heat loss. The jacket has no thermal resistance and its price per area does not depend on the
+diameter. Thicknesses are continuous, while pipe sections come in steps. Labour is not included, and it may differ between one and two layers by more than the few per cent that separate the designs.

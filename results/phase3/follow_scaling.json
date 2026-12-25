@@ -1,0 +1,48 @@
+{
+ "rows": [
+  {
+   "bays": 1,
+   "bars": 5,
+   "redundant": 1,
+   "mass": 531.6015948676056,
+   "ratio": 0.9990840257051884,
+   "nodes": 35,
+   "seconds": 0.01893964199985021,
+   "status": "gap reached",
+   "verified": 531.1146614716259
+  },
+  {
+   "bays": 2,
+   "bars": 10,
+   "redundant": 2,
+   "mass": 2295.5645967636856,
+   "ratio": 0.999069722127552,
+   "nodes": 333,
+   "seconds": 0.3210812680001709,
+   "status": "gap reached",
+   "verified": 2293.429083814542
+  },
+  {
+   "bays": 3,
+   "bars": 15,
+   "redundant": 3,
+   "mass": 6944.903140849212,
+   "ratio": 0.9990037527796702,
+   "nodes": 4891,
+   "seconds": 7.330346256999974,
+   "status": "gap reached",
+   "verified": 6937.9843003996875
+  },
+  {
+   "bays": 4,
+   "bars": 20,
+   "redundant": 4,
+   "mass": 16019.707675236656,
+   "ratio": 0.9990001744259487,
+   "nodes": 63135,
+   "seconds": 135.46314643300002,
+   "status": "gap reached",
+   "verified": 16003.690761814143
+  }
+ ]
+}

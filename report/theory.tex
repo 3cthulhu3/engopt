@@ -1,0 +1,201 @@
+\section{Theory}
+\label{sec:theory}
+
+Throughout, $f:\mathbb{R}^n\to\mathbb{R}$, $g=\nabla f$, $H=\nabla^2 f$, $x^*$ is a minimizer, $e_k=x_k-x^*$ and
+$u\approx 2.2\times10^{-16}$ is the unit of double precision. Vector norms are Euclidean. Each result states its
+assumptions first; Section~\ref{sec:results} reports the experiment that could have contradicted it.
+
+\subsection{T1. Conditioning and Cholesky factorization}
+
+\begin{assumption} $A$ is symmetric positive definite with eigenvalues $0<\lambda_1\le\dots\le\lambda_n$, and
+$\kappa=\lambda_n/\lambda_1$.\end{assumption}
+
+\paragraph{Perturbed right-hand side.} Let $Ax=b$ and $A(x+\delta x)=b+\delta b$. Then
+$\|\delta x\|=\|A^{-1}\delta b\|\le\|\delta b\|/\lambda_1$ and $\|b\|=\|Ax\|\le\lambda_n\|x\|$. Dividing,
+\begin{equation}
+\frac{\|\delta x\|}{\|x\|}\le\kappa\,\frac{\|\delta b\|}{\|b\|}.
+\end{equation}
+
+\paragraph{Perturbed matrix.} Let $(A+\delta A)(x+\delta x)=b$ with $\|A^{-1}\|\|\delta A\|<1$. Then
+$\delta x=-A^{-1}\delta A\,(x+\delta x)$, so $\|\delta x\|\le\|A^{-1}\|\|\delta A\|(\|x\|+\|\delta x\|)$ and
+\begin{equation}
+\frac{\|\delta x\|}{\|x\|}\le\frac{\kappa\,\varepsilon}{1-\kappa\,\varepsilon},\qquad \varepsilon=\frac{\|\delta A\|}{\|A\|}.
+\label{eq:cond}
+\end{equation}
+Cholesky's method is backward stable: the computed solution solves a system with $\varepsilon\le c_n u$ for a modest $c_n$.
+Hence the error grows like $\kappa u$, and nothing is left when $\kappa\approx1/u$.
+
+\paragraph{Existence.} Partition $A=\begin{pmatrix}a&v^T\\v&B\end{pmatrix}$. Positive definiteness gives $a>0$, and
+\begin{equation}
+A=\begin{pmatrix}\sqrt a&0\\v/\sqrt a&I\end{pmatrix}
+\begin{pmatrix}1&0\\0&B-vv^T\!/a\end{pmatrix}
+\begin{pmatrix}\sqrt a&v^T\!/\sqrt a\\0&I\end{pmatrix}.
+\end{equation}
+The Schur complement $B-vv^T/a$ is positive definite, because $y^T(B-vv^T/a)y=z^TAz$ for $z=(-v^Ty/a,\;y)$. Induction gives
+$A=LL^T$. Conversely, a non-positive pivot proves that $A$ is not positive definite. This is the test used inside
+Newton's method: if it fails, $\tau I$ is added and the factorization repeated.
+
+\subsection{T2. Convexity}
+
+\begin{assumption} $f$ is twice continuously differentiable.\end{assumption}
+
+\paragraph{First-order test.} $f$ is convex if and only if $f(y)\ge f(x)+g(x)^T(y-x)$ for all $x,y$.
+If $f$ is convex, then $f(x+t(y-x))\le f(x)+t(f(y)-f(x))$; subtract $f(x)$, divide by $t$ and let $t\to0$.
+Conversely, let $z=tx+(1-t)y$, write the inequality at $z$ towards $x$ and towards $y$, and add them with weights
+$t$ and $1-t$: the gradient terms cancel.
+
+\paragraph{Second-order test.} $f$ is convex if and only if $H(x)\succeq0$ everywhere. Taylor's theorem gives
+$f(y)=f(x)+g(x)^T(y-x)+\tfrac12(y-x)^TH(\xi)(y-x)$, which yields one direction. If $d^TH(x)d<0$ for some $x$ and $d$,
+then for small $t$ the point $y=x+td$ violates the first-order test.
+
+\paragraph{Why it matters.} If $g(x^*)=0$ and $f$ is convex, the first-order test reads $f(y)\ge f(x^*)$ for every $y$.
+Stationarity then \emph{proves} global optimality. This is the only route by which the verifier in this project may write
+``proven''. Lagrangian duality, which produces certificates for constrained problems, is developed with Phase~2.
+
+\subsection{T3. Optimality conditions without constraints}
+
+\paragraph{Necessary.} Let $x^*$ be a local minimizer and $f$ be $C^1$. If $g(x^*)\ne0$, then for $d=-g(x^*)$ we have
+$f(x^*+td)=f(x^*)-t\|g(x^*)\|^2+o(t)<f(x^*)$ for small $t>0$, a contradiction. If $f$ is $C^2$ and $d^TH(x^*)d<0$, then
+$f(x^*+td)=f(x^*)+\tfrac12t^2d^TH(x^*)d+o(t^2)<f(x^*)$, again a contradiction. So $g(x^*)=0$ and $H(x^*)\succeq0$.
+
+\paragraph{Sufficient.} If $g(x^*)=0$ and $H(x^*)\succ0$ with smallest eigenvalue $\mu$, then
+$f(x^*+d)\ge f(x^*)+\tfrac12\mu\|d\|^2-o(\|d\|^2)$, so $x^*$ is a strict local minimizer.
+
+\paragraph{The gap.} When $H(x^*)\succeq0$ is singular, neither statement decides: $x^4$ has a minimum at $0$, $x^3$ and
+$-x^4$ do not. The verifier reports such points as \emph{degenerate} rather than guessing.
+
+\subsection{T4. Numerical differentiation}
+
+\begin{assumption} $\varphi(t)=f(x+te_i)$ is three times continuously differentiable near $0$, and computed values satisfy
+$|\hat f-f|\le\varepsilon_f$ with $\varepsilon_f\approx u|f|$.\end{assumption}
+
+\paragraph{Forward differences.} Taylor's theorem and the rounding bound give
+\begin{equation}
+\left|\frac{\hat\varphi(h)-\hat\varphi(0)}h-\varphi'(0)\right|\le\frac{M_2h}2+\frac{2\varepsilon_f}h .
+\end{equation}
+The minimizing step is $h=2\sqrt{\varepsilon_f/M_2}\sim u^{1/2}$ and the error there is $2\sqrt{M_2\varepsilon_f}\sim u^{1/2}$.
+
+\paragraph{Central differences.} The even terms cancel, so the error is at most $M_3h^2/6+\varepsilon_f/h$. The best step is
+$h=(3\varepsilon_f/M_3)^{1/3}\sim u^{1/3}$, with error $\sim u^{2/3}$.
+
+\paragraph{Complex step.} If $f$ is real analytic, $\varphi(ih)=\varphi(0)+ih\varphi'(0)-\tfrac12h^2\varphi''(0)-\dots$, so
+$\operatorname{Im}\varphi(ih)/h=\varphi'(0)+O(h^2)$. No two nearly equal numbers are subtracted. The step can be as small as
+$10^{-20}$ and the truncation error disappears below rounding.
+
+\paragraph{Automatic differentiation.} Write the program for $f$ as elementary steps $v_j=\phi_j(v_{i}:i\prec j)$.
+\emph{Forward mode} carries $\dot v_j=\sum_{i\prec j}\partial_i\phi_j\,\dot v_i$ along with the values and costs a small multiple
+of $f$ per direction, so $n$ passes for a gradient. \emph{Reverse mode} defines $\bar v_i=\partial f/\partial v_i$ and applies
+the chain rule backwards, $\bar v_i=\sum_{j\succ i}\bar v_j\,\partial_i\phi_j$. One backward pass gives all $n$ components, so
+the gradient costs a small multiple of $f$ whatever $n$ is. The price is storing the intermediate values. Neither mode has
+truncation error.
+
+\paragraph{Adjoint sensitivities.} In engineering, $f(p)=F(y(p),p)$ where the state solves $R(y,p)=0$. Differentiating,
+$R_y\,y_p=-R_p$ and $\nabla_pf=F_p+F_yy_p$. Solving instead the single adjoint system $R_y^T\lambda=-F_y^T$ gives
+$\nabla_pf=F_p+\lambda^TR_p$: one linear solve for any number of parameters. Phase~3 uses this for the truss.
+
+\paragraph{Effect on an optimizer.} Let gradient descent use $\tilde g=g+\eta$ with $\|\eta\|\le\delta$ on a quadratic with
+$\mu I\preceq A\preceq LI$ and step $1/L$. Then $e_{k+1}=(I-A/L)e_k-\eta_k/L$, so
+\begin{equation}
+\|e_{k+1}\|\le\Big(1-\frac\mu L\Big)\|e_k\|+\frac\delta L
+\quad\Longrightarrow\quad\limsup_k\|e_k\|\le\frac\delta\mu .
+\label{eq:noise}
+\end{equation}
+The iteration does not diverge. It stalls at a distance set by the gradient error and the weakest curvature. The bound is
+attained when $\eta$ is constant along the eigenvector of $\mu$.
+
+\subsection{T5. Descent methods}
+
+\begin{assumption}\label{as:L} $g$ is Lipschitz with constant $L$, and $f\ge f^*$.\end{assumption}
+
+\paragraph{Descent lemma.} Integrating $g$ along the segment from $x$ to $y$,
+\begin{equation}
+f(y)\le f(x)+g(x)^T(y-x)+\frac L2\|y-x\|^2 .
+\end{equation}
+With $y=x-g/L$ this gives $f(x_{k+1})\le f(x_k)-\frac1{2L}\|g_k\|^2$.
+
+\paragraph{Non-convex rate.} Summing over $k<K$, $\min_{k<K}\|g_k\|^2\le 2L(f(x_0)-f^*)/K$. The gradient norm becomes small.
+This says nothing about which stationary point is approached, nor that the iterates converge.
+
+\paragraph{Strongly convex rate.} Suppose also $f(y)\ge f(x)+g^T(y-x)+\frac\mu2\|y-x\|^2$. Minimizing both sides over $y$ gives
+$\|g\|^2\ge2\mu(f(x)-f^*)$. Inserted above, $f(x_{k+1})-f^*\le(1-\mu/L)(f(x_k)-f^*)$.
+
+\paragraph{Exact line search on a quadratic.} For $f=\frac12x^TAx$ the exact step is $\alpha=g^Tg/g^TAg$ and
+\begin{equation}
+\frac{f(x_{k+1})}{f(x_k)}=1-\frac{(g^Tg)^2}{(g^TAg)(g^TA^{-1}g)}\le\left(\frac{\kappa-1}{\kappa+1}\right)^2 .
+\label{eq:sd}
+\end{equation}
+The inequality is Kantorovich's: $(g^TAg)(g^TA^{-1}g)\le\frac{(\lambda_1+\lambda_n)^2}{4\lambda_1\lambda_n}(g^Tg)^2$. To prove it,
+normalize $\|g\|=1$ and let $w_i=g_i^2$ in the eigenbasis. Since $(\lambda-\lambda_1)(\lambda-\lambda_n)\le0$ on the spectrum,
+$1/\lambda\le(\lambda_1+\lambda_n-\lambda)/(\lambda_1\lambda_n)$. With $s=\sum w_i\lambda_i$, the product is at most
+$s(\lambda_1+\lambda_n-s)/(\lambda_1\lambda_n)$, whose maximum over $s$ is at $s=(\lambda_1+\lambda_n)/2$.
+Equality holds when $g$ has equal weight on the two extreme eigenvectors. For $A=\operatorname{diag}(1,\kappa)$ this is the start
+$x_0=(\kappa,1)$, and the iteration reproduces that situation at every step.
+
+\paragraph{Steepest in which norm?} The direction minimizing $g^Td$ over $d^TMd\le1$ is proportional to $-M^{-1}g$. The negative
+gradient is ``steepest'' only for the Euclidean norm. With $M=H$ the steepest direction is Newton's.
+
+\paragraph{Line-search conditions.} For a descent direction $p$, with $0<c_1<c_2<1$:
+\begin{align}
+f(x+\alpha p)&\le f(x)+c_1\alpha\,g^Tp &&\text{(Armijo: enough decrease)}\\
+g(x+\alpha p)^Tp&\ge c_2\,g^Tp &&\text{(curvature: step not too short)}
+\end{align}
+Such steps exist when $f$ is bounded below along $p$. The line $f(x)+c_1\alpha g^Tp$ must cross the graph; at the first crossing
+$\alpha'$ the mean value theorem gives $\alpha''<\alpha'$ with $g(x+\alpha''p)^Tp=c_1g^Tp>c_2g^Tp$, and both conditions hold there
+strictly.
+
+\paragraph{Zoutendijk's theorem.} Let $\theta_k$ be the angle between $p_k$ and $-g_k$. The curvature condition gives
+$(g_{k+1}-g_k)^Tp_k\ge(c_2-1)g_k^Tp_k$, and Lipschitz continuity gives $(g_{k+1}-g_k)^Tp_k\le\alpha_kL\|p_k\|^2$. So
+$\alpha_k\ge\frac{(c_2-1)}{L}\frac{g_k^Tp_k}{\|p_k\|^2}$. Inserting this in Armijo's condition and summing,
+\begin{equation}
+\sum_k\cos^2\theta_k\,\|g_k\|^2<\infty .
+\end{equation}
+If the angles stay bounded away from $90^\circ$, then $\|g_k\|\to0$ from any start. The limit is stationarity, not a minimum.
+
+\paragraph{Conjugate gradients.} On a quadratic with exact steps the directions satisfy $p_i^TAp_j=0$ and the method ends in at most
+$n$ steps. The nonlinear version replaces the residual by $g$ and uses
+$\beta^{\mathrm{PR+}}=\max\{0,\,g_{k+1}^T(g_{k+1}-g_k)/\|g_k\|^2\}$. The clipping restarts the method when progress stalls.
+
+\subsection{T6. Second-order methods}
+
+\begin{assumption}\label{as:newton} $H$ is Lipschitz with constant $M$ near $x^*$, $g(x^*)=0$, and $H(x^*)$ is nonsingular.\end{assumption}
+
+\paragraph{Newton's quadratic rate.} From $x_{k+1}=x_k-H_k^{-1}g_k$ and $g(x^*)=0$,
+\begin{equation}
+e_{k+1}=H_k^{-1}\int_0^1\big(H_k-H(x^*+te_k)\big)e_k\,dt
+\quad\Longrightarrow\quad\|e_{k+1}\|\le\tfrac12M\|H_k^{-1}\|\,\|e_k\|^2 .
+\end{equation}
+The assumption is on \emph{nonsingularity}, not on positive definiteness: saddles and maxima attract the pure iteration just as well
+as minima do.
+
+\paragraph{A singular Hessian.} For $f=x^4$, Newton gives $x_{k+1}=x_k-\frac{4x_k^3}{12x_k^2}=\frac23x_k$. The quadratic rate is
+replaced by a linear one with ratio $2/3$. Powell's singular function is quartic along the null space of its Hessian, so the same
+ratio is expected.
+
+\paragraph{Affine invariance.} Let $x=Sz$ with $S$ nonsingular and $\tilde f(z)=f(Sz)$. Then $\tilde g=S^Tg$ and
+$\tilde H=S^THS$, so the Newton step is $\tilde p=-(S^THS)^{-1}S^Tg=S^{-1}p$. The iterates map onto each other exactly, and so do
+Armijo steps, since $\tilde g^T\tilde p=g^Tp$. For the gradient, $-\tilde g=-S^Tg\ne S^{-1}(-g)$ unless $S$ is orthogonal, and the
+condition number changes from $\kappa(H)$ to $\kappa(S^THS)$. Two things break Newton's invariance: rounding, and the shift
+$H+\tau I$, because $S^T(H+\tau I)S\ne\tilde H+\tau I$.
+
+\paragraph{Quasi-Newton methods.} Let $s=x_{k+1}-x_k$ and $y=g_{k+1}-g_k$. Taylor's theorem suggests that the next Hessian model
+satisfy the \emph{secant equation} $B_+s=y$. The BFGS update of the inverse $W=B^{-1}$,
+\begin{equation}
+W_+=(I-\rho sy^T)\,W\,(I-\rho ys^T)+\rho ss^T,\qquad \rho=1/(y^Ts),
+\end{equation}
+satisfies $W_+y=s$. If $W\succ0$ and $y^Ts>0$, then for $v\ne0$,
+$v^TW_+v=w^TWw+\rho(s^Tv)^2$ with $w=v-\rho(s^Tv)y$. Both terms are nonnegative, and they vanish together only if $s^Tv=0$ and
+$v=0$. So $W_+\succ0$. The curvature condition guarantees $y^Ts\ge(c_2-1)\alpha g_k^Tp_k>0$. This is why BFGS needs a Wolfe search
+and not mere backtracking. L-BFGS applies the same recursion to the last $m$ pairs without forming $W$, at cost $O(mn)$ instead of
+$O(n^2)$. BFGS is globally and superlinearly convergent for uniformly convex $f$ \cite{byrd1987}. No such guarantee holds in general
+for non-convex $f$ \cite{dai2002}.
+
+\paragraph{Trust regions.} Instead of choosing a length along a direction, minimize the model $m(p)=g^Tp+\frac12p^TBp$ over
+$\|p\|\le\Delta$. A vector $p$ is a global solution if and only if, for some $\lambda\ge0$,
+\begin{equation}
+(B+\lambda I)p=-g,\qquad\lambda(\Delta-\|p\|)=0,\qquad B+\lambda I\succeq0 .
+\end{equation}
+Sufficiency: $\hat m(q)=m(q)+\frac\lambda2\|q\|^2$ is convex with stationary point $p$, so
+$m(q)\ge m(p)+\frac\lambda2(\|p\|^2-\|q\|^2)$, and the last term is nonnegative because either $\lambda=0$ or
+$\|p\|=\Delta\ge\|q\|$. Necessity is proved in \cite{nocedal2006}. This is a rare non-convex problem that can be solved globally.
+$B$ may be indefinite, so negative curvature is used rather than repaired. That is why the SR1 update, which need not stay positive
+definite, is paired with a trust region.

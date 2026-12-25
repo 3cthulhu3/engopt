@@ -1,0 +1,28 @@
+{
+ "rows": [
+  {
+   "beam": "self-weight",
+   "scaled": false,
+   "solved": 100,
+   "largest_violation": 2.452903096195058e-07
+  },
+  {
+   "beam": "self-weight",
+   "scaled": true,
+   "solved": 100,
+   "largest_violation": 8.058997913451549e-09
+  },
+  {
+   "beam": "no self-weight",
+   "scaled": false,
+   "solved": 98,
+   "largest_violation": 1.2935742284003737e-06
+  },
+  {
+   "beam": "no self-weight",
+   "scaled": true,
+   "solved": 100,
+   "largest_violation": 9.815184442985014e-09
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "best": 326.61708676384137,
+ "rows": [
+  {
+   "solver": "slsqp",
+   "solved": 100,
+   "said_success": 100,
+   "median_work": 54.0,
+   "largest_violation": 5.8921882839513275e-09
+  },
+  {
+   "solver": "ipopt",
+   "solved": 100,
+   "said_success": 100,
+   "median_work": 109.0,
+   "largest_violation": 1.162721674496936e-08
+  },
+  {
+   "solver": "own sqp",
+   "solved": 100,
+   "said_success": 100,
+   "median_work": 99.0,
+   "largest_violation": 5.480607754293487e-09
+  },
+  {
+   "solver": "trust-constr",
+   "solved": 96,
+   "said_success": 0,
+   "median_work": 262.5,
+   "largest_violation": 0.6705616523316051
+  }
+ ],
+ "bounds": [
+  {
+   "gap": 0.01,
+   "ratio": 0.9900094046130572,
+   "lower": 323.35398760352183,
+   "boxes": 753,
+   "status": "gap reached",
+   "seconds": 0.06564847999999301
+  },
+  {
+   "gap": 0.001,
+   "ratio": 0.9990006586385917,
+   "lower": 326.29068479969555,
+   "boxes": 2871,
+   "status": "gap reached",
+   "seconds": 0.10114011099994968
+  },
+  {
+   "gap": 0.0001,
+   "ratio": 0.999900007396087,
+   "lower": 326.58442747085337,
+   "boxes": 9389,
+   "status": "gap reached",
+   "seconds": 0.1485135599999694
+  }
+ ],
+ "grid": {
+  "wool_mm": 108,
+  "foam_mm": 72,
+  "cost": 326.69463061002654,
+  "excess": 0.00023741515471065178,
+  "points": 50451
+ },
+ "b5": true,
+ "g1": true
+}

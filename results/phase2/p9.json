@@ -1,0 +1,945 @@
+{
+ "problems": {
+  "hs7": {
+   "errors": [
+    2.0178693638896674,
+    22.62210544941573,
+    21.210869485770402,
+    18.35949923000078,
+    13.374125756115394,
+    5.920469279550879,
+    2.2902238691283014,
+    0.6520098546758553,
+    0.08915814493761386,
+    0.002182389572287171,
+    1.3731788419154203e-06,
+    5.442358180161115e-13,
+    2.220446049250313e-16
+   ],
+   "ratios": [
+    0.27454290851600116,
+    0.2883118862282831
+   ],
+   "bfgs_errors": [
+    2.0178693638896674,
+    1.8028625049903473,
+    3.6458955165918305,
+    3.064773171277364,
+    1.0541345903290542,
+    0.2414238097263253,
+    0.022161016678075105,
+    0.00398350150849468,
+    9.571786548104956e-05,
+    2.486543454454643e-08,
+    1.3692757460182983e-11,
+    1.109138822452671e-14
+   ],
+   "ok": true,
+   "testable": true
+  },
+  "hs12": {
+   "errors": [
+    3.605551275463989,
+    21.95449840010015,
+    9.962923374801342,
+    4.049650342925456,
+    1.2679692879458309,
+    0.2024784143640826,
+    0.0058533430614740685,
+    5.328021529857059e-06,
+    3.283700752296894e-12,
+    2.220446049250313e-16
+   ],
+   "ratios": [
+    0.15550988987203396,
+    0.11567290172762412
+   ],
+   "bfgs_errors": [
+    3.605551275463989,
+    6.4031242374328485,
+    4.363973510154671,
+    1.2288050809084097,
+    0.7074736963582858,
+    0.2767615380183686,
+    0.02064553278739911,
+    0.0004741468167600378,
+    2.8986433862605625e-05,
+    1.4799893819313042e-08,
+    1.1546319456101628e-14
+   ],
+   "ok": true,
+   "testable": true
+  },
+  "hs43": {
+   "errors": [
+    2.449489742783178,
+    4.822862220714998,
+    1.5790849324497116,
+    0.35329259746823327,
+    0.05919490018158434,
+    0.0010813906625381491,
+    9.660288222068953e-07,
+    3.098761652737435e-13,
+    9.489809492268385e-16
+   ],
+   "ratios": [
+    0.30861286770415386,
+    0.8260852230247842
+   ],
+   "bfgs_errors": [
+    2.449489742783178,
+    0.7905694150420949,
+    0.25617788677365155,
+    0.22811928080332855,
+    0.08247143083028252,
+    0.07585160748805998,
+    0.0021333081141029176,
+    0.000262850595964115,
+    6.790129718674003e-05,
+    3.166384912872605e-05,
+    1.7119672143002284e-06,
+    1.2999859183145323e-07,
+    1.1242006926347616e-09,
+    1.5134563236912797e-11,
+    2.220776055868534e-14,
+    9.264917572290597e-16
+   ],
+   "ok": true,
+   "testable": true
+  },
+  "hs71": {
+   "errors": [
+    1.2647874126357084,
+    0.3551459713273195,
+    0.05627304961200138,
+    0.001650297922972294,
+    5.226883774013803e-07,
+    2.2533053249214274e-13,
+    6.008553267260379e-15
+   ],
+   "ratios": [
+    0.5211484494283115,
+    0.1919190728870211
+   ],
+   "bfgs_errors": [
+    1.2647874126357084,
+    0.19253681805690642,
+    0.016598137934960074,
+    0.00028128255429838263,
+    5.929330205030608e-06,
+    9.237344117681855e-09,
+    2.5119761991613313e-14,
+    3.235933512943961e-14,
+    1.7973272954250828e-14,
+    1.873169655843064e-13,
+    1.1221191680142523e-13,
+    4.628671447530878e-14,
+    1.1125038554176072e-13,
+    9.346917467220398e-14,
+    9.436921832172371e-14,
+    9.511858035942787e-14,
+    9.669271348486544e-14,
+    9.72628874711056e-14,
+    9.783830562101541e-14,
+    9.944673622556131e-14,
+    1.2922581097041756e-13,
+    1.2851573635532272e-13,
+    1.2830859551742812e-13,
+    1.2810150461244506e-13,
+    1.278944638829326e-13,
+    1.2768747357296394e-13,
+    1.2695243728157027e-13,
+    1.0730706136263729e-13,
+    1.4417193929558107e-13,
+    1.4535499286397424e-13,
+    1.1243024163383162e-13,
+    1.1527793760270624e-13,
+    1.1716404032812293e-13,
+    1.1735934382195312e-13,
+    1.1755474225330917e-13,
+    1.1775023514956416e-13,
+    1.1794582204099689e-13,
+    1.1814150246077164e-13,
+    1.1814150246077164e-13,
+    1.1814150246077164e-13,
+    1.1814150246077164e-13,
+    1.1814150246077164e-13,
+    1.1814150246077164e-13,
+    1.1814150246077164e-13,
+    1.1814150246077164e-13,
+    1.1814150246077164e-13,
+    1.1814150246077164e-13,
+    1.1814150246077164e-13,
+    1.1814150246077164e-13,
+    1.1814150246077164e-13,
+    1.1814150246077164e-13,
+    1.1814150246077164e-13,
+    1.1814150246077164e-13,
+    1.1814150246077164e-13,
+    1.1814150246077164e-13,
+    1.1814150246077164e-13,
+    1.1814150246077164e-13,
+    1.1814150246077164e-13,
+    1.1814150246077164e-13,
+    1.1814150246077164e-13,
+    1.1814150246077164e-13
+   ],
+   "ok": true,
+   "testable": true
+  },
+  "hs100": {
+   "errors": [
+    1.6967433578801103,
+    0.5658838718788844,
+    0.45316630253607065,
+    0.12451014340502085,
+    0.003917229506652286,
+    5.879786155843855e-06,
+    2.7531357139093434e-11,
+    2.7194799110210365e-16
+   ],
+   "ratios": [
+    0.3831805857532258,
+    0.7963510508380175
+   ],
+   "bfgs_errors": [
+    1.6967433578801103,
+    0.941089729442223,
+    0.7800571152711846,
+    0.7101565426685942,
+    0.45656796423065116,
+    0.4519889427332011,
+    0.47639599226997137,
+    0.1079718855972199,
+    0.117024409202489,
+    0.03283563191295551,
+    0.006404682525974684,
+    0.00040283187592379886,
+    5.212461277217183e-05,
+    1.0448918603419248e-06,
+    1.9480053326803275e-07,
+    8.010132730744472e-09,
+    6.101192745278922e-10,
+    5.68145353183174e-12,
+    1.3386712947536414e-13,
+    9.767596798244547e-15,
+    8.363045564649959e-15,
+    3.237304493769096e-15,
+    9.015564687193109e-15
+   ],
+   "ok": true,
+   "testable": true
+  }
+ },
+ "maratos": [
+  {
+   "angle": -0.3210651863245638,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.13991316571515455,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 3,
+   "bfgs without": 7
+  },
+  {
+   "angle": -0.03273159885651489,
+   "exact with": 3,
+   "exact without": 6,
+   "bfgs with": 2,
+   "bfgs without": 6
+  },
+  {
+   "angle": -0.12949947289195196,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 3,
+   "bfgs without": 7
+  },
+  {
+   "angle": -0.14508266569034878,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 3,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.290518245853265,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.4051438366771739,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 8
+  },
+  {
+   "angle": -0.32264680817695135,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.15278480268513195,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 3,
+   "bfgs without": 7
+  },
+  {
+   "angle": -0.20169723264443074,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 3,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.46696220016239054,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 8
+  },
+  {
+   "angle": 0.4198501605372782,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 8
+  },
+  {
+   "angle": 0.13587080414465136,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 3,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.2527320970790866,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.01515369632235175,
+   "exact with": 3,
+   "exact without": 6,
+   "bfgs with": 2,
+   "bfgs without": 6
+  },
+  {
+   "angle": 0.32589525837557,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 7
+  },
+  {
+   "angle": -0.05161945459989681,
+   "exact with": 4,
+   "exact without": 6,
+   "bfgs with": 2,
+   "bfgs without": 6
+  },
+  {
+   "angle": -0.16118754668623814,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 3,
+   "bfgs without": 7
+  },
+  {
+   "angle": -0.22210078449984094,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 7
+  },
+  {
+   "angle": -0.27366694315659656,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.025816843345248364,
+   "exact with": 3,
+   "exact without": 6,
+   "bfgs with": 2,
+   "bfgs without": 6
+  },
+  {
+   "angle": -0.06908793931556856,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 2,
+   "bfgs without": 6
+  },
+  {
+   "angle": 0.1631806204725954,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 3,
+   "bfgs without": 7
+  },
+  {
+   "angle": -0.48715951763319343,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 8
+  },
+  {
+   "angle": -0.0522980984612792,
+   "exact with": 4,
+   "exact without": 6,
+   "bfgs with": 2,
+   "bfgs without": 6
+  },
+  {
+   "angle": -0.13481919886760863,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 3,
+   "bfgs without": 7
+  },
+  {
+   "angle": -0.30460240012844597,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.09486587100605282,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 2,
+   "bfgs without": 7
+  },
+  {
+   "angle": -0.06468684404935543,
+   "exact with": 4,
+   "exact without": 6,
+   "bfgs with": 2,
+   "bfgs without": 6
+  },
+  {
+   "angle": -0.20000849625485018,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 3,
+   "bfgs without": 7
+  },
+  {
+   "angle": -0.29058387876378045,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.3746240571921795,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 8
+  },
+  {
+   "angle": 0.29746231552143265,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.106709676684979,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 2,
+   "bfgs without": 7
+  },
+  {
+   "angle": -0.15489942133270784,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 3,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.4468197909796484,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 8
+  },
+  {
+   "angle": 0.06337737450254555,
+   "exact with": 4,
+   "exact without": 6,
+   "bfgs with": 2,
+   "bfgs without": 6
+  },
+  {
+   "angle": -0.06723726038004796,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 2,
+   "bfgs without": 6
+  },
+  {
+   "angle": 0.40044959900422206,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 8
+  },
+  {
+   "angle": -0.1806581960981376,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 3,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.19599487013378336,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 3,
+   "bfgs without": 7
+  },
+  {
+   "angle": -0.18617967273762992,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 3,
+   "bfgs without": 7
+  },
+  {
+   "angle": -0.23844695368820001,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.20084088950085544,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 3,
+   "bfgs without": 7
+  },
+  {
+   "angle": -0.2721080210926423,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 7
+  },
+  {
+   "angle": -0.006889677015119222,
+   "exact with": 3,
+   "exact without": 6,
+   "bfgs with": 1,
+   "bfgs without": 6
+  },
+  {
+   "angle": 0.08002845302055617,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 2,
+   "bfgs without": 7
+  },
+  {
+   "angle": -0.31109363524554157,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.23124065835844465,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.04848306462463026,
+   "exact with": 4,
+   "exact without": 6,
+   "bfgs with": 2,
+   "bfgs without": 6
+  },
+  {
+   "angle": 0.12150325962593767,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 3,
+   "bfgs without": 7
+  },
+  {
+   "angle": -0.1278556832031701,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 3,
+   "bfgs without": 7
+  },
+  {
+   "angle": -0.07980674007936617,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 2,
+   "bfgs without": 7
+  },
+  {
+   "angle": -0.005170322082943768,
+   "exact with": 3,
+   "exact without": 6,
+   "bfgs with": 1,
+   "bfgs without": 6
+  },
+  {
+   "angle": -0.03002908759383016,
+   "exact with": 3,
+   "exact without": 6,
+   "bfgs with": 2,
+   "bfgs without": 6
+  },
+  {
+   "angle": 0.17563922284962308,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 3,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.0771775044961992,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 2,
+   "bfgs without": 7
+  },
+  {
+   "angle": -0.0837293570075337,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 2,
+   "bfgs without": 7
+  },
+  {
+   "angle": -0.498197646393181,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 8
+  },
+  {
+   "angle": 0.2940310607755042,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.01938422114433558,
+   "exact with": 3,
+   "exact without": 6,
+   "bfgs with": 2,
+   "bfgs without": 6
+  },
+  {
+   "angle": -0.17345533618873,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 3,
+   "bfgs without": 7
+  },
+  {
+   "angle": -4.4977588806061064e-05,
+   "exact with": 2,
+   "exact without": 5,
+   "bfgs with": 1,
+   "bfgs without": 5
+  },
+  {
+   "angle": -0.40655406650538195,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 8
+  },
+  {
+   "angle": 0.40470407255335283,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 8
+  },
+  {
+   "angle": 0.48973616758450345,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 8
+  },
+  {
+   "angle": -0.44126478248441703,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 8
+  },
+  {
+   "angle": -0.1417687814086186,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 3,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.23006457781908352,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 7
+  },
+  {
+   "angle": -0.1857618687821173,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 3,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.06704975836444893,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 2,
+   "bfgs without": 6
+  },
+  {
+   "angle": -0.08342903768497012,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 2,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.2742121576308749,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.45846440096403385,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 8
+  },
+  {
+   "angle": 0.3883954263166767,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 8
+  },
+  {
+   "angle": 0.1209354652000495,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 3,
+   "bfgs without": 7
+  },
+  {
+   "angle": -0.3397256873319302,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.44706208331166275,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 8
+  },
+  {
+   "angle": -0.47636757132822394,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 8
+  },
+  {
+   "angle": -0.20229054357913856,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 3,
+   "bfgs without": 7
+  },
+  {
+   "angle": -0.2183865068994042,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.1718259817227047,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 3,
+   "bfgs without": 7
+  },
+  {
+   "angle": -0.012636933927488547,
+   "exact with": 3,
+   "exact without": 6,
+   "bfgs with": 1,
+   "bfgs without": 6
+  },
+  {
+   "angle": -0.40711145124255277,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 8
+  },
+  {
+   "angle": -0.48714211225506965,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 8
+  },
+  {
+   "angle": 0.10431574677363786,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 2,
+   "bfgs without": 7
+  },
+  {
+   "angle": -0.008516667659073884,
+   "exact with": 3,
+   "exact without": 6,
+   "bfgs with": 1,
+   "bfgs without": 6
+  },
+  {
+   "angle": 0.10138212134040114,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 2,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.06402386386553449,
+   "exact with": 4,
+   "exact without": 6,
+   "bfgs with": 2,
+   "bfgs without": 6
+  },
+  {
+   "angle": 0.39045910829968,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 8
+  },
+  {
+   "angle": 0.41839685787059677,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 8
+  },
+  {
+   "angle": -0.311742838897635,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.4421208694705342,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 8
+  },
+  {
+   "angle": 0.28772662632278356,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.13902625222296638,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 3,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.15960726749094933,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 3,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.04606022990064251,
+   "exact with": 4,
+   "exact without": 6,
+   "bfgs with": 2,
+   "bfgs without": 6
+  },
+  {
+   "angle": 0.4172632996428407,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 8
+  },
+  {
+   "angle": -0.26673679379986126,
+   "exact with": 5,
+   "exact without": 7,
+   "bfgs with": 4,
+   "bfgs without": 7
+  },
+  {
+   "angle": 0.09931599226958088,
+   "exact with": 4,
+   "exact without": 7,
+   "bfgs with": 2,
+   "bfgs without": 7
+  }
+ ],
+ "medians": {
+  "exact with": 4.0,
+  "exact without": 7.0,
+  "bfgs with": 3.0,
+  "bfgs without": 7.0
+ },
+ "ratio": 1.75,
+ "p9a_holds": true,
+ "p9b_holds": true
+}

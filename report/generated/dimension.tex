@@ -1,0 +1,16 @@
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+&& \multicolumn{4}{c}{Iterations} & \multicolumn{4}{c}{Time (ms)}\\\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Function & $n$ & BFGS & L-BFGS & \multicolumn{2}{c}{SciPy: both} & BFGS & L-BFGS & \multicolumn{2}{c}{SciPy: both}\\\midrule
+quadratic & 10 & 72 & 138 & 15 & 133 & 2 & 6.4 & 1.1 & 2.8 \\
+ & 30 & 200 & 564 & 37 & 558 & 6.5 & 28 & 2.6 & 12 \\
+ & 100 & 496 & 738 & 97 & 744 & 45 & 39 & 17 & 18 \\
+ & 300 & 843 & 813 & 232 & 812 & 636 & 43 & 513 & 26 \\
+ & 1\,000 & 1079 & 848 & -- & 850 & 8\,990 & 58 & -- & 55 \\\midrule
+Rosenbrock & 10 & 32 & 32 & 40 & 32 & 1.3 & 1.9 & 4.4 & 1.1 \\
+ & 30 & 54 & 42 & 47 & 42 & 2.5 & 2.4 & 4.6 & 1.4 \\
+ & 100 & 64 & 45 & 138 & 45 & 5.2 & 2.6 & 25 & 1.6 \\
+ & 300 & 66 & 45 & 382 & 45 & 37 & 3.1 & 857 & 2.1 \\
+ & 1\,000 & 69 & 46 & -- & 46 & 480 & 3.9 & -- & 3.8 \\
+\bottomrule
+\end{tabular}

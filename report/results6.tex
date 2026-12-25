@@ -1,0 +1,115 @@
+\section{Results of Phase 6}
+\label{sec:results6}
+\textbf{Data status.} The catalogue is a list of 42 areas that the literature uses for the ten-bar truss, taken from a table in \cite{mcts2023}; it is not the list of a supplier. The ranges of the uncertain data are \textbf{assumptions}: wool and foam conductivity $\pm10\,\%$, pipe $\pm5$\,K, air $\pm10$\,K,
+independent and uniform. All prices remain placeholders. The controlled system of the learning example is invented.
+
+\begin{table}[h]\centering\small
+\caption{Outcome of every statement registered before any code was written.}\label{tab:verdicts6}
+\begin{tabular}{llp{104mm}}
+\toprule
+Statement & Outcome & Content\\\midrule
+E1 & \VEOne & Continuous areas rounded up: feasible, at least 3\,\% too heavy\\
+E2 & \VETwo & HiGHS finds 2490.56\,kg and proves it within 30 minutes\\
+E3 & \VEThree & The own tree search proves the same optimum\\
+E4 & \VEFour & The catalogue costs 3 to 8\,\% against continuous areas in the same range\\
+E5 & \VEFive & Local search from random starts reaches the optimum in fewer than half of the runs\\
+E6 & \VESix & Solution time of the plain program: 5 times from one to two bays, 10 times to three (or one hour)\\
+F1 & \VFOne & The Phase 4 design exceeds the limit in 40 to 60\,\% of the cases\\
+F2 & \VFTwo & The hottest case is the predicted corner\\
+F3 & \VFThree & Safety in the whole box costs less than 3\,\%\\
+F4 & \VFFour & Allowing 1\,\% violations saves less than 1\,\%\\
+F5 & \VFFive & Designs from 100 random cases: violation probability as in theory\\
+F6 & \VFSix & Random price: design for the mean price; largest regret below 2\,\%\\
+L1 & \VDifOne & Implicit derivatives equal differences of re-solved problems to $10^{-4}$\\
+L2 & \VDifTwo & The derivative jumps where the temperature limit stops mattering\\
+L3 & \VDifThree & Learned terminal cost removes at least 80\,\% of the excess\\
+L4 & \VDifFour & Learned cost beats the Riccati cost by at least 0.5\,\%\\
+L5 & \VDifFive & Nelder--Mead needs at least three times as many simulations\\
+L6 & \VDifSix & Excess at least doubles on starts twice as large\\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Topic E: the truss from a catalogue}
+\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{3.4pt}
+\caption{Designs of the ten-bar truss. All meet the limits of 25\,ksi and 2\,in, checked with the force method.}\label{tab:catdesigns}\input{generated/catdesigns}\end{table}
+\textbf{The published design is optimal.} Its mass of \QBest\,kg (\QLb\,lb) had been reported by several heuristic methods, for which it is only the best design found. The own search proves in \QOwnS\,s and \QOwnN{} nodes that no design from this catalogue is lighter. As a second proof, HiGHS solved the same program on 64 cells of the
+force plane, with \QCellN{} nodes in \QCellS\,s, and found the same design.
+
+\textbf{The steps of the catalogue cost almost nothing (E4 failed).} Against the best continuous design with the same smallest area, \QCont\,kg (proven $\ge$ \QContLow\,kg), the catalogue costs \QStep\,\%, not 3 to 8\,\%. What costs is its smallest section: raising the lower limit from 0.1 to 1.62\,in$^2$ adds \QMin\,\%. The prediction mixed up the two effects.
+A designer should ask for thinner sections, not for finer steps.
+
+\textbf{Rounding is a poor use of a good solution.} Rounding up costs \QRound\,\%, rounding to the nearest size \QNear\,\%. In this case both are feasible, but nothing guarantees that: in a statically indeterminate truss a thicker bar attracts force. Local search from the rounded design found the optimum after \QPolish{} changes. From random feasible designs it
+did so in \QHit{} of 100 runs (95\,\% interval \QHitLo{} to \QHitHi\,\%); the median result was \QLocMed\,\% too heavy, the worst \QLocMax\,\% (Figure~\ref{fig:catalogue}b).
+
+\begin{figure}[h]\centering\includegraphics[width=\textwidth]{catalogue}
+\caption{(a) Proven lower bound on the mass during the search. (b) Results of 100 local searches from random feasible designs, against the proven optimum. Dashed: the continuous optimum rounded up.}\label{fig:catalogue}\end{figure}
+
+\textbf{The formulation matters more than the solver (E2 failed).} On the plain program HiGHS (version 1.16, default settings) had proven \QHalfLow\,kg after the 30 minutes of the prediction, against an optimum of \QBest. After one hour the bound was \QPlainLow\,kg and the best design \QPlainMass\,kg, \QPlainOver\,\% too heavy, after \QPlainN{} nodes. (The one-hour runs shared two
+processor cores with other work.) Table~\ref{tab:catrelax} shows why force space helps: with nothing known about the forces, the relaxation is worth \emph{less than 40\,\%} of the optimum. Cutting the plane of redundant forces into $16\times16$ cells lifts it to within 1\,\%. The program and its integer variables stay the same.
+This is not a statement about other commercial solvers or other formulations in the literature, which were not tested.
+
+\begin{table}[h]\centering\small
+\caption{Linear relaxation of the catalogue program (optimum \QBest\,kg) when the plane of redundant forces is cut into cells: the lowest value over all cells. ``None'': only the design limits are known. ``1'': after shrinking the plane by linear programs.}\label{tab:catrelax}\input{generated/catrelax}\end{table}
+\begin{table}[h]\centering\small
+\caption{Growth with size: cantilevers with crossed bays. HiGHS on the plain program, one hour at most, and the own search, 15 minutes at most. Two bays: the ten-bar truss with its published load. The other loads are set so that equal areas of 20\,in$^2$ just meet the limits. Gap: distance between bound and best design.}\label{tab:catbays}\input{generated/catbays}\end{table}
+The advantage has the limit already seen in Phase~3. Each bay adds one redundant force, and the cost of the own search grows steeply with their number. For trusses with many redundant bars it is no solution (Table~\ref{tab:catbays}: four bays stayed open after 15 minutes).
+
+\subsection{Topic F: insulation when the data are uncertain}
+\begin{table}[h]\centering\small
+\caption{Insulation designs. Cost at nominal data. Violations: share of 20\,000 random cases, not used for the design, above 120\,$^\circ$C. Hottest case: the corner of the box.}\label{tab:robust}\setlength{\tabcolsep}{4pt}\input{generated/robustdesigns}\end{table}
+\textbf{The optimum of Phase 4 fails half of the time.} It sits exactly on the limit, so \RViol\,\% of the random cases exceed it, by up to 19\,K. An optimizer moves to the edge of what the model allows; it has no reason to leave a margin that nobody asked for.
+
+\textbf{Safety is cheap here.} The design that is safe in the whole box costs \RExtra\,\% more (Table~\ref{tab:robust}), by moving about 17\,mm to the wool and 13\,mm away from the foam. It also stays cheaper than wool alone. Accepting 1\,\% violations saves only \RSave\,\% compared with full safety, while its hottest case reaches \RChanceHot\,$^\circ$C. For this problem the simple corner design is the better choice.
+The reason is a flat optimum: the cost barely changes along the curve of designs at the limit.
+
+\textbf{Random scenarios (F5).} Designs made safe for 100 random cases violate the limit in \RScen\,\% of new cases on average (theory for perfectly ordered cases: 0.99\,\%), and \RScenAbove\,\% of them in more than 1\,\% (theory: 37\,\%). The worst of 200 such designs violated it in \RScenMax\,\% of the cases. So a design tested on 100 cases without a failure is not a design with less than
+1\,\% failures.
+
+\begin{figure}[h]\centering\includegraphics[width=\textwidth]{uncertain}
+\caption{(a) Temperature between wool and foam over 20\,000 random cases, for three designs. (b) Extra cost of three designs if the heat price turns out differently, against the design that would have been best for that price.}\label{fig:uncertain}\end{figure}
+
+\textbf{Uncertain price (F6 failed in its second half).} Minimizing the expected cost over 20\,000 random prices gives the design for the mean price to \RSto\,mm, as the linearity argument says. But the price matters more than predicted. The design with the smallest largest regret still costs up to \RRegRel\,\% more than the best one if the heat price is 0.04\,\texteuro/kWh, and
+\RRegHi\,\% at 0.16. The absolute regret is \RReg\,\texteuro{} per metre at both ends, as theory requires. The threshold of 2\,\% came from the idea of a flat optimum, which holds for changes of 10\,\% (Phase~4), not for a factor of four.
+
+\subsection{Topic L: derivatives of solutions, and learning}
+\begin{table}[h]\centering\small
+\caption{How the optimal insulation changes if one datum rises by 1\,\% of its value, from one linear system. Error: against differences of re-solved problems.}\label{tab:sens}\input{generated/sensitivities}\end{table}
+\textbf{Derivatives.} One linear system gives all 16 thickness derivatives (Table~\ref{tab:sens}) with relative errors of at most \LErr. The comparison by re-solving 32 times took \LTime{} times as long. The derivatives hold only while the active constraints stay the same.
+
+\textbf{The kink (L2).} The predicted jump exists: \LLeft\,mm of wool per kelvin below, \LRight{} above. But it lies at \LKink\,$^\circ$C, the pipe temperature itself, and for another reason than expected. With these prices the optimizer would always like less wool. The limit stops mattering only when the wool has vanished and foam touches the pipe. At this point the limit and the bound
+``wool $\ge0$'' describe the same condition, the active constraints are dependent, and the code refuses to give a derivative. Physically the wool exists only because of the temperature limit.
+
+\begin{table}[h]\centering\small
+\caption{MPC with a horizon of three steps and three terminal costs: mean closed-loop cost above the reference, the constrained problem solved over a long horizon (relative duality gap below \LGapRef).}\label{tab:learned}\input{generated/learned}\end{table}
+\textbf{Learning a terminal cost.} The learned cost removes \LRemoved\,\% of the excess that the controller without a terminal cost has (Table~\ref{tab:learned}). It is \LLead\,\% cheaper than the Riccati cost on starts it has never seen (95\,\% bootstrap interval \LLeadCI\,\%). The gradient method needed \LGrad{} simulated closed loops per start to come within 1\,\% of the best training
+cost, Nelder--Mead \LSimplex{} \cite{neldermead1965}.
+
+\emph{The mean hides something.} The learned cost is better in only \LBetter\,\% of the held-out starts, by \LGain\,\% in the median. In the other \LWorse\,\% it is worse, by \LLoss\,\% in the median. A follow-up shows why: every manoeuvre ends in a phase without active force limit, where the Riccati cost is exactly optimal, and the
+learned cost gives away \LSmall\,\% there. In the quarter of the starts with the smallest cost it wins only \LQuart\,\% of the comparisons. One quadratic function has to serve both regimes. On starts twice as large the excess grows from \LHeld{} to
+\LFar\,\%. No property of the training guarantees stability; without active limits the learned loop is stable (spectral radius \LRadius), which was checked afterwards.
+
+\begin{figure}[h]\centering\includegraphics[width=\textwidth]{learning}
+\caption{(a) Training cost against the number of simulated closed loops per start; a gradient counts as two. (b) Follow-up: excess cost against the horizon, for 1000 other starts.}\label{fig:learning}\end{figure}
+
+\textbf{Is it worth it? Not here.} Figure~\ref{fig:learning}b gives the plain alternative. With the Riccati cost, four steps instead of three reduce the excess from \LThree{} to \LFour\,\%, and five steps to \LFive\,\%, below the learned three-step controller (\LLearnB\,\%). Two more steps cost next to nothing, need no training data and keep the theory. Learning would pay where the horizon
+cannot be extended, or where the model of the cost is unknown.
+
+\begin{table}[h]\centering\small
+\caption{Follow-up: number of training starts, five training sets each, judged on the same 1000 other starts. Riccati cost there: \LRicB\,\%.}\label{tab:trainsize}\input{generated/trainsize}\end{table}
+With three starts for ten parameters (Table~\ref{tab:trainsize}) the training cost looks nearly perfect while the held-out excess is several times larger: overfitting in its simplest form. With 100 starts the two agree.
+
+\subsection{Checks and corrections of Phase 6}
+Gate criteria: G1, every topic has an answer against its baseline (above). G2, independent checks of trusses (largest use of a limit \QUse\,\%), insulation designs and derivatives: \VNTwo. G3, two different tree searches agree on the catalogue optimum: \VNThree. G4, sources and assumptions are marked as above. G5, all statements were run and reported; \VCount{} of 18 failed.
+\begin{itemize}
+\item On small trusses with up to a million possible designs, both searches and the plain program were compared with complete enumeration in the tests and agreed.
+\item The gradient through the controller agrees with differences of simulations, and with the general routine of \eqref{eq:implicit} to \LCross.
+\item \textbf{Two reference solvers were discarded in development.} A primal-dual active set iteration cycled on some starts, and a projected Newton method stalled on others; both would have produced a wrong reference without any warning. The dual active set method of Phase~2 replaced them, and each reference value now carries a duality gap.
+\item The specification planned JAX from this phase on. It was not needed: the derivatives above are one linear system and one backward recursion, and the existing second-order differentiation supplies the rest. One dependency less.
+\end{itemize}
+
+\section{Reproducibility of Phase 6}
+All experiments except the comparison of bays and the long runs of the plain program were repeated from a fresh install with NumPy 2.5.5, in a folder whose name contains spaces and non-ASCII letters. Verdicts and counts were identical, and all values agreed to a relative $10^{-6}$, apart from
+regrets close to zero, which differ by less than $10^{-7}$ of the cost. Times differ from run to run.
+
+\section{Limits of Phase 6}
+The catalogue optimum holds for one load case, stress and displacement limits, without buckling. The uncertainty box is assumed; real tolerances of installed insulation, ageing and moisture were not studied, nor was the uncertainty of the surface heat transfer. The learning example has ten parameters and an exactly known linear model. It illustrates the
+mechanism and is no evidence about large networks.

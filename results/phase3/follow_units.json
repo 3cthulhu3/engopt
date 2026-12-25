@@ -1,0 +1,113 @@
+{
+ "rows": [
+  {
+   "areas_scaled": true,
+   "limits_scaled": true,
+   "mass_scaled": true,
+   "solved": 100,
+   "interval": [
+    0.9630065017930143,
+    1.0
+   ],
+   "messages": {
+    "Optimization terminated successfully": 100
+   }
+  },
+  {
+   "areas_scaled": true,
+   "limits_scaled": true,
+   "mass_scaled": false,
+   "solved": 79,
+   "interval": [
+    0.7002003116591013,
+    0.858343459380847
+   ],
+   "messages": {
+    "Positive directional derivative for linesearch": 58,
+    "Optimization terminated successfully": 42
+   }
+  },
+  {
+   "areas_scaled": true,
+   "limits_scaled": false,
+   "mass_scaled": true,
+   "solved": 100,
+   "interval": [
+    0.9630065017930143,
+    1.0
+   ],
+   "messages": {
+    "Optimization terminated successfully": 99,
+    "Positive directional derivative for linesearch": 1
+   }
+  },
+  {
+   "areas_scaled": true,
+   "limits_scaled": false,
+   "mass_scaled": false,
+   "solved": 76,
+   "interval": [
+    0.6676766365018553,
+    0.8330867444305122
+   ],
+   "messages": {
+    "Positive directional derivative for linesearch": 75,
+    "Optimization terminated successfully": 25
+   }
+  },
+  {
+   "areas_scaled": false,
+   "limits_scaled": true,
+   "mass_scaled": true,
+   "solved": 87,
+   "interval": [
+    0.7901964855992357,
+    0.9224283257275948
+   ],
+   "messages": {
+    "Positive directional derivative for linesearch": 30,
+    "Optimization terminated successfully": 70
+   }
+  },
+  {
+   "areas_scaled": false,
+   "limits_scaled": true,
+   "mass_scaled": false,
+   "solved": 0,
+   "interval": [
+    3.469446951953614e-18,
+    0.03699349820698568
+   ],
+   "messages": {
+    "Positive directional derivative for linesearch": 100
+   }
+  },
+  {
+   "areas_scaled": false,
+   "limits_scaled": false,
+   "mass_scaled": true,
+   "solved": 84,
+   "interval": [
+    0.7557973061072976,
+    0.8990471151119521
+   ],
+   "messages": {
+    "Positive directional derivative for linesearch": 65,
+    "Optimization terminated successfully": 35
+   }
+  },
+  {
+   "areas_scaled": false,
+   "limits_scaled": false,
+   "mass_scaled": false,
+   "solved": 0,
+   "interval": [
+    3.469446951953614e-18,
+    0.03699349820698568
+   ],
+   "messages": {
+    "Positive directional derivative for linesearch": 100
+   }
+  }
+ ]
+}

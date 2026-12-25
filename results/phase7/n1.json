@@ -1,0 +1,393 @@
+{
+ "rows": [
+  {
+   "problem": "quadratic",
+   "n": 10,
+   "solver": "BFGS",
+   "reached": 30,
+   "iterations": 72.0,
+   "seconds": 0.002018707499928496,
+   "seconds_q25": 0.001959983250003461,
+   "seconds_q75": 0.0020987325000305646
+  },
+  {
+   "problem": "quadratic",
+   "n": 10,
+   "solver": "L-BFGS",
+   "reached": 30,
+   "iterations": 137.5,
+   "seconds": 0.006378883000024871,
+   "seconds_q25": 0.0061168827500637235,
+   "seconds_q75": 0.007242689750000864
+  },
+  {
+   "problem": "quadratic",
+   "n": 10,
+   "solver": "SciPy BFGS",
+   "reached": 30,
+   "iterations": 15.0,
+   "seconds": 0.001057343000070432,
+   "seconds_q25": 0.000993230500057507,
+   "seconds_q75": 0.0011271665000549547
+  },
+  {
+   "problem": "quadratic",
+   "n": 10,
+   "solver": "SciPy L-BFGS-B",
+   "reached": 30,
+   "iterations": 133.0,
+   "seconds": 0.0028094414999486617,
+   "seconds_q25": 0.0025433880001628495,
+   "seconds_q75": 0.0031391297500249493
+  },
+  {
+   "problem": "quadratic",
+   "n": 30,
+   "solver": "BFGS",
+   "reached": 30,
+   "iterations": 199.5,
+   "seconds": 0.006462425499989877,
+   "seconds_q25": 0.006326744000034523,
+   "seconds_q75": 0.007046767749955052
+  },
+  {
+   "problem": "quadratic",
+   "n": 30,
+   "solver": "L-BFGS",
+   "reached": 30,
+   "iterations": 563.5,
+   "seconds": 0.027872981999962576,
+   "seconds_q25": 0.02625478425017036,
+   "seconds_q75": 0.029320660999985648
+  },
+  {
+   "problem": "quadratic",
+   "n": 30,
+   "solver": "SciPy BFGS",
+   "reached": 30,
+   "iterations": 37.0,
+   "seconds": 0.0026328870001179894,
+   "seconds_q25": 0.002575863000060963,
+   "seconds_q75": 0.002780017000020507
+  },
+  {
+   "problem": "quadratic",
+   "n": 30,
+   "solver": "SciPy L-BFGS-B",
+   "reached": 30,
+   "iterations": 558.0,
+   "seconds": 0.011741243999949802,
+   "seconds_q25": 0.011360839750068408,
+   "seconds_q75": 0.012198706250160285
+  },
+  {
+   "problem": "quadratic",
+   "n": 100,
+   "solver": "BFGS",
+   "reached": 30,
+   "iterations": 496.5,
+   "seconds": 0.04452419749986802,
+   "seconds_q25": 0.04172248175007098,
+   "seconds_q75": 0.047647331749999466
+  },
+  {
+   "problem": "quadratic",
+   "n": 100,
+   "solver": "L-BFGS",
+   "reached": 30,
+   "iterations": 738.5,
+   "seconds": 0.039309546000026785,
+   "seconds_q25": 0.037589622249925014,
+   "seconds_q75": 0.041625580000015816
+  },
+  {
+   "problem": "quadratic",
+   "n": 100,
+   "solver": "SciPy BFGS",
+   "reached": 30,
+   "iterations": 97.0,
+   "seconds": 0.0165888819999509,
+   "seconds_q25": 0.01606178099996214,
+   "seconds_q75": 0.016968198499967002
+  },
+  {
+   "problem": "quadratic",
+   "n": 100,
+   "solver": "SciPy L-BFGS-B",
+   "reached": 30,
+   "iterations": 743.5,
+   "seconds": 0.017538925000053496,
+   "seconds_q25": 0.016652285249904253,
+   "seconds_q75": 0.01864952099998618
+  },
+  {
+   "problem": "quadratic",
+   "n": 300,
+   "solver": "BFGS",
+   "reached": 30,
+   "iterations": 843.0,
+   "seconds": 0.6363439770000241,
+   "seconds_q25": 0.6234045772500849,
+   "seconds_q75": 0.6493038604999697
+  },
+  {
+   "problem": "quadratic",
+   "n": 300,
+   "solver": "L-BFGS",
+   "reached": 30,
+   "iterations": 813.0,
+   "seconds": 0.04285171750007066,
+   "seconds_q25": 0.042243411250069585,
+   "seconds_q75": 0.043572363249950286
+  },
+  {
+   "problem": "quadratic",
+   "n": 300,
+   "solver": "SciPy BFGS",
+   "reached": 30,
+   "iterations": 231.5,
+   "seconds": 0.5132698394999125,
+   "seconds_q25": 0.5114957902500805,
+   "seconds_q75": 0.5209967107500688
+  },
+  {
+   "problem": "quadratic",
+   "n": 300,
+   "solver": "SciPy L-BFGS-B",
+   "reached": 30,
+   "iterations": 812.5,
+   "seconds": 0.026305406999995284,
+   "seconds_q25": 0.02588979075011366,
+   "seconds_q75": 0.026752877499973238
+  },
+  {
+   "problem": "quadratic",
+   "n": 1000,
+   "solver": "BFGS",
+   "reached": 30,
+   "iterations": 1079.0,
+   "seconds": 8.9896075475001,
+   "seconds_q25": 8.800477279250003,
+   "seconds_q75": 9.219429201000139
+  },
+  {
+   "problem": "quadratic",
+   "n": 1000,
+   "solver": "L-BFGS",
+   "reached": 30,
+   "iterations": 848.5,
+   "seconds": 0.058208727000192084,
+   "seconds_q25": 0.05750815850001345,
+   "seconds_q75": 0.059738700750017415
+  },
+  {
+   "problem": "quadratic",
+   "n": 1000,
+   "solver": "SciPy L-BFGS-B",
+   "reached": 30,
+   "iterations": 850.5,
+   "seconds": 0.055009919999974954,
+   "seconds_q25": 0.05437379675026932,
+   "seconds_q75": 0.055857829500155276
+  },
+  {
+   "problem": "Rosenbrock",
+   "n": 10,
+   "solver": "BFGS",
+   "reached": 30,
+   "iterations": 31.5,
+   "seconds": 0.0012856769999416429,
+   "seconds_q25": 0.0012270705002492832,
+   "seconds_q75": 0.001350138000361767
+  },
+  {
+   "problem": "Rosenbrock",
+   "n": 10,
+   "solver": "L-BFGS",
+   "reached": 30,
+   "iterations": 32.0,
+   "seconds": 0.0018712069997945946,
+   "seconds_q25": 0.0017766752499710492,
+   "seconds_q75": 0.0019278670000630882
+  },
+  {
+   "problem": "Rosenbrock",
+   "n": 10,
+   "solver": "SciPy BFGS",
+   "reached": 30,
+   "iterations": 40.5,
+   "seconds": 0.004386553499898582,
+   "seconds_q25": 0.002977328749921071,
+   "seconds_q75": 0.006511335500022142
+  },
+  {
+   "problem": "Rosenbrock",
+   "n": 10,
+   "solver": "SciPy L-BFGS-B",
+   "reached": 30,
+   "iterations": 32.0,
+   "seconds": 0.0010725404997629084,
+   "seconds_q25": 0.001018821000116077,
+   "seconds_q75": 0.0011126497500981714
+  },
+  {
+   "problem": "Rosenbrock",
+   "n": 30,
+   "solver": "BFGS",
+   "reached": 30,
+   "iterations": 54.0,
+   "seconds": 0.0025456915000177105,
+   "seconds_q25": 0.0024424217498335565,
+   "seconds_q75": 0.002706751750110925
+  },
+  {
+   "problem": "Rosenbrock",
+   "n": 30,
+   "solver": "L-BFGS",
+   "reached": 30,
+   "iterations": 42.0,
+   "seconds": 0.0024485539997840533,
+   "seconds_q25": 0.0023832942500803256,
+   "seconds_q75": 0.0026113914998404653
+  },
+  {
+   "problem": "Rosenbrock",
+   "n": 30,
+   "solver": "SciPy BFGS",
+   "reached": 30,
+   "iterations": 47.0,
+   "seconds": 0.0045791025002017705,
+   "seconds_q25": 0.004264449749939558,
+   "seconds_q75": 0.005625366500339624
+  },
+  {
+   "problem": "Rosenbrock",
+   "n": 30,
+   "solver": "SciPy L-BFGS-B",
+   "reached": 30,
+   "iterations": 42.0,
+   "seconds": 0.0013799014998312487,
+   "seconds_q25": 0.0013445997501548845,
+   "seconds_q75": 0.001397998000015832
+  },
+  {
+   "problem": "Rosenbrock",
+   "n": 100,
+   "solver": "BFGS",
+   "reached": 30,
+   "iterations": 64.0,
+   "seconds": 0.005233204499972999,
+   "seconds_q25": 0.0051470357500420505,
+   "seconds_q75": 0.005313168750262776
+  },
+  {
+   "problem": "Rosenbrock",
+   "n": 100,
+   "solver": "L-BFGS",
+   "reached": 30,
+   "iterations": 45.0,
+   "seconds": 0.0026030830001673166,
+   "seconds_q25": 0.0024983877501654206,
+   "seconds_q75": 0.002670464750053725
+  },
+  {
+   "problem": "Rosenbrock",
+   "n": 100,
+   "solver": "SciPy BFGS",
+   "reached": 30,
+   "iterations": 138.0,
+   "seconds": 0.025338553999972646,
+   "seconds_q25": 0.024763549000226703,
+   "seconds_q75": 0.026584333500181856
+  },
+  {
+   "problem": "Rosenbrock",
+   "n": 100,
+   "solver": "SciPy L-BFGS-B",
+   "reached": 30,
+   "iterations": 45.0,
+   "seconds": 0.0015984429996933613,
+   "seconds_q25": 0.0015504257499969754,
+   "seconds_q75": 0.0016523497498610595
+  },
+  {
+   "problem": "Rosenbrock",
+   "n": 300,
+   "solver": "BFGS",
+   "reached": 30,
+   "iterations": 66.0,
+   "seconds": 0.03690706600013982,
+   "seconds_q25": 0.03633803725006146,
+   "seconds_q75": 0.037742417249887694
+  },
+  {
+   "problem": "Rosenbrock",
+   "n": 300,
+   "solver": "L-BFGS",
+   "reached": 30,
+   "iterations": 45.0,
+   "seconds": 0.0030799560001923965,
+   "seconds_q25": 0.002980296499913493,
+   "seconds_q75": 0.003355068249902615
+  },
+  {
+   "problem": "Rosenbrock",
+   "n": 300,
+   "solver": "SciPy BFGS",
+   "reached": 30,
+   "iterations": 382.5,
+   "seconds": 0.856785784999829,
+   "seconds_q25": 0.8406787412501444,
+   "seconds_q75": 0.8837385484998777
+  },
+  {
+   "problem": "Rosenbrock",
+   "n": 300,
+   "solver": "SciPy L-BFGS-B",
+   "reached": 30,
+   "iterations": 45.0,
+   "seconds": 0.002141623500165224,
+   "seconds_q25": 0.002091325750143369,
+   "seconds_q75": 0.002209794500117823
+  },
+  {
+   "problem": "Rosenbrock",
+   "n": 1000,
+   "solver": "BFGS",
+   "reached": 30,
+   "iterations": 69.0,
+   "seconds": 0.4800679400000263,
+   "seconds_q25": 0.4741147112499675,
+   "seconds_q75": 0.4926436257497926
+  },
+  {
+   "problem": "Rosenbrock",
+   "n": 1000,
+   "solver": "L-BFGS",
+   "reached": 30,
+   "iterations": 46.0,
+   "seconds": 0.0038954000003741385,
+   "seconds_q25": 0.003795304500272323,
+   "seconds_q75": 0.003930906000277901
+  },
+  {
+   "problem": "Rosenbrock",
+   "n": 1000,
+   "solver": "SciPy L-BFGS-B",
+   "reached": 30,
+   "iterations": 46.0,
+   "seconds": 0.0037859970000226895,
+   "seconds_q25": 0.003743125500136557,
+   "seconds_q75": 0.003947753249917696
+  }
+ ],
+ "more_iterations": {
+  "quadratic": false,
+  "Rosenbrock": false
+ },
+ "faster": {
+  "quadratic": true,
+  "Rosenbrock": true
+ },
+ "n1": false
+}

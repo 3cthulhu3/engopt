@@ -1,0 +1,36 @@
+{
+ "rows": [
+  {
+   "precision": "64 bit",
+   "solver": "own BFGS",
+   "tolerance": 100,
+   "gradient": 4.5139469940076646e-10,
+   "error": 2.1062818156281082e-11,
+   "worst": 1.1888238504731419e-08
+  },
+  {
+   "precision": "64 bit",
+   "solver": "SciPy BFGS",
+   "tolerance": 100,
+   "gradient": 6.01889871272085e-10,
+   "error": 2.6613183878865243e-11,
+   "worst": 2.3716167363296847e-09
+  },
+  {
+   "precision": "32 bit",
+   "solver": "own BFGS",
+   "tolerance": 0,
+   "gradient": 1.5112013948929667e-05,
+   "error": 3.4598569509380894e-08,
+   "worst": 2.7986122808076885e-07
+  },
+  {
+   "precision": "32 bit",
+   "solver": "SciPy BFGS",
+   "tolerance": 0,
+   "gradient": 0.0009982289831817891,
+   "error": 4.997489099844987e-05,
+   "worst": 0.0004575117659249561
+  }
+ ]
+}

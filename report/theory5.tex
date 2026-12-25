@@ -1,0 +1,52 @@
+\section{Optimal control and flight energy}
+\label{sec:theory5}
+
+\subsection{T9. From control to optimization}
+An optimal control problem asks for a function $u(t)$ that minimizes $\int_0^T\ell(x,u)\,dt$ subject to $\dot x=f(x,u)$. A \emph{transcription} replaces the functions by their values on a grid. The dynamics become equality
+constraints between neighbouring grid points, for example $x_{k+1}-x_k=\frac h2(f_k+f_{k+1})$ with the trapezoidal rule, and the integral becomes a sum. What remains is an ordinary nonlinear program, large but with the methods of Part~II
+applicable.
+
+\paragraph{Multipliers are costates.} Let $\nu_k$ be the multiplier of the $k$-th dynamics constraint. Setting the derivative of the Lagrangian with respect to an interior $x_k$ to zero gives
+$\nu_k-\nu_{k-1}=h\,\ell_x-\frac h2f_x^T(\nu_{k-1}+\nu_k)$, which is a discretization of the adjoint equation of Pontryagin's principle. So the KKT conditions of the transcribed problem and the necessary conditions of optimal
+control are the same statement in the limit $h\to0$. If the final time is free, differentiating with respect to $T$ shows that the Hamiltonian $H=\ell-\nu^Tf$ (with the sign convention used here) must vanish along the whole trajectory. This is a check that the
+solver does not know about.
+
+\paragraph{Linear dynamics, quadratic cost.} For $x^+=Ax+Bu$ and stage cost $\frac12(x^TQx+u^TRu)$, suppose the cost-to-go of the next step is $\frac12x^TPx$. Minimizing over $u$ gives $u=-Kx$ with $K=(R+B^TPB)^{-1}B^TPA$ and the new
+cost-to-go $Q+A^TP(A-BK)$. The fixed point of this Riccati recursion is the infinite-horizon controller (LQR).
+
+\paragraph{Model predictive control.} MPC solves a problem of finite length at each step and applies only the first control. \emph{If its terminal cost is the exact cost-to-go $\frac12x^TPx$ and no limit is active, the first control equals the LQR
+control for every horizon}, by the principle of optimality: the recursion started at its fixed point stays there. Without a terminal cost there is no such statement, and closed-loop stability is not automatic \cite{mayne2000}. A good
+terminal cost replaces a long horizon. This single idea explains most results below.
+
+\subsection{Power of a quadrotor}
+\emph{Assume a point mass at constant height, and momentum theory for the rotors.} The horizontal thrust per mass $u$ and the drag give $\dot v=u-D(v-w)/m$ with wind $w$. The thrust is $T=m\sqrt{g^2+|u|^2}$. With airspeed $V$ and disc area
+$A$, the induced velocity solves $v_i\sqrt{V^2+v_i^2}=T/(2\rho A)$. The electric power is
+\begin{equation}
+P=\frac1\eta\Bigl(\kappa Tv_i+P_0\bigl(1+3V^2/U^2\bigr)+m\,u\cdot(v-w)\Bigr)+P_{el}.
+\label{eq:power}
+\end{equation}
+The structure (induced, profile and drag power) is the one commonly used for rotary-wing aircraft \cite{zeng2019}. Flying forward feeds the rotor with fresh air, so the induced power falls with speed while the other parts rise. Hovering is therefore not
+the cheapest state. The last term contains the kinetic energy. When braking, it relieves the rotors in this model; how much of that is real is uncertain and is tested below.
+
+\subsection{A formula for the least energy of a leg}
+\label{sec:leg}
+\emph{Claim. In calm air, no flight from rest to rest along a path of length at least $L$ needs less energy than}
+\begin{equation}
+E^*(L)=\min_{0<w\le v^*}\ \max_{0\le c\le e(w)}\Bigl[c\,L+\int_0^w\Bigl(\min_a\frac{\tilde P(v,D+a)-cv}{a}+\min_a\frac{\tilde P(v,D-a)-cv}{a}\Bigr)dv\Bigr],
+\label{eq:leg}
+\end{equation}
+\emph{and a straight flight attains it.} Here $\tilde P(v,u)$ is the power at speed $v$ and thrust $u$ along the path without the change of kinetic energy, $D$ the drag per mass, $a$ the magnitude of the acceleration within the thrust limit, $e(v)=\tilde P(v,D)/v$ the
+energy per metre in steady flight, and $v^*$ the speed at which $e$ is least.
+
+\emph{Proof.} Three steps. (1) Only the thrust component along the path changes the speed. A component across it raises $T$ and thus $P$. So the energy is at least that of the one-dimensional problem with the same speed profile. (2) Kinetic energy
+is zero at both ends, so $\int P\,dt=\int\tilde P\,dt$. (3) Let $w$ be the top speed. The profile passes every $v<w$ at least once upwards and once downwards. Subtract $c\int v\,dt\ge cL$. The remaining rate $\tilde P-cv$, integrated over a
+passage through $dv$ with $|\dot v|=a$, costs at least $\min_a(\tilde P-cv)/a\cdot dv$. Additional passages come in pairs, and a pair costs at least zero: $\tilde P$ is convex in $u$, so by Jensen's inequality its time average over the pair is at least
+$\tilde P(v,D)=e(v)\,v\ge cv$, because $e$ falls up to $v^*$. If $w>v^*$, use only the speeds up to $v^*$ and $c\le e(v^*)$. This proves the bound for every $c$. For a straight flight the inner problem is a convex allocation of the distance $L$ to the speeds, and
+$c$ is its multiplier. By strong duality the best $c$ makes the bound exact. $\square$
+
+That $e$ falls up to $v^*$ is checked numerically on a fine grid. Together with the shortest path around a circular zone (tangent, arc, tangent), \eqref{eq:leg} bounds every flight that passes the zone on a given side: $E\ge E^*(L_{\text{side}})$. This settles
+globally a question that local solvers cannot decide.
+
+\subsection{Which targets to visit}
+Collecting the largest total priority within an energy budget is the orienteering problem. It is written as an integer linear program with ordering variables \cite{miller1960} and solved with HiGHS. For small cases dynamic programming over all subsets
+\cite{heldkarp1962} gives an independent exact answer.

@@ -1,0 +1,115 @@
+\section{Results of Phase 5}
+\label{sec:results5}
+\textbf{Every vehicle number is an assumption.} The machine is a generic quadrotor of 2.5\,kg with four rotors of 0.19\,m radius, induced factor 1.15, 72\,W profile power, 0.03\,m$^2$ drag area, efficiency 0.75, 10\,W electronics, up to 4\,m/s$^2$ of horizontal
+thrust, 20\,m/s top speed and a battery of 400\,kJ, of which 20\,\% stay in reserve. Nothing was measured. With these numbers it hovers at \FHover\,W, stays up longest at \FEnd\,m/s and flies farthest at \FRange\,m/s, for \FMetre\,J per metre. These values
+replace those of Phase~0, which used a simpler 2\,kg vehicle.
+
+\begin{table}[h]\centering\small
+\caption{Outcome of every statement registered before any code was written.}\label{tab:verdicts5}
+\begin{tabular}{llp{104mm}}
+\toprule
+Statement & Outcome & Content\\\midrule
+D1 & \VDOne, see text & Least-effort transfer: 15\,m$^2$/s$^3$, second order, 0.1\,\% at 40 steps\\
+D2 & \VDTwo & Fastest transfer: 20.667\,s to 0.1\,\%\\
+D3 & \VDThree & MPC with Riccati terminal cost equals LQR; without it, horizon 3 costs at least 1\,\% more\\
+D4 & \VDFour & Straight leg: optimizer within 1\,\% of a proven bound\\
+D5 & \VDFive & Flight time fixed 60\,\% too long: at least 20\,\% more energy and a 5\,\% longer path\\
+D6 & \VDSix & Two routes around the zone, best one proven to 98\,\%\\
+D7 & \VDSeven & Hamiltonian from the multipliers within 1\,\% of hover power around zero\\
+D8 & \VDEight & Integer program equals exhaustive search 100 of 100; greedy clearly worse\\
+D9 & \VDNine & In wind the MPC beats tracking and is within 3\,\% of re-planning\\
+D10 & \VDTen & The MPC does not enter the zone by more than 0.5\,m\\
+D11 & \VDEleven & Without cost-to-go the MPC never arrives\\
+D12 & \VDTwelve & A 2\,s horizon costs at least 3\,\% more than 8\,s\\
+D13 & \VDThirteen & Whole mission flown within 3\,\% of the planned energy\\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Checks with known answers (D1 to D3)}
+\begin{table}[h]\centering\small
+\caption{Error of the least-effort transfer (exact value 15\,m$^2$/s$^3$) for two transcriptions.}\label{tab:effort}\input{generated/effort}\end{table}
+Both rules converge with order two (slopes \FHoldS{} and \FTrapS). With constant acceleration on each step the value at 40 steps is \FHoldForty, as in the specification, an error of \FHoldRel\,\%. The trapezoidal rule has \FTrapRel\,\% and would miss the
+threshold of 0.1\,\%. The registered statement did not name the rule, which is an oversight. It is counted as held because the specification's number belongs to the first rule.
+
+The fastest transfer takes \FFast\,s. MPC with the Riccati terminal cost reproduces the LQR input to \FGap{} at all horizons from 3 to 20. Without terminal cost, horizon 3 costs \FShort\,\% more.
+
+\subsection{One leg: planned, bounded and proven (D4 to D7)}
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{routes}
+\caption{(a) The two local optima around a no-fly zone. (b) Speed along the best route. (c) Energy of the 400\,m leg without obstacle if the flight time is prescribed. Orange numbers are path lengths longer than the distance.}\label{fig:routes}\end{figure}
+Without obstacle the optimizer needs \FStr\,J for 400\,m. Formula~\eqref{eq:leg} gives \FLow\,J, a gap of \FStrGap\,\%. The bound is thus proven and reached, and it takes no trajectory optimization to know what a leg costs.
+
+\textbf{The best way around the zone is proven, not only found.} From 40 random starting paths IPOPT ended \FNRight{} times below the zone (\FRight\,J) and \FNLeft{} times above it (\FLeft\,J), always with a success message. The bounds are \FBRight\,J for the lower and
+\FBLeft\,J for the upper side. The lower route is therefore within \FZoneGap\,\% of the global optimum, and every route above the zone is worse than it.
+
+\textbf{A prescribed time can be a formulation error.} With \FSlowT\,s instead of the best \FT\,s, the same leg needs \FSlowE\,\% more energy and the path grows to \FSlowL\,m (Figure~\ref{fig:routes}c). The drone flies detours on purpose, because flying slowly costs more power than
+flying at \FEnd\,m/s.
+
+\begin{table}[h]\centering\small
+\caption{Follow-up to D7: size of the Hamiltonian relative to the hover power, on finer grids.}\label{tab:costate}\input{generated/costate}\end{table}
+\textbf{D7 failed narrowly}, with \FHam\,\% at 120 steps instead of 1\,\%. The largest value occurs during braking. Table~\ref{tab:costate} shows that it shrinks on finer grids, as it should. So Pontryagin's condition is supported, and the prediction was wrong about the
+grid that is needed.
+
+\subsection{Choosing targets (D8, D13)}
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{missions}
+\caption{(a) A mission as flown. Numbers are priorities, filled targets are visited, the shaded circle is a no-fly zone, the square is the base. (b) Priority collected by the greedy rule on 100 random missions with eight targets, relative to the best choice.}\label{fig:missions}\end{figure}
+The integer program matched exhaustive search on \FSame{} of 100 missions, in priority and in energy. Always flying to the target with the most priority per joule was worse in \FGreedyN{} of them. It collected \FGreedyMean\,\% on average and \FGreedyMin\,\% in the worst case (Figure~\ref{fig:missions}b).
+
+Five missions were flown leg by leg with optimized trajectories. They used the planned energy to within \FMis\,\%. This test was weaker than intended, because the zone blocked only \FDet{} of \FLegs{} legs. A follow-up on \FZN{} random legs that a zone does block found the optimized
+flights \FZLo{} to \FZHi\,\% above the formula. The formula is good enough for planning in calm air.
+
+\textbf{Wind breaks these plans.} The best plan uses the budget almost completely. With a steady wind of 5\,m/s from the worst of eight directions, \FOverFive{} of 100 plans would cut into the reserve, and with 8\,m/s \FOverEight{} would. None would empty the battery. The reserve does its job, but a
+plan that ignores wind already spends it.
+
+\subsection{Flying in wind (D9 to D11)}
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{wind}
+\caption{(a) Extra energy relative to re-planning the whole flight, in 40 wind records. 0 degrees is a pure tailwind, 180 degrees a headwind. (b) Energy in calm air against the horizon of the MPC, for two estimates of what remains to be flown.}\label{fig:wind}\end{figure}
+\begin{table}[h]\centering\small
+\caption{40 paired trials: mean wind 5\,m/s from a random direction, gusts of 1.5\,m/s. Solve times are medians per control step on one core; a step lasts 500\,ms.}\label{tab:wind}\setlength{\tabcolsep}{4.5pt}\input{generated/wind}\end{table}
+
+The MPC needs \FMpc\,\% less energy than tracking the calm-air plan (95\,\% interval \FMpcCI\,\%, better in \FMpcN{} of 40, Wilcoxon $p=$ \FMpcP) and \FRep\,\% more than re-planning the whole flight (\FRepCI\,\%). The gain is real and modest. It is largest in tailwind, where a fixed schedule makes
+the drone brake against free speed. The tracker also entered the zone once, by almost a metre. The slowest MPC step took \FWorstMs\,ms.
+
+\textbf{Re-planning everything is the better controller here.} It uses the least energy and is still fast enough on this computer. The MPC needs about half the computing time. Whether that matters depends on the flight computer, which was not modelled.
+
+\textbf{Without a cost-to-go the MPC never arrives} (\FNone{} of \FNoneN). It minimizes the energy of the next 8\,s, and the cheapest way to spend 8\,s is to cruise at \FEnd\,m/s to nowhere.
+
+\subsection{Horizon or cost-to-go? (D12)}
+\begin{table}[h]\centering\small
+\caption{Energy in J on the standard leg in calm air. Closed-loop values can lie below the bound of \FBRight\,J, because a flight counts as finished within 2\,m of the goal at less than 1\,m/s.}\label{tab:horizon}\setlength{\tabcolsep}{4.5pt}\input{generated/horizon}\end{table}
+\textbf{D12 failed for an instructive reason.} The first MPC charged the straight line to the goal as remaining cost. With it, 2\,s of horizon cost \FHorStr\,\% more than 8\,s, as predicted. In trials with other random numbers this version was hardly better than tracking, since it often chose the wrong side of the
+zone. It was then given the shortest way around the zone, the quantity from Section~\ref{sec:leg}. With that, 2\,s are as good as 8\,s (difference \FHor\,\%). Both versions were run in the final trials. The old one saves \FStrMpc\,\% against tracking, which is not significant ($p=\FStrP$), and the new
+one \FAround\,\% more. Knowledge about what lies beyond the horizon replaced the horizon.
+
+Longer horizons do not help further, and even cost slightly more. The likely cause is that the MPC switches to its landing mode earlier; this was not examined.
+
+\subsection{How much depends on the assumed vehicle?}
+\begin{table}[h]\centering\small
+\caption{Follow-up: one assumption changed at a time.}\label{tab:vehicle}\input{generated/vehicle}\end{table}
+Errors of 20\,\% in single assumptions change the energy by 6 to 15\,\% (Table~\ref{tab:vehicle}), more than all differences between the controllers. If braking returned no energy at all, the leg would need \FNoRec\,\% more, and the old plan would be only \FNoRecOld\,\% worse than a new one. \textbf{The conclusions about
+methods are more robust than the joules.} Measuring the power curve of a real drone would improve the predictions more than any better optimizer.
+
+\section{Gate of Phase 5}
+\begin{description}\setlength\itemsep{1pt}
+\item[G1 \VKOne.] The four checks of the specification are reproduced. For D1 this refers to the transcription used there.
+\item[G2 \VKTwo.] A separate simulator with adaptive integration, fed only with the planned controls, reproduces the energy of all planned flights to \FSimE{} and their end points to \FSimP\,m. The smallest clearance to a zone is \FSimC\,m.
+\item[G3 held.] MPC and full trajectory optimization were compared on the same winds in energy, violations and solve time (Table~\ref{tab:wind}).
+\item[G4 held.] All vehicle numbers are marked as assumptions at the start of this section and in the code.
+\item[G5 held.] D1 to D13 have been run and are reported, including the failures of D7 and D12.
+\end{description}
+
+\section{What failed in Phase 5}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{D7 and D12}, as described above.
+\item \textbf{The first two versions of the lower bound were too weak.} They left gaps of 2.2 and 0.5\,\%, and with them D4 and D6 would have failed. The first ignored the power needed to accelerate, the second the extra thrust that balances the drag in cruise. The third version is exact. No threshold was
+changed.
+\item \textbf{The first MPC chose sides badly}, see D12.
+\item \textbf{The integer program returned wasteful tours.} It maximized the priority only and stopped at any tour that fits the budget. The repeat on another installation returned a different tour that needs 4\,\% less energy, which exposed this. A second solve now
+minimizes the energy among the best plans. The missions were flown again; D8 and D13 were not affected in their outcome.
+\item \textbf{The comparison target is missing.} The brief asks for a comparison with ``the MPC framework''. No code of that project was available, so the MPC used here was written for this report. It follows the project's stated defaults of 2.5\,kg and 20\,\% reserve, and nothing more can be said about the original.
+\end{itemize}
+
+\section{Reproducibility of Phase 5}
+The suite was repeated from a fresh install with NumPy 2.5.5, in a folder whose name contains spaces and non-ASCII letters. All verdicts, energies, counts and test statistics came out the same to a relative $10^{-6}$. Solve times differ from run to run.
+
+\section{Limits of Phase 5}
+A point mass in the plane: no attitude dynamics, climbing, battery voltage sag, sensor noise or delays. The controllers measure the wind perfectly, which favours the MPC and re-planning. Zones are circles, and only one is treated in the cost-to-go. The proof covers calm air. Nothing here is a basis for
+real flights.

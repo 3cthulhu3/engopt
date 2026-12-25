@@ -1,0 +1,190 @@
+\section{Software for Phase 1}
+A \texttt{Problem} holds the function, its derivatives, its class and a reference answer. Solvers never call it directly. A counting
+evaluator stands between them, so all methods are charged alike: 1 for $f$, 1 for a gradient, $n$ for a Hessian. This is the
+reverse-mode view of cost. Gradients by differences are charged their true $n$ or $2n$ evaluations.
+
+The \texttt{verify} function receives only the problem and a point. It differentiates $f$ itself, by the complex step where possible,
+and classifies the point as a minimum, saddle, maximum, degenerate or not stationary. It writes ``proven'' only for convex problems.
+
+The solvers are gradient descent, steepest descent in a chosen norm, nonlinear CG, Newton, BFGS, L-BFGS, SR1 with a trust region and
+trust-region Newton. All are marked educational and warn when applied to an engineering case.
+
+\section{Results of Phase 1}
+\label{sec:results}
+
+\begin{table}[h]\centering\small
+\caption{Outcome of every statement registered before the runs.}\label{tab:verdicts}
+\begin{tabular}{llp{92mm}}
+\toprule
+Statement & Outcome & Content\\\midrule
+P1 & \VerdictPOne & Steepest descent attains Kantorovich's rate from the worst start and never exceeds it\\
+P2 & \VerdictPTwo & Rescaling leaves Newton's iteration count unchanged and slows gradient descent at least tenfold\\
+P2b & \VerdictPTwob & Shifting an indefinite Hessian breaks that invariance\\
+P3 & \VerdictPThree & Difference errors bottom out near $u^{1/2}$ and $u^{2/3}$\\
+A1 & \VerdictAOne & Newton converges linearly with ratio $2/3$ at Powell's singular minimum\\
+A2 & \VerdictATwo & Newton's estimated order reaches 1.8 on Rosenbrock; BFGS step ratios fall below 0.1\\
+A3 & \VerdictAThree & Gradient errors of size $\delta$ stall descent within $\delta/\mu$\\
+A4 & \VerdictAFour & Error of a Cholesky solve grows in proportion to $\kappa$\\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Conditioning sets the cost of gradient methods (P1, P2)}
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{rates}
+\caption{Conditioning slows gradient methods and leaves Newton alone. (a) Steepest descent on quadratics: steps needed to reduce $f$
+tenfold. Random starts ($n=20$) are measured over 200 steps, so they show early progress, not the final rate. (b) One quadratic with
+$\kappa=10$, rescaled so that its condition number grows; iterations to reduce the gap by $10^{-10}$ from the same starting point.}
+\label{fig:rates}\end{figure}
+
+From the worst start the measured rate equals the bound in~\eqref{eq:sd} to a relative \PoneDev, which is rounding level. Over 100
+random starts per condition number, no single step was slower than the bound allows: the largest ratio to it was \PoneWorst.
+Random starts look much better over the first 200 steps (Figure~\ref{fig:rates}a). This is a warning about short benchmarks: they
+measure the easy directions, and the slow one appears later.
+
+For P2, \PtwoPD{} of 600 starts on six functions kept a positive definite Hessian along the whole path. Newton's iteration count
+changed for \PtwoChanged{} of them, up to a spread of $10^8$ between variable scales. On the other \PtwoInd{} starts the Hessian had to
+be shifted, and the count changed for \PtwoIndChanged{} already at a spread of $10^2$. Gradient descent went from \GDzero{} to \GDtwo{}
+iterations when the condition number rose from 10 to \CondTwo. BFGS went from \BFGSzero{} to \BFGStwo.
+
+\textbf{Consequence for the engineering cases.} Stresses in pascals and widths in metres differ by many orders of magnitude. Such
+units alone can make a first-order method useless. Scaling belongs in the problem definition, and all later cases will declare it.
+
+\subsection{Derivative accuracy (P3)}
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{differences}
+\caption{Error of numerical gradients against step size, median and interquartile band over 100 random points per function. The right
+branch is truncation error, the left branch rounding error. The complex step has no left branch. Errors of exactly zero are drawn
+at $10^{-17}$.}
+\label{fig:diff}\end{figure}
+
+\begin{table}[h]\centering\small
+\caption{Best step and best relative error, medians over 100 points. Theory gives $1.5\times10^{-8}$ for both forward values, and
+$6.1\times10^{-6}$ and $3.7\times10^{-11}$ for central differences. The last column is the largest error of automatic
+differentiation (CasADi).}\label{tab:p3}
+\input{generated/p3}\end{table}
+
+Table~\ref{tab:p3} agrees with the theory within a factor of ten, well inside the registered factor of 100. The best error is chosen per
+point with the true gradient known, so a user who must guess the step will do worse. The complex step at $h=10^{-20}$ was never off
+by more than \ComplexWorst.
+
+\begin{table}[h]\centering\small
+\caption{BFGS on Rosenbrock's function with four kinds of gradient, asked for a gradient norm of $10^{-10}$.}\label{tab:fd}
+\input{generated/fd}\end{table}
+
+Table~\ref{tab:fd} shows what this means for an optimizer. With forward differences the solver stops about $10^{-5}$ away from the
+minimizer. For $n=2$ it still reported that the requested $10^{-10}$ had been reached, because it measured its own inaccurate
+gradient.
+
+\subsection{Error propagation (A3, A4)}
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{errors}
+\caption{Input errors set a floor. (a) Gradient descent with gradient errors of norm $\delta$ on a quadratic with $\mu=1$, $L=100$:
+largest distance to the minimizer over the last 1000 of 6000 steps. (b) Relative error of a Cholesky solve, $n=20$; median and
+range over 30 random matrices.}
+\label{fig:errors}\end{figure}
+
+The stalling distance grows linearly with $\delta$ (log-log slopes \NoiseSlopeR{} and \NoiseSlopeW), and a constant error in the weakest
+direction attains the bound $\delta/\mu$ of~\eqref{eq:noise}. Random errors largely cancel and stay more than ten times below it. The error of a
+linear solve grows with slope \SlopeS{} in 32-bit and \SlopeD{} in 64-bit arithmetic. In 32-bit, a condition number of $10^7$ leaves one
+or two correct digits.
+
+\subsection{Convergence order (A1, A2)}
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{convergence}
+\caption{Fast convergence needs a nonsingular Hessian. (a) Rosenbrock from $(-1.2,1)$; steepest descent needs more steps than shown.
+(b) The pure Newton iteration at a minimum with a singular Hessian loses exactly the factor $2/3$ per step.}
+\label{fig:conv}\end{figure}
+
+On Powell's function the last ratio is \PowellRatio, against a predicted $0.6667$.
+
+\textbf{A2 failed.} The three-point estimate $\log(e_{k+1}/e_k)/\log(e_k/e_{k-1})$ gave \NewtonOrder{} at the last usable step, below the
+registered 1.8. The BFGS half of the statement held, with a smallest step ratio of \BFGSratio.
+
+\emph{Follow-up.} The theorem bounds $\|e_{k+1}\|/\|e_k\|^2$ from above. It does not say that this ratio settles, which the estimator
+silently assumes. To leading order, $e_{k+1}=\frac12H^{-1}T[e_k,e_k]$, where $T$ holds the third derivatives. At Rosenbrock's minimizer an
+error along the valley, $(1,2)$ direction, produces an error purely in $x_2$, and $T$ vanishes on that direction. So steps alternate
+between two constants. In 600-digit arithmetic the ratio indeed alternates between \RosAltB{} and \RosAltA, and the estimate
+oscillates around 2 (\RosOrders). On Himmelblau's function, which has no such structure, it is \HimOrder, and the ratio settles at
+\HimRatio, below the largest possible value \HimSharp. The theorem stands. The registered test was badly designed: it should have bounded the ratio.
+
+\subsection{Where Newton's method ends}
+On Himmelblau's function the pure Newton iteration was started from 1000 quasi-random points. It reported convergence
+\PureClaimed{} times. The verifier found \PureMin{} minima, \PureSaddle{} saddles and \PureMax{} maxima. With the modified Hessian and
+line search, all \SafeMin{} runs ended at minima, and so did trust-region Newton. The gradient tolerance was met in every case, so no
+gradient-based stopping test could have told the difference.
+
+\subsection{Comparison from shared starts}
+\begin{figure}[t]\centering\includegraphics[width=0.96\textwidth]{reliability}
+\caption{Starts solved out of 100. Solved means that the known minimum value was approached to $10^{-8}$ of the initial gap within a budget of
+$2\times10^4$ work units. Own solvers above the white line, SciPy below. Each count carries a 95\,\% interval of up to $\pm10$.}
+\label{fig:rel}\end{figure}
+
+\begin{table}[h]\centering\small
+\caption{Median work to solve, own solvers. Only solved starts count, so read it with Figure~\ref{fig:rel}. A dash means that fewer than 20
+starts were solved.}\label{tab:work}
+\setlength{\tabcolsep}{5pt}\input{generated/work}\end{table}
+
+\Runs{} runs, 100 quasi-random starts per problem. Four observations:
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Gradient and steepest descent run out of budget} as soon as conditioning is poor, as P1 predicts.
+\item \textbf{SR1 needs only \SROneQuad{} work units on both quadratics.} It recovers the exact Hessian of a quadratic after at most $n$
+independent steps, whatever the condition number.
+\item \textbf{Beale's function defeats every method on about half of the starts}, with \BealeLow{} to \BealeHigh{} successes. It flattens out far from the minimizer,
+and starts on the wrong side drift along the plateau. SciPy's L-BFGS-B flagged \FalseLB{} of its unsolved runs there as successes and
+Newton-CG \FalseNCG, judging by the size of the last step or decrease. The own solvers did so in \FalseOwn{} runs, where the gradient
+really was below the tolerance: the plateau is that flat. These small counts are sensitive to rounding (Section~\ref{sec:repro}).
+\item \textbf{Rastrigin's function is out of reach for local methods}: at most \RastriginBest{} of 100 starts found the global
+minimum. This is not a defect of a solver. Global search belongs to a later phase.
+\end{itemize}
+
+\begin{table}[h]\centering\small
+\caption{Work of each own solver divided by that of its SciPy counterpart (BFGS, L-BFGS-B, CG, Newton-CG, trust-exact), geometric mean over
+starts that both solved. Below 1 the own solver is cheaper. ``n.s.'': not significant at 5\,\% after Holm's correction.}
+\label{tab:ratios}\input{generated/ratios}\end{table}
+
+Table~\ref{tab:ratios} counts evaluations, not time. SciPy's compiled methods can be faster on the clock. The Newton column compares
+different algorithms: Newton-CG solves its linear systems iteratively and suits large problems, which these are not. Own CG is cheaper on
+quadratics but up to twice as expensive on curved problems. The cause was not investigated.
+
+\emph{Follow-up on BFGS.} Own BFGS needed two to four times SciPy's work on the quadratics. The updates are identical, so two other choices were
+tested: starting from the plain identity, and capping the first trial step by the previous decrease in $f$. Table~\ref{tab:bfgs} shows that both
+together come within 15\,\% of SciPy's cost in every row, which neither does alone. On Rosenbrock's function the textbook choices are cheaper. Neither rule wins everywhere,
+so the default stays and both are options.
+
+\begin{table}[h]\centering\small
+\caption{Median work of BFGS variants over 100 starts. ``Curvature'' multiplies all second derivatives by a rescaling of the
+variables.}\label{tab:bfgs}\setlength{\tabcolsep}{5pt}\input{generated/bfgs}\end{table}
+
+\section{Gate of Phase 1}
+\begin{description}\setlength\itemsep{1pt}
+\item[G1 \VerdictGOne.] Own BFGS, own Newton and SciPy's BFGS agree on the minimizer to \GoneDiff{} over \GoneN{} shared starts. Powell's
+function does not contribute, because its minimum is degenerate and so never counts as a verified strict minimum. Rastrigin's was left out:
+different methods reach different local minima there.
+\item[G2 \VerdictGTwo{} as written, but the criterion was too weak.] On no problem do the intervals of own BFGS or Newton fall below SciPy's.
+The closest case is Beale: \BealeNewton{} for own Newton against \BealeNCG{} for Newton-CG. The starts are shared, so a paired test is sharper.
+Newton-CG alone solved \PairLib{} starts and own Newton alone \PairOwn, which is significant ($p=\PairP$ after Holm's correction over \PairN{}
+comparisons; \PairOther{} others are significant). So own Newton \emph{is} less reliable on that function. Later gates use the paired test.
+\item[G3 held.] P1, P2 and P3 have been run and are reported above.
+\end{description}
+
+\section{What failed in Phase 1}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Check A2 failed} and stays failed. Later order tests bound the ratio $\|e_{k+1}\|/\|e_k\|^2$ instead.
+\item \textbf{Complex-step gradients were silently zero} in the first version: the evaluation counter dropped the imaginary part. The solver
+stopped at its starting point and reported success. The code is fixed and a regression test covers it.
+\item \textbf{Gradient descent hovered near the minimum.} There the decrease in $f$ is below rounding, so Armijo's test accepted steps that were
+too long. It now keeps half of the last properly tested step.
+\item \textbf{The verifier itself was wrong far from the origin.} Its difference step grows with $|x|$. At $|x_1|\approx10^5$ on Beale's plateau it
+rejected the correct complex-step gradient and reported 17 instead of a value near zero. No verdict on a true minimum was affected. The check now
+estimates the error of the differences too. All results in this report were produced after the fix.
+\item \textbf{The reliability criterion of gate G2 was too weak}, as explained above.
+\item \textbf{A first explanation of the BFGS gap was wrong.} The starting matrix alone did not account for it, as Table~\ref{tab:bfgs} shows.
+\end{itemize}
+
+\section{Reproducibility of Phase 1}
+\label{sec:repro}
+The whole suite was repeated from a fresh install with a newer NumPy (2.5.5), in a folder whose name contains spaces and non-ASCII letters. Every
+verdict and every count in Figure~\ref{fig:rel} came out the same. Medians and ratios moved by a few per cent at most. The false success counts on
+Beale's plateau did not repeat: L-BFGS-B gave 12 instead of \FalseLB{} and the own solvers 3 instead of \FalseOwn. Runs there last thousands of steps
+and amplify differences in the last bit, so those counts show only that the effect exists.
+
+\section{Limits of Phase 1}
+The solver comparison uses at most 10 variables, other experiments at most 20. Nothing here supports statements about large problems. Wall-clock time was not compared. The cost
+convention favours methods that use Hessians when $n$ is small. Prediction 4 of the specification (L-BFGS against BFGS as $n$ grows) is untested,
+and prediction 5 needs the barrier method of Phase 2. The reported runs used Python \EnvPython, NumPy \EnvNumpy{} and SciPy \EnvScipy.
+

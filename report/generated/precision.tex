@@ -1,0 +1,10 @@
+\begin{tabular}{llrrr}
+\toprule
+Evaluated in & Solver & Gradient $\le10^{-8}$ & Median gradient & Median error of $x$ \\
+\midrule
+64 bit & own BFGS & 100 & $4.5\times10^{-10}$ & $2.1\times10^{-11}$ \\
+64 bit & SciPy BFGS & 100 & $6.0\times10^{-10}$ & $2.7\times10^{-11}$ \\
+32 bit & own BFGS & 0 & $1.5\times10^{-5}$ & $3.5\times10^{-8}$ \\
+32 bit & SciPy BFGS & 0 & $1.0\times10^{-3}$ & $5.0\times10^{-5}$ \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,18 @@
+{
+ "mass": 2.5,
+ "gravity": 9.80665,
+ "air": 1.225,
+ "rotor_radius": 0.19,
+ "rotors": 4,
+ "induced_factor": 1.15,
+ "profile": 72.0,
+ "tip_speed": 120.0,
+ "drag_area": 0.03,
+ "efficiency": 0.75,
+ "electronics": 10.0,
+ "thrust": 4.0,
+ "speed": 20.0,
+ "battery": 400000.0,
+ "reserve": 0.2,
+ "recovery": 1.0
+}

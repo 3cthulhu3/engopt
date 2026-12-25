@@ -1,0 +1,90 @@
+\section{Results of Phase 7}
+\label{sec:results7}
+\begin{table}[h]\centering\small
+\caption{Outcome of every statement registered before any Phase 7 code was written.}\label{tab:verdicts7}
+\begin{tabular}{llp{104mm}}
+\toprule
+Statement & Outcome & Content\\\midrule
+N1 & \VZNOne & L-BFGS needs at least as many iterations as BFGS, but is faster at $n=1000$\\
+N2 & \VZNTwo & In 32 bits BFGS reaches the tolerance $10^{-8}$ from fewer than 5 of 100 starts\\
+N3 & \VZNThree & SLSQP and IPOPT solve at least 95 of 100 on every engineering case; an own solver falls below 80\\
+N4 & \VZNFour & Elasticities obey the sums that the units demand, to $10^{-5}$\\
+N5 & \VZNFive & 10\,\% in the most influential datum matters more than the choice of the local optimum\\
+N6 & \VZNSix & Three interfaces, one optimum; Pyomo builds at least 5 times slower; JAX is inexact by default\\
+N7 & \VZNSeven & One command rebuilds everything elsewhere, with the same verdicts and numbers\\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Dimension: BFGS against L-BFGS (N1)}
+This was prediction~4 of the specification and had been left open. Its first half is wrong. Own L-BFGS needed \emph{fewer} iterations than own BFGS at $n=1000$, \ZIterL{} against \ZIterB{} on the quadratic, although it remembers only ten steps. The follow-up in Table~\ref{tab:scaling} gives the reason. Own BFGS scales its first matrix
+once, by the curvature seen in the first step, which is dominated by the stiffest direction. L-BFGS rescales in every step. Without any scaling, BFGS needs four times fewer iterations on this quadratic, whose smallest eigenvalue happens to be 1, and up to six times more on Rosenbrock's function. A comparison of ``BFGS'' with ``L-BFGS'' is therefore also a comparison of
+two scaling rules.
+
+The second half holds clearly. BFGS stores and updates an $n\times n$ matrix, L-BFGS does not, and at $n=1000$ it is \ZRatio{} times faster on the quadratic and \ZRatioR{} times on Rosenbrock's function (Figure~\ref{fig:bench}a).
+\begin{table}[h]\centering\small\setlength{\tabcolsep}{4.5pt}
+\caption{Medians over 30 random starts, one thread, to a gradient of $10^{-5}$. SciPy: BFGS, then L-BFGS-B. SciPy's BFGS was not run at $n=1000$, where one run takes about a minute.}\label{tab:dimension}\input{generated/dimension}\end{table}
+\begin{table}[h]\centering\small
+\caption{Follow-up: median iterations with and without scaling of the first matrix.}\label{tab:scaling}\input{generated/scaling}\end{table}
+
+\subsection{Numerical precision (N2)}
+With $f$ and $\nabla f$ evaluated in 32 bits, BFGS was expected to miss the tolerance. It met it from \ZSingleTol{} of 100 starts, with a gradient of exactly zero. The test function was badly chosen: the minimizer $(1,1)$ and the value 0 of Rosenbrock's function are exact in any precision. With the minimizer moved to $(\frac13,\frac13)$ and the value to 1, none of the runs
+reach it (Table~\ref{tab:precision}).
+
+The error of the solution is a different matter. Own BFGS still finds $x$ to \ZSingleErr, which no engineering tolerance would notice, SciPy's only to \ZSingleSci. In low precision a missed tolerance says little about the quality of the design, and the choice of the line search says more.
+\begin{table}[h]\centering\small
+\caption{Follow-up: Rosenbrock's function with its minimizer at $(\frac13,\frac13)$, 100 starts. The gradient is judged in 64 bits.}\label{tab:precision}\input{generated/precision}\end{table}
+
+\subsection{All solvers on all engineering cases (N3)}
+\begin{table}[h]\centering\small
+\caption{Runs of 100 that end in a verified local minimum, and their median work in evaluations. n/a: the method refuses the form of the problem. SLSQP and trust-constr use the truss with displacements eliminated, IPOPT and SQP with exact Hessians the one with displacements as variables.}\label{tab:engineering}\input{generated/engineering}\end{table}
+SLSQP and IPOPT solved every run. Own SQP with BFGS keeps up in reliability and in work, which says something about the size of the problems, not about its quality as software. Three results deserve attention.
+\begin{itemize}
+\item \textbf{Exact second derivatives did not help.} Own SQP with exact Hessians needs the truss with displacements as variables, and there it fails in a third of the runs (\ZSqpT{} and \ZSqpU{} of 100). IPOPT solves the same form every time. The formulation and the globalization matter together.
+\item \textbf{The augmented Lagrangian failed on the truss} (\ZAlT{} of 100). Its inner method knows no bounds, so areas become negative, where the structural analysis has no meaning. It is also expensive elsewhere.
+\item \textbf{No false success.} In all \ZRuns{} runs, no solver claimed success at a point that was not a verified local minimum. Phase~1 showed the opposite for the textbook Newton iteration. But a verified local minimum need not be the best: own SQP with exact Hessians reached the better truss in only \ZSqpBest{} of 100 runs.
+\end{itemize}
+The performance profile in Figure~\ref{fig:bench}b summarizes the 500 runs. Work counts evaluations, not time, and not the cost of the linear algebra. In time, the compiled SLSQP is \ZFastLo{} to \ZFastHi{} times faster than the own SQP code.
+\begin{figure}[h]\centering\includegraphics[width=\textwidth]{benchmark}
+\caption{(a) Median time to the same accuracy against dimension. (b) Performance profile over five engineering cases with 100 starts each: share of runs solved with at most the given multiple of the work of the cheapest solver on the same run. Own solvers in orange.}\label{fig:bench}\end{figure}
+
+\subsection{The open failure of Phase 2}
+The own barrier method solved only \ZBar{} of 100 starts on problem HS100, and Phase~2 did not find out why. The cause is the first barrier parameter. The search for an interior point ends just inside the boundary, wherever that is, and can end where $f$ is more than $10^{7}$ times its optimal value. With $\mu=1$ the barrier is then far too weak against the slope of $f$: Newton's method runs
+into the boundary, the Hessian reaches a condition number beyond $10^{25}$, and every further step is lost in rounding. Choosing the first $\mu$ so that the barrier pushes as hard as $f$ pulls solves \ZBarNew{} of 100 (Table~\ref{tab:barrier7}). The option is \texttt{m0=None}; the default was left as it was, so that the results of Phase~2 stay valid.
+\begin{table}[h]\centering\small
+\caption{Follow-up: own barrier method with the old and the balanced first parameter. Solved runs of 100, and median work.}\label{tab:barrier7}\input{generated/barrier7}\end{table}
+
+\subsection{Sensitivity of all cases, and a test for hidden units (N4, N5)}
+The elasticity $e_i=\partial\ln F/\partial\ln p_i$ is the percentage by which the optimal value $F$ changes if the datum $p_i$ rises by 1\,\%. Units constrain these numbers. If the metre is replaced by a unit $\lambda$ times smaller, a datum with dimension $\mathrm m^{a_i}$ is multiplied by $\lambda^{a_i}$ and the optimum, with dimension $\mathrm m^{a}$, by $\lambda^{a}$. Differentiating
+$F(\lambda^{a_1}p_1,\dots)=\lambda^aF(p_1,\dots)$ with respect to $\lambda$ at $\lambda=1$ gives
+\[
+\sum_ia_ie_i=a ,
+\]
+and the same for kilogram, second and euro. The optimizer knows nothing of this, so the sums are an independent test of model, optimizer and derivatives together. A constant with a forgotten unit would break them.
+\begin{table}[h]\centering\small
+\caption{Weighted sums of the elasticities, from re-solved problems with changed data. For the insulation only the euro is tested, because the fitted air properties and conductivities contain temperatures and lengths in fixed units.}\label{tab:units7}\input{generated/units7}\end{table}
+All sums agree to better than \ZUnit. The elasticities themselves are design information (Figure~\ref{fig:sens}). For the beam, length counts most (\ZLenB) and the load only half (\ZLoadB). For the truss, a stronger alloy is almost worthless (\ZStressT), because displacements govern, while the load enters nearly one to one (\ZLoadT). For the insulation, \ZHeat\,\% of a change in the
+heat price is passed on to the cost.
+\begin{figure}[h]\centering\includegraphics[width=\textwidth]{sensitivity}
+\caption{Elasticities of the optimal value for the seven most influential data of each case. Temperatures are changed in per cent of their value in $^\circ$C.}\label{fig:sens}\end{figure}
+
+\subsection{Libraries (N6)}
+\begin{table}[h]\centering\small
+\caption{Gradient of the energy of a sampled flight with respect to 20 speeds, against differences with 60 digits. Preparation: tracing, compiling or symbolic work, once.}\label{tab:tools}\input{generated/tools}\end{table}
+Pyomo, CVXPY and direct arrays gave the same optimum on 20 routing problems. Pyomo took \ZPy{} times as long as direct arrays to build the model, and CVXPY \ZCv{} times. This is irrelevant in practice: \ZPyMs\,ms for Pyomo against \ZSolveMs\,ms for solving. Pyomo's text is the easiest of the three to compare with the mathematics. It was left out of the package only because CVXPY and
+CasADi already cover its ground here. JAX computes in 32 bits unless told otherwise, with an error of \ZJax. That is harmless for neural networks and fatal for a tolerance of $10^{-8}$.
+
+\section{One command, a fresh environment}
+\label{sec:rebuild}
+\texttt{python reproduce.py -{}-all} runs every experiment, writes every table and figure, compiles this report and compares all stored values with the shipped ones. It was tried in a new environment with Python 3.12 instead of 3.13, from the lock file, in a folder whose name contains spaces and non-ASCII letters. It was \emph{not} tried on another computer or on
+Windows.
+
+\ZRebuild
+
+\section{Gate of Phase 7}
+G1, the rebuild with everything included, has been tried and is reported above. G2: the tests pass in both environments, and the code blocks of the documentation are part of the tests. G3: Table~\ref{tab:status} names the source of the data. G4: all statements have been run and reported.
+
+\section{What failed in Phase 7}
+\begin{itemize}
+\item N1 in its first half and N2, both explained above. In N2 the error was in the design of the experiment.
+\item N7, because the registered tolerance forgot that a time limit changes bounds, not only work, and that a last bit can change a path.
+\item The full benchmark uncovered two defects of the library. The barrier method crashed on problems without second derivatives of the constraints instead of refusing them. The automatic differentiation raised an exception for a root at zero, which stopped a run when the jacket had exactly the temperature of the air. Both are fixed and tested.
+\end{itemize}

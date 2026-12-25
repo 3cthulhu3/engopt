@@ -1,0 +1,29 @@
+problem,group,variables,inequalities,equalities,class,best_value,minimizer,minimizers,source
+quadratic-1e2,unconstrained,10,0,0,convex quadratic,0.0,0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0,1,exact
+quadratic-1e4,unconstrained,10,0,0,convex quadratic,0.0,0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0,1,exact
+rosenbrock-2,unconstrained,2,0,0,"non-convex, smooth",0.0,1.0 1.0,1,"exact, sum of squares"
+rosenbrock-10,unconstrained,10,0,0,"non-convex, smooth",0.0,1.0 1.0 1.0 1.0 1.0 1.0 1.0 1.0 1.0 1.0,1,"exact, sum of squares"
+beale,unconstrained,2,0,0,"non-convex, smooth",0.0,3.0 0.5,1,"exact, sum of squares"
+powell,unconstrained,4,0,0,"convex, smooth",0.0,0.0 0.0 0.0 0.0,1,"exact, sum of even powers"
+himmelblau,unconstrained,2,0,0,"non-convex, smooth",0.0,3.0 2.0,4,"exact, sum of squares"
+rastrigin,unconstrained,2,0,0,"non-convex, smooth",0.0,0.0 0.0,1,exact
+hs6,constrained,2,0,1,"non-convex, smooth",0.0,1.0 1.0,1,exact
+hs7,constrained,2,0,1,"non-convex, smooth",-1.7320508075688772,0.0 1.7320508075688772,1,exact
+hs10,constrained,2,1,0,"convex, smooth",-1.0,0.0 1.0,1,exact
+hs11,constrained,2,1,0,"convex, smooth",-8.498464223154,1.2347728250533 1.5246639294894,1,numerical
+hs12,constrained,2,1,0,"convex, smooth",-30.0,2.0 3.0,1,exact
+hs13,constrained,2,1,0,"non-convex, smooth",1.0,1.0 0.0,1,exact
+hs22,constrained,2,2,0,"convex, smooth",1.0,1.0 1.0,1,exact
+hs28,constrained,3,0,1,convex quadratic,0.0,0.5 -0.5 0.5,1,exact
+hs35,constrained,3,1,0,convex quadratic,0.1111111111111111,1.3333333333333333 0.7777777777777778 0.4444444444444444,1,exact
+hs39,constrained,4,0,2,"non-convex, smooth",-1.0,1.0 1.0 0.0 0.0,1,exact
+hs40,constrained,4,0,3,"non-convex, smooth",-0.25,0.7937005259840998 0.7071067811865476 0.5297315471796477 0.8408964152537145,2,exact
+hs43,constrained,4,3,0,"convex, smooth",-44.0,0.0 1.0 2.0 -1.0,1,exact
+hs71,constrained,4,1,1,"non-convex, smooth",17.014017289156,1.0 4.7429996418092 3.821149978837 1.3794082897556,1,numerical
+hs100,constrained,7,4,0,"convex, smooth",680.6300573744,2.330499372 1.951372367 -0.4775413939 4.365726233 -0.62448697 1.038131018 1.594226701,1,numerical
+maratos,constrained,2,0,1,"non-convex, smooth",-1.0,1.0 0.0,1,exact
+beam,engineering,2,3,0,"convex, smooth",32.39369241899883,,1,Phases 3 and 4; the column minimizers counts local minima
+"beam, buckling formula",engineering,2,3,0,"convex, smooth",14.621896486307204,,1,Phases 3 and 4; the column minimizers counts local minima
+truss,engineering,10,36,0,"non-convex, smooth",2295.5646060160398,,2,Phases 3 and 4; the column minimizers counts local minima
+"truss, loads 150/50",engineering,10,36,0,"non-convex, smooth",2121.4164536092253,,2,Phases 3 and 4; the column minimizers counts local minima
+insulation,engineering,5,0,3,"non-convex, smooth",326.61708676380454,,2,Phases 3 and 4; the column minimizers counts local minima

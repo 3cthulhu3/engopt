@@ -1,0 +1,36 @@
+\section{Insulation: model and mathematics}
+\label{sec:theory4}
+
+\subsection{Heat flow through two layers}
+A pipe of outer radius $r_0$ at temperature $T_p$ carries mineral wool up to $r_1$ and polyurethane foam up to $r_2$, in still air at $T_a$. \emph{Assume a steady state, purely radial conduction, perfect
+contact, dry materials and no fittings.} Per metre of pipe the same heat $q$ crosses every radius, $q=-2\pi r\,k(T)\,dT/dr$. Separating the variables gives an exact result for any $k(T)$. With
+$\Theta(T)=\int^Tk$,
+\begin{equation}
+\frac{q}{2\pi}\ln\frac{r_1}{r_0}=\Theta_w(T_p)-\Theta_w(T_i),\qquad \frac{q}{2\pi}\ln\frac{r_2}{r_1}=\Theta_f(T_i)-\Theta_f(T_s),\qquad q=S(T_s,r_2),
+\label{eq:heat}
+\end{equation}
+where $T_i$ is the temperature between the layers, $T_s$ that of the surface, and $S$ the heat given off by natural convection from a horizontal cylinder \cite{churchill1975} and by radiation. No discretization is
+needed.
+
+\paragraph{Design problem.} Choose the thicknesses $t_1$ (wool) and $t_2$ (foam) to minimize the cost of the materials and the jacket plus the present value of ten years of heat loss, subject to~\eqref{eq:heat} and
+$T_i\le120\,^\circ$C. The unknowns $(t_1,t_2,T_i,T_s,q)$ are all variables of the optimizer. Without foam the interface coincides with the surface, so ``wool only'' is contained as the boundary case $t_2=0$.
+
+\paragraph{When is a mean conductivity enough?} If $k$ is linear, $\Theta(T_1)-\Theta(T_2)=k\bigl(\tfrac{T_1+T_2}2\bigr)(T_1-T_2)$ exactly. So the foam can be replaced by its conductivity at its mean temperature without any
+error. For a curved law Taylor's theorem gives the relative error $\frac{(T_1-T_2)^2}{24}\,k''/k$ to leading order. The conductivity must be taken at the mean temperature of the layer and not at 50\,$^\circ$C, which
+is the value printed most prominently on data sheets.
+
+\subsection{Monotonicity and a proven bound}
+The problem is not convex. It can still be solved globally, because the heat flow is monotone. Treat $x=\ln(r_1/r_0)$, $y=\ln(r_2/r_1)$ and the radius $r_2$ seen by the surface as independent. For a given $q$, compute from the
+outside inwards: $T_s$ from $S(T_s,r_2)=q$, then $T_i$, then the pipe temperature $\hat T_p(q)$. Each step increases with $q$. $\hat T_p$ also increases with $x$ and $y$, and decreases with $r_2$, since $S$ increases in both arguments. The
+true $q$ solves $\hat T_p(q)=T_p$. \emph{Hence $q$ falls when $x$ or $y$ grows and rises when $r_2$ grows.} In the same way $T_i$ falls when $x$ grows, when $y$ shrinks, or when $r_2$ grows.
+
+On a box $[\underline t_1,\overline t_1]\times[\underline t_2,\overline t_2]$ the material cost is smallest at the lower corner. The heat flow is at least its value for the largest $x$, the largest $y$ and the smallest $r_2$ that occur in
+the box. The sum of both is a lower bound of the cost. If even the coolest possible interface exceeds the limit, the box contains no feasible design. Repeated halving of the boxes gives a \emph{proven} bound, up to rounding, with two
+branching variables. Very thick designs are excluded because their material alone costs more than a known design.
+
+\subsection{Prices and critical radius}
+\paragraph{Envelope theorem.} Let $c(p)$ be the optimal cost for a heat price $p$. Differentiating the Lagrangian at the optimum, all terms with $dx/dp$ cancel by the KKT conditions, and
+$c'(p)=\partial\mathcal L/\partial p$, which is proportional to the heat loss of the \emph{present} design. The reaction of the design to the price enters only at second order.
+
+\paragraph{Critical radius.} For one layer with constant $k$ and $h$ the thermal resistance is $\frac{\ln(r/r_0)}{2\pi k}+\frac1{2\pi rh}$. Its derivative $\frac1{2\pi r}\bigl(\frac1k-\frac1{rh}\bigr)$ is negative for
+$r<k/h$. A tube thinner than $k/h$ therefore \emph{loses more heat} with a little insulation than with none, because the larger surface outweighs the added resistance. Zero thickness is then a local minimum of the cost, even if thick insulation pays.

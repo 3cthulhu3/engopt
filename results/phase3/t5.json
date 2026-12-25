@@ -1,0 +1,55 @@
+{
+ "rows": [
+  {
+   "constraint": "tension bar 5",
+   "multiplier": 55.902953220436565,
+   "slope": 55.902669859886345,
+   "relative_error": 5.06879393480375e-06,
+   "stops": [
+    "KKT",
+    "KKT"
+   ]
+  },
+  {
+   "constraint": "displacement -node 1 y",
+   "multiplier": 2214.885124769696,
+   "slope": 2214.884512468318,
+   "relative_error": 2.7644836797513506e-07,
+   "stops": [
+    "KKT",
+    "KKT"
+   ]
+  },
+  {
+   "constraint": "minimum area bar 2",
+   "multiplier": 4.360391396861707,
+   "slope": 4.360402907410688,
+   "relative_error": 2.63979719550278e-06,
+   "stops": [
+    "KKT",
+    "KKT"
+   ]
+  },
+  {
+   "constraint": "minimum area bar 5",
+   "multiplier": 10.395389275410773,
+   "slope": 10.395370009685934,
+   "relative_error": 1.853295180209713e-06,
+   "stops": [
+    "KKT",
+    "KKT"
+   ]
+  },
+  {
+   "constraint": "minimum area bar 10",
+   "multiplier": 10.02373396820172,
+   "slope": 10.023763262090313,
+   "relative_error": 2.922452719378299e-06,
+   "stops": [
+    "KKT",
+    "KKT"
+   ]
+  }
+ ],
+ "holds": true
+}

@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\input{generated/numbers}
+\input{generated/numbers2}
+\input{generated/numbers3}
+\input{generated/numbers4}
+\input{generated/numbers5}
+\input{generated/numbers6}
+\input{generated/numbers7}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\parindent}{0pt}
+\title{Numerical Optimization for Engineering\\[4pt]\large How far can the result of an optimizer be trusted?}
+\author{3cthulhu3}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}\noindent
+This report accompanies a small Python library with instrumented educational solvers, adapters to established ones, and verifiers that trust neither. Three engineering cases and three advanced topics serve as tests. \ZTotal{} statements were registered before the runs that could refute them; \ZFailed{} failed and are reported as such.
+
+\emph{Main result.} In all four engineering problems the difference between good solvers was negligible, ending in the wrong local optimum cost up to 4\,\%, and a 10\,\% error in one datum 10 to 30\,\%. In three of the four, a single modelling decision weighed more than any of these. An optimizer moves to the edge of what its model allows, so an error of the model at that edge can make the ``optimal'' design unsafe.
+
+\emph{Methods.} Own SQP matches SLSQP and IPOPT in reliability on small test problems and is not better. A success message is not evidence: the textbook Newton iteration reported convergence from all 1000 starts, and
+\PureWrongPct\,\% of the points were saddles or maxima. A message of infeasibility is only local: SQP gave it from \TrapSQP{} of \TrapN{} starts on a problem with feasible points.
+
+\emph{Structures.} The published optimum of the ten-bar truss, \TBest\,kg, is reproduced and bounded from below by \TLow\,kg with a certificate that can be checked without a solver. The search branches on two
+redundant forces instead of ten areas, and its cost grows exponentially with their number. For a cantilever beam, the rule of thumb against lateral buckling costs more than half of the mass. In raw SI units a standard solver
+found no optimum of the truss from any of 100 starts.
+
+\emph{Insulation.} For a pipe at 250\,$^\circ$C with mineral wool and polyurethane foam, a design based on constant conductivities would heat the foam to \HHot\,$^\circ$C instead of 120, and would look cheaper than the correct design because it violates
+the limit. The optimum is proven to 0.01\,\% by branch and bound. All prices are placeholders, and the choice between two layers and wool alone reverses if foam costs more than about \HEven\,\texteuro/m$^3$ instead of the assumed 400.
+
+\emph{Drone.} For a quadrotor with assumed data, a formula gives the least energy of a flight leg, and trajectory optimization reaches it to \FStrGap\,\%. The better of two routes around a no-fly zone is proven to be the best. In wind, model predictive control saves \FMpc\,\% against tracking a calm-air plan and loses
+\FRep\,\% against re-planning. A good estimate of the remaining cost makes a horizon of 2\,s as good as one of 8\,s.
+
+\emph{Advanced topics.} For a published catalogue of 42 bar sizes, the best known design of the ten-bar truss is proven optimal in seconds, where the standard integer program was unsolved after an hour. An insulation design that is safe for all assumed data costs \RExtra\,\% more than the
+nominal optimum, which fails in half of the cases. Differentiating through an optimizer trains a controller that beats the classical terminal cost by \LLead\,\%, but two more steps of horizon do better without any training.
+
+\emph{Release.} One command rebuilds every result, table and figure and compares them with the stored ones.
+\end{abstract}
+
+\tableofcontents
+
+\section{Scope and rules of evidence}
+Part~I covers modules T1 to T6 of the specification, Part~II modules T7 and T8 with duality and the KKT
+conditions, Part~III the structural case, Part~IV the thermal case, Part~V module T9 and the drone case, Part~VI modules T10 and T11 with three advanced topics and an overview of the others, Part~VII the full benchmark, the sensitivities and the rebuild. Section~\ref{sec:conclusions} answers the questions of the specification. Predictions and thresholds were written to \texttt{PREDICTIONS.md} and its successors for Phases 2 to 7 before the corresponding
+experiments ran and were not changed afterwards. Everything added later is labelled as a follow-up. Every measured number in the tables and text is generated from
+stored results by a script, apart from a few development observations that are marked as such.
+
+Three words are kept apart. \emph{Proven} means it follows from stated assumptions. \emph{Verified} means an independent verifier confirmed it
+to a tolerance. \emph{Observed} means it happened in the runs reported here.
+
+\part{Unconstrained optimization}
+\input{theory}
+\input{results1}
+
+\part{Constrained optimization}
+\input{theory2}
+\input{results2}
+
+\part{Structural design}
+\input{theory3}
+\input{results3}
+
+\part{Pipe insulation}
+\input{theory4}
+\input{results4}
+
+\part{Drone flight}
+\input{theory5}
+\input{results5}
+
+\part{Advanced topics}
+\input{theory6}
+\input{results6}
+\input{directions}
+
+\clearpage
+\part{Full benchmark and conclusions}
+\input{results7}
+\input{conclusions}
+
+\begin{thebibliography}{99}
+\bibitem{nocedal2006} J. Nocedal and S. J. Wright. \emph{Numerical Optimization}, 2nd ed. Springer, 2006.
+\href{https://doi.org/10.1007/978-0-387-40065-5}{doi:10.1007/978-0-387-40065-5}
+\bibitem{byrd1987} R. H. Byrd, J. Nocedal and Y.-X. Yuan. Global convergence of a class of quasi-Newton methods on convex problems.
+\emph{SIAM J. Numer. Anal.}, 1987. \href{https://doi.org/10.1137/0724077}{doi:10.1137/0724077}
+\bibitem{dai2002} Y.-H. Dai. Convergence properties of the BFGS algorithm. \emph{SIAM J. Optim.}, 2002.
+\href{https://doi.org/10.1137/S1052623401383455}{doi:10.1137/S1052623401383455}
+\bibitem{more1981} J. J. Mor\'e, B. S. Garbow and K. E. Hillstrom. Testing unconstrained optimization software. \emph{ACM Trans. Math.
+Softw.}, 1981. Source of the Rosenbrock, Beale and Powell test functions. \href{https://doi.org/10.1145/355934.355936}{doi:10.1145/355934.355936}
+\bibitem{more2009} J. J. Mor\'e and S. M. Wild. Benchmarking derivative-free optimization algorithms. \emph{SIAM J. Optim.}, 2009. Source of the
+success test. \href{https://doi.org/10.1137/080724083}{doi:10.1137/080724083}
+\bibitem{fletcher2002} R. Fletcher and S. Leyffer. Nonlinear programming without a penalty function. \emph{Math. Program.}, 2002.
+\href{https://doi.org/10.1007/s101070100244}{doi:10.1007/s101070100244}
+\bibitem{waechter2005} A. W\"achter and L. T. Biegler. On the implementation of an interior-point filter line-search algorithm for large-scale
+nonlinear programming. \emph{Math. Program.}, 2005. \href{https://doi.org/10.1007/s10107-004-0559-y}{doi:10.1007/s10107-004-0559-y}
+\bibitem{goldfarb1983} D. Goldfarb and A. Idnani. A numerically stable dual method for solving strictly convex quadratic programs. \emph{Math.
+Program.}, 1983. \href{https://doi.org/10.1007/bf02591962}{doi:10.1007/bf02591962}
+\bibitem{mehrotra1992} S. Mehrotra. On the implementation of a primal--dual interior point method. \emph{SIAM J. Optim.}, 1992.
+\href{https://doi.org/10.1137/0802028}{doi:10.1137/0802028}
+\bibitem{cartis2009} C. Cartis. Some disadvantages of a Mehrotra-type primal--dual corrector interior point algorithm for linear programming.
+\emph{Appl. Numer. Math.}, 2009. \href{https://doi.org/10.1016/j.apnum.2008.05.006}{doi:10.1016/j.apnum.2008.05.006}
+\bibitem{hock1981} W. Hock and K. Schittkowski. \emph{Test Examples for Nonlinear Programming Codes}. Springer, 1981. Source of the HS problems.
+\href{https://doi.org/10.1007/978-3-642-48320-2}{doi:10.1007/978-3-642-48320-2}
+\bibitem{boyd2007} S. Boyd, S.-J. Kim, L. Vandenberghe and A. Hassibi. A tutorial on geometric programming. \emph{Optim. Eng.}, 2007.
+\href{https://doi.org/10.1007/s11081-007-9001-7}{doi:10.1007/s11081-007-9001-7}
+\bibitem{mccormick1976} G. P. McCormick. Computability of global solutions to factorable nonconvex programs: Part I. \emph{Math. Program.}, 1976.
+\href{https://doi.org/10.1007/BF01580665}{doi:10.1007/BF01580665}
+\bibitem{haftka1992} R. T. Haftka and Z. G\"urdal. \emph{Elements of Structural Optimization}. Springer, 1992. Not opened; its ten-bar areas are quoted in the NASTRAN CoFE example collection.
+\href{https://doi.org/10.1007/978-94-011-2550-5}{doi:10.1007/978-94-011-2550-5}
+\bibitem{ga2013} Sizing optimization of truss structures using a hybridized genetic algorithm. arXiv, 2013. Source of the published ten-bar designs, read as extracted text.
+\href{https://arxiv.org/abs/1306.1454}{arXiv:1306.1454}
+\bibitem{churchill1975} S. W. Churchill and H. H. S. Chu. Correlating equations for laminar and turbulent free convection from a horizontal cylinder. \emph{Int. J. Heat Mass Transf.}, 1975.
+\href{https://doi.org/10.1016/0017-9310(75)90222-7}{doi:10.1016/0017-9310(75)90222-7}
+\bibitem{prorox} ROCKWOOL Technical Insulation. ProRox PS 960, product data sheet PDS 017/EN\_UK, issued 1 December 2023. Read as extracted text.
+\bibitem{logstor} Kingspan LOGSTOR. Pre-insulated pipes for industrial applications, November 2024. Read as extracted text.
+\bibitem{porzuczek2024} J. Porzuczek. Comparative study on selected insulating materials for industrial piping. \emph{Materials}, 2024. Read as extracted text, without its figures.
+\href{https://doi.org/10.3390/ma17071601}{doi:10.3390/ma17071601}
+\bibitem{chalmersthesis} Chalmers University of Technology, thesis on polyurethane foam in district heating pipes, record 214178. Only its abstract was seen.
+\href{https://publications.lib.chalmers.se/records/fulltext/214178/214178.pdf}{publications.lib.chalmers.se}
+\bibitem{mayne2000} D. Q. Mayne, J. B. Rawlings, C. V. Rao and P. O. M. Scokaert. Constrained model predictive control: Stability and optimality. \emph{Automatica}, 2000.
+\href{https://doi.org/10.1016/S0005-1098(99)00214-9}{doi:10.1016/S0005-1098(99)00214-9}
+\bibitem{zeng2019} Y. Zeng, J. Xu and R. Zhang. Energy minimization for wireless communication with rotary-wing UAV. \emph{IEEE Trans. Wireless Commun.}, 2019.
+\href{https://doi.org/10.1109/TWC.2019.2902559}{doi:10.1109/TWC.2019.2902559}
+\bibitem{miller1960} C. E. Miller, A. W. Tucker and R. A. Zemlin. Integer programming formulation of traveling salesman problems. \emph{J. ACM}, 1960.
+\href{https://doi.org/10.1145/321043.321046}{doi:10.1145/321043.321046}
+\bibitem{heldkarp1962} M. Held and R. M. Karp. A dynamic programming approach to sequencing problems. \emph{J. SIAM}, 1962. \href{https://doi.org/10.1137/0110015}{doi:10.1137/0110015}
+\bibitem{shahabsafa2018} M. Shahabsafa, A. Mohammad-Nezhad, T. Terlaky, L. Zuluaga, S. He, J. T. Hwang and J. R. R. A. Martins. A novel approach to discrete truss design problems using mixed integer neighborhood search. \emph{Struct. Multidiscip. Optim.}, 2018. Only its abstract was seen.
+\href{https://doi.org/10.1007/s00158-018-2099-8}{doi:10.1007/s00158-018-2099-8}
+\bibitem{brutting2022} J. Br\"utting, G. Senatore and C. Fivet. MILP-based discrete sizing and topology optimization of truss structures: new formulation and benchmarking. \emph{Struct. Multidiscip. Optim.}, 2022. Only its abstract was seen.
+\href{https://doi.org/10.1007/s00158-022-03325-7}{doi:10.1007/s00158-022-03325-7}
+\bibitem{mcts2023} Improved Monte Carlo tree search formulation with multiple root nodes for discrete sizing optimization of truss structures. arXiv, 2023. Source of the 42 areas and of the published catalogue design, read through an extraction tool.
+\href{https://arxiv.org/abs/2309.06045}{arXiv:2309.06045}
+\bibitem{bental1998} A. Ben-Tal and A. Nemirovski. Robust convex optimization. \emph{Math. Oper. Res.}, 1998. \href{https://doi.org/10.1287/moor.23.4.769}{doi:10.1287/moor.23.4.769}
+\bibitem{campi2008} M. C. Campi and S. Garatti. The exact feasibility of randomized solutions of uncertain convex programs. \emph{SIAM J. Optim.}, 2008. \href{https://doi.org/10.1137/07069821X}{doi:10.1137/07069821X}
+\bibitem{fiacco1976} A. V. Fiacco. Sensitivity analysis for nonlinear programming using penalty methods. \emph{Math. Program.}, 1976. \href{https://doi.org/10.1007/BF01580677}{doi:10.1007/BF01580677}
+\bibitem{amos2017} B. Amos and J. Z. Kolter. OptNet: Differentiable optimization as a layer in neural networks. arXiv, 2017. \href{https://arxiv.org/abs/1703.00443}{arXiv:1703.00443}
+\bibitem{bemporad2002} A. Bemporad, M. Morari, V. Dua and E. N. Pistikopoulos. The explicit linear quadratic regulator for constrained systems. \emph{Automatica}, 2002. \href{https://doi.org/10.1016/S0005-1098(01)00174-1}{doi:10.1016/S0005-1098(01)00174-1}
+\bibitem{neldermead1965} J. A. Nelder and R. Mead. A simplex method for function minimization. \emph{Comput. J.}, 1965. \href{https://doi.org/10.1093/comjnl/7.4.308}{doi:10.1093/comjnl/7.4.308}
+\bibitem{robbins1951} H. Robbins and S. Monro. A stochastic approximation method. \emph{Ann. Math. Stat.}, 1951. \href{https://doi.org/10.1214/aoms/1177729586}{doi:10.1214/aoms/1177729586}
+\bibitem{bottou2018} L. Bottou, F. E. Curtis and J. Nocedal. Optimization methods for large-scale machine learning. \emph{SIAM Rev.}, 2018. \href{https://doi.org/10.1137/16M1080173}{doi:10.1137/16M1080173}
+\bibitem{raissi2019} M. Raissi, P. Perdikaris and G. E. Karniadakis. Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations. \emph{J. Comput. Phys.}, 2019. \href{https://doi.org/10.1016/j.jcp.2018.10.045}{doi:10.1016/j.jcp.2018.10.045}
+\bibitem{jones1998} D. R. Jones, M. Schonlau and W. J. Welch. Efficient global optimization of expensive black-box functions. \emph{J. Glob. Optim.}, 1998. \href{https://doi.org/10.1023/A:1008306431147}{doi:10.1023/A:1008306431147}
+\bibitem{marler2004} R. T. Marler and J. S. Arora. Survey of multi-objective optimization methods for engineering. \emph{Struct. Multidiscip. Optim.}, 2004. \href{https://doi.org/10.1007/s00158-003-0368-6}{doi:10.1007/s00158-003-0368-6}
+\end{thebibliography}
+The records with a DOI were checked on Crossref, except \cite{shahabsafa2018,brutting2022}, whose data come from the publisher's or authors' institutional pages. Unless noted otherwise, the works themselves were not reopened for this report.
+\end{document}

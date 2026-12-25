@@ -1,0 +1,49 @@
+{
+ "problems": 300,
+ "infeasible": 94,
+ "wrong": [],
+ "worst_gap": 2.5489733134580426e-08,
+ "certificates": 94,
+ "holds": true,
+ "cycled_without_safeguard": 2,
+ "cycled_with_safeguard": 0,
+ "cycle_problems": 12000,
+ "size": [
+  {
+   "n": 5,
+   "active_set": 5.0,
+   "interior_point": 7.0,
+   "active_constraints": 4.0
+  },
+  {
+   "n": 10,
+   "active_set": 11.0,
+   "interior_point": 8.0,
+   "active_constraints": 8.0
+  },
+  {
+   "n": 20,
+   "active_set": 22.5,
+   "interior_point": 8.5,
+   "active_constraints": 17.5
+  },
+  {
+   "n": 40,
+   "active_set": 50.0,
+   "interior_point": 9.0,
+   "active_constraints": 34.0
+  },
+  {
+   "n": 80,
+   "active_set": 116.5,
+   "interior_point": 10.0,
+   "active_constraints": 75.5
+  },
+  {
+   "n": 160,
+   "active_set": 229.0,
+   "interior_point": 11.0,
+   "active_constraints": 150.0
+  }
+ ]
+}

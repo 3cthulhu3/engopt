@@ -1,0 +1,23 @@
+{
+ "mass": 2630.338371259543,
+ "lower": 1301.7667971467006,
+ "nodes": 302847,
+ "seconds": 3600.0893607630005,
+ "status": "Time limit reached",
+ "index": [
+  39,
+  0,
+  38,
+  35,
+  0,
+  0,
+  26,
+  41,
+  36,
+  0
+ ],
+ "history": [],
+ "lower_30": null,
+ "mass_30": null,
+ "e2": false
+}

@@ -1,0 +1,158 @@
+{
+ "rows": [
+  {
+   "problem": "hs10",
+   "start": "start at 1",
+   "solved": 100,
+   "interval": [
+    0.9630065017930143,
+    1.0
+   ],
+   "median_work": 732.0,
+   "condition": 6.078155989485451
+  },
+  {
+   "problem": "hs10",
+   "start": "balanced start",
+   "solved": 100,
+   "interval": [
+    0.9630065017930143,
+    1.0
+   ],
+   "median_work": 735.0,
+   "condition": 6.078129017646899
+  },
+  {
+   "problem": "hs11",
+   "start": "start at 1",
+   "solved": 100,
+   "interval": [
+    0.9630065017930143,
+    1.0
+   ],
+   "median_work": 1186.0,
+   "condition": 26.22224628943794
+  },
+  {
+   "problem": "hs11",
+   "start": "balanced start",
+   "solved": 100,
+   "interval": [
+    0.9630065017930143,
+    1.0
+   ],
+   "median_work": 1632.0,
+   "condition": 38146565.68063013
+  },
+  {
+   "problem": "hs12",
+   "start": "start at 1",
+   "solved": 100,
+   "interval": [
+    0.9630065017930143,
+    1.0
+   ],
+   "median_work": 781.0,
+   "condition": 19.654625037285264
+  },
+  {
+   "problem": "hs12",
+   "start": "balanced start",
+   "solved": 100,
+   "interval": [
+    0.9630065017930143,
+    1.0
+   ],
+   "median_work": 994.0,
+   "condition": 2.9432720230100347
+  },
+  {
+   "problem": "hs22",
+   "start": "start at 1",
+   "solved": 100,
+   "interval": [
+    0.9630065017930143,
+    1.0
+   ],
+   "median_work": 844.0,
+   "condition": 1.452827924849482
+  },
+  {
+   "problem": "hs22",
+   "start": "balanced start",
+   "solved": 100,
+   "interval": [
+    0.9630065017930143,
+    1.0
+   ],
+   "median_work": 829.5,
+   "condition": 1.5844256425678833
+  },
+  {
+   "problem": "hs35",
+   "start": "start at 1",
+   "solved": 100,
+   "interval": [
+    0.9630065017930143,
+    1.0
+   ],
+   "median_work": 822.0,
+   "condition": 13.11928348175984
+  },
+  {
+   "problem": "hs35",
+   "start": "balanced start",
+   "solved": 100,
+   "interval": [
+    0.9630065017930143,
+    1.0
+   ],
+   "median_work": 823.0,
+   "condition": 10.613450823568758
+  },
+  {
+   "problem": "hs43",
+   "start": "start at 1",
+   "solved": 100,
+   "interval": [
+    0.9630065017930143,
+    1.0
+   ],
+   "median_work": 1397.0,
+   "condition": 17.01335878687283
+  },
+  {
+   "problem": "hs43",
+   "start": "balanced start",
+   "solved": 100,
+   "interval": [
+    0.9630065017930143,
+    1.0
+   ],
+   "median_work": 1500.5,
+   "condition": 2.04468181012612
+  },
+  {
+   "problem": "hs100",
+   "start": "start at 1",
+   "solved": 20,
+   "interval": [
+    0.13336693333103253,
+    0.28882916559315885
+   ],
+   "median_work": 10000.0,
+   "condition": Infinity
+  },
+  {
+   "problem": "hs100",
+   "start": "balanced start",
+   "solved": 100,
+   "interval": [
+    0.9630065017930143,
+    1.0
+   ],
+   "median_work": 3485.5,
+   "condition": 1000.5221208626986
+  }
+ ]
+}

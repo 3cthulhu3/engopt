@@ -1,0 +1,40 @@
+\section{How far can an optimizer be trusted?}
+\label{sec:conclusions}
+The specification asked how far the output of a numerical optimizer can be trusted as an engineering decision, and split this into three questions.
+
+\textbf{Formulation: how much does the way a problem is written change what is found and what can be proven?} More than anything else about the solver. In raw SI units SLSQP solved the truss from none of 100 starts, in scaled units from all. In logarithms the beam is convex, so that every local solution is proven global. The truss from a catalogue is unsolved after an hour as a
+standard integer program and proven in seconds once the search runs over the redundant forces. A fixed flight time makes the drone use \FSlowE\,\% more energy.
+
+\textbf{Algorithm: do methods behave as the theory says, and how do they fail when its assumptions do not hold?} Where the assumptions held, measured rates matched the theory, often to rounding. The failures were silent. The textbook Newton iteration reported convergence at saddles and maxima, SQP reported infeasibility for a problem with solutions, and good solvers from different starts ended in
+different local optima, all with a message of success. Only checks outside the solver found this.
+
+\textbf{Model: when is the error of the physical model larger than that of the optimizer?} In all four cases, by orders of magnitude.
+\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Where the result can go wrong. Solvers: relative difference between runs of SLSQP and IPOPT that reach the best optimum; for the drone, distance of the computed plan from the proven bound. Second optimum: loss if the search ends there. 10\,\%: change of the optimal value if the most influential datum is off by 10\,\%. Last column: one modelling decision from Parts III to VI.}\label{tab:where}\input{generated/where}\end{table}
+Table~\ref{tab:where} orders the risks. Differences between good solvers are negligible. The choice of the local optimum costs up to 4\,\%, and a lower bound or a few starts remove that risk. An error of 10\,\% in one datum costs 10 to 30\,\%. In three of the four cases a single modelling decision weighs more than that, and in the insulation it did not make the result worse but \emph{unsafe}: an optimizer drives the design to the limit of the model, so
+every error of the model at that limit is used in full. The insulation computed with constant conductivities overheats, and even the correct optimum fails in half of the cases when the data are uncertain.
+
+\textbf{Practical order of work.} (1) Question the requirement and the model: the rule $h\le3b$ costs more than half of the beam. (2) Scale the variables. (3) Use a library solver from several starts. (4) Check the result with code that shares nothing with the solver. (5) Look for a lower bound. (6) Compute sensitivities, and add a margin for the data that matter.
+
+\subsection{What was predicted, and what failed}
+\begin{table}[h]\centering\small
+\caption{Statements registered before the corresponding runs.}\label{tab:tally}\input{generated/tally}\end{table}
+\ZFailed{} of \ZTotal{} statements failed. Most failures were wrong expectations about magnitudes, such as the cost of the steps of a catalogue, and some were badly designed tests. None contradicted a theorem. A success rate this high also means that many statements were safe to make.
+
+\subsection{Status of the data}
+\begin{table}[h]\centering\small
+\caption{Where the numbers behind the engineering cases come from.}\label{tab:status}
+\begin{tabular}{lp{58mm}p{58mm}}
+\toprule
+Case & Sourced & Assumed\\\midrule
+Beam & Steel properties: textbook values & Load, length, limits\\
+Truss & Published benchmark; areas of the catalogue from the literature & Tube ratio in the buckling variant\\
+Insulation & Conductivities from two data sheets, surface heat transfer from a published correlation & All prices, discount rate, emissivity, all uncertainty ranges; foam above 50\,$^\circ$C is extrapolated\\
+Drone & Structure of the power model & Every vehicle number, wind, mission data\\
+Learning example & -- & Everything\\
+\bottomrule\end{tabular}\end{table}
+No result is a basis for construction, for a purchase or for a real flight.
+
+\subsection{Limits of the whole project}
+All problems are small, with a few hundred variables; nothing here says how the own solvers behave beyond that, and the library is dense. The own solvers were developed on the same test problems that they are compared on. The benchmark contains few problems, and its ranking should not be carried over to others. The tests ran on Linux
+only; a workflow for Windows is included but has never been run. The MPC is a small one written for this project. A comparison with a separate MPC project, for which the brief asks, is still open because its code was not available.

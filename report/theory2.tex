@@ -1,0 +1,137 @@
+\section{Theory of constrained optimization}
+\label{sec:theory2}
+
+The problem is to minimize $f(x)$ subject to $g_i(x)\le0$, $i=1,\dots,m$, and $h_j(x)=0$, $j=1,\dots,p$, with smooth functions. The Lagrangian is
+$\mathcal L(x,\lambda,\nu)=f(x)+\lambda^Tg(x)+\nu^Th(x)$, with $\lambda\ge0$. A constraint is \emph{active} at $x$ if it holds with equality, and
+$\mathcal A$ is the set of active inequalities. $J$ stacks the gradients of the constraints under discussion.
+
+\subsection{T2, continued. Duality}
+
+\paragraph{Weak duality.} Let $q(\lambda,\nu)=\inf_x\mathcal L(x,\lambda,\nu)$. For any feasible $x$ and any $\lambda\ge0$,
+\begin{equation}
+q(\lambda,\nu)\le f(x)+\lambda^Tg(x)+\nu^Th(x)\le f(x).
+\end{equation}
+No assumption was used. Every dual point is a \emph{proven} lower bound, also for non-convex problems. This is what separates a certificate from a
+solver's opinion.
+
+\paragraph{Strong duality.} \emph{Assume $f$ and $g$ convex, $h$ affine with independent gradients, a point $\bar x$ with $g(\bar x)<0$ and $h(\bar x)=0$
+(Slater), and a finite optimal value $f^*$.} The set
+$S=\{(u,v,t):\exists x,\ g(x)\le u,\ h(x)=v,\ f(x)\le t\}$ is convex, and $(0,0,t)\notin S$ for $t<f^*$. A hyperplane separates the two sets:
+there is $(\lambda,\nu,\tau)\ne0$ with $\lambda\ge0$, $\tau\ge0$ and $\lambda^Tg(x)+\nu^Th(x)+\tau f(x)\ge\tau f^*$ for all $x$. If $\tau=0$, inserting
+$\bar x$ gives $\lambda=0$. Then $\nu^Th(x)\ge0$ for all $x$, and an affine function with that property and a zero is constant, so $\nu=0$ by
+independence, a contradiction. Hence $\tau>0$. Dividing by it gives $q(\lambda,\nu)\ge f^*$, and weak duality makes this an equality.
+
+\paragraph{Infeasibility certificates.} For linear constraints $Cx\le d$, $Ex=e$, suppose $\lambda\ge0$, $C^T\lambda+E^T\nu=0$ and
+$d^T\lambda+e^T\nu<0$. A feasible $x$ would give $0=(C^T\lambda+E^T\nu)^Tx\le d^T\lambda+e^T\nu<0$. So the pair $(\lambda,\nu)$ \emph{proves} that no
+feasible point exists. Farkas' lemma states the converse: if the constraints are infeasible, such a pair exists. The verifier checks the pair by
+substitution.
+
+\subsection{T3, continued. KKT conditions}
+
+\paragraph{Derivation.} Let $x^*$ be a local minimizer. The tangent cone $T$ contains the limits of directions $(x_k-x^*)/t_k$ with feasible $x_k\to x^*$ and
+$t_k\downarrow0$. Expanding $f$ gives $\nabla f(x^*)^Td\ge0$ for all $d\in T$. The linearized cone is
+$F=\{d:\nabla g_i^Td\le0\ (i\in\mathcal A),\ \nabla h_j^Td=0\}$, and always $T\subseteq F$. \emph{Assume $T=F$}, which a constraint qualification guarantees.
+Then no $d\in F$ has $\nabla f^Td<0$, and Farkas' lemma provides
+\begin{equation}
+\nabla f+\sum\lambda_i\nabla g_i+\sum\nu_j\nabla h_j=0,\quad\lambda\ge0,\quad\lambda_ig_i=0,\quad g\le0,\quad h=0.
+\label{eq:kkt}
+\end{equation}
+
+\paragraph{Qualifications.} LICQ asks for linearly independent active gradients and makes the multipliers unique. The weaker Mangasarian--Fromovitz
+condition (MFCQ) asks for independent $\nabla h_j$ and one direction $d$ with $\nabla h_j^Td=0$ and $\nabla g_i^Td<0$ for all $i\in\mathcal A$. It makes
+the set of multipliers bounded. To see this, multiply the first equation of~\eqref{eq:kkt} by $d$: $\nabla f^Td=\sum\lambda_i|\nabla g_i^Td|$, which bounds
+every $\lambda_i$.
+
+\paragraph{When it fails.} Problem HS13 has its solution $(1,0)$ at a cusp formed by $x_2\le(1-x_1)^3$ and $x_2\ge0$. Both active gradients are vertical there,
+but $\nabla f=(-2,0)$ is horizontal. No multipliers exist, although the point is the global minimum. Close to it, the constraint is satisfied to
+$\varepsilon$ up to a distance $\varepsilon^{1/3}$: a tolerance of $10^{-8}$ allows an error of $2\times10^{-3}$ in $x$.
+
+\paragraph{Second order.} Let~\eqref{eq:kkt} hold with LICQ, and let the critical directions satisfy $\nabla h_j^Td=0$, $\nabla g_i^Td=0$ where $\lambda_i>0$
+and $\nabla g_i^Td\le0$ for the other active $i$. If $d^T\nabla^2_{xx}\mathcal L\,d>0$ for all critical $d\ne0$, then $x^*$ is a strict local minimizer:
+along a feasible sequence, $f(x)\ge\mathcal L(x,\lambda,\nu)=f(x^*)+\frac12(x-x^*)^T\nabla^2_{xx}\mathcal L\,(x-x^*)+o(\|x-x^*\|^2)$. The verifier evaluates the
+curvature on the null space of the strongly active gradients.
+
+\paragraph{Multipliers are prices.} Replace $g_i(x)\le0$ by $g_i(x)\le\epsilon$ and let $f^*(\epsilon)$ be the optimal value. \emph{Assume LICQ,
+second-order sufficiency and $\lambda_i>0$ for every active constraint.} The implicit function theorem applied to~\eqref{eq:kkt} gives a differentiable solution $x(\epsilon)$. Since
+$\nabla f^Tx'=-\sum_k\lambda_k\nabla g_k^Tx'-\sum_j\nu_j\nabla h_j^Tx'$ and differentiating the active constraints gives $\nabla g_k^Tx'=\delta_{ik}$ and $\nabla h_j^Tx'=0$,
+\begin{equation}
+\frac{df^*}{d\epsilon}=-\lambda_i .
+\label{eq:price}
+\end{equation}
+
+\subsection{T7. Penalty, barrier, SQP and active sets}
+
+\paragraph{Quadratic penalty.} Minimize $\phi_r=f+\frac r2\|h\|^2$. At a minimizer $x_r$, $\nabla f+J^T(r\,h(x_r))=0$. Comparison with~\eqref{eq:kkt} suggests
+$r\,h(x_r)\to\nu$, which holds when $x_r\to x^*$ and LICQ holds, because $JJ^T$ is then invertible. So
+\begin{equation}
+h(x_r)\approx\nu/r,\qquad\nabla^2\phi_r=\nabla^2_{xx}\mathcal L(x_r,r\,h)+rJ^TJ .
+\label{eq:penalty}
+\end{equation}
+The violation vanishes only as $r\to\infty$. Meanwhile $p$ eigenvalues grow like $r$ and the other $n-p$ stay bounded, so the condition number grows like $r$.
+
+\paragraph{Augmented Lagrangian.} Minimize $f+\nu_k^Th+\frac r2\|h\|^2$ and set $\nu_{k+1}=\nu_k+r\,h(x_k)$. The minimizer satisfies~\eqref{eq:kkt} with
+$\nu_{k+1}$ in place of $\nu$, so $h(x_k)\approx(\nu-\nu_k)/r$. The violation now vanishes because $\nu_k\to\nu$, at a \emph{fixed} $r$. This needs $r$ large
+enough for $\nabla^2_{xx}\mathcal L+rJ^TJ\succ0$, which second-order sufficiency makes possible.
+
+\paragraph{Exact penalty.} For $\phi_r=f+r\big(\sum\max(0,g_i)+\sum|h_j|\big)$, let $f$ and $g$ be convex and $h$ affine. The Lagrangian inequality gives
+\begin{equation}
+f(x)\ge f(x^*)-\lambda^Tg(x)-\nu^Th(x)\ge f(x^*)-\max(\|\lambda\|_\infty,\|\nu\|_\infty)\Big(\sum\max(0,g_i)+\sum|h_j|\Big).
+\end{equation}
+So for $r>\max(\|\lambda\|_\infty,\|\nu\|_\infty)$ the constrained solution minimizes $\phi_r$ exactly. Without convexity the same threshold holds locally, under second-order
+sufficiency \cite{nocedal2006}. Below that threshold,
+by~\eqref{eq:price}, violating the most expensive constraint pays more than it costs. The price is a kink in $\phi_r$, so smooth methods cannot
+be applied to it directly. SQP uses it as a yardstick instead.
+
+\paragraph{Log barrier.} Minimize $B_\mu=f-\mu\sum\log(-g_i)$ over the interior. With $\lambda_i=\mu/(-g_i)$ its gradient vanishes when $\nabla f+\sum\lambda_i\nabla g_i=0$:
+the KKT conditions with $\lambda_ig_i=0$ replaced by $\lambda_ig_i=-\mu$. For a convex problem $x_\mu$ minimizes $\mathcal L(\cdot,\lambda)$, so weak
+duality gives
+\begin{equation}
+f(x_\mu)-f^*\le f(x_\mu)-q(\lambda)=-\sum\lambda_ig_i=m\mu .
+\label{eq:gap}
+\end{equation}
+The error is bounded without knowing $f^*$. The Hessian is $\nabla^2_{xx}\mathcal L+\sum\frac{\lambda_i^2}\mu\nabla g_i\nabla g_i^T$. For an active constraint
+$\lambda_i$ stays positive, so the term grows like $1/\mu$. If $0<|\mathcal A|<n$, some eigenvalues grow and others do not: the condition number grows like
+$1/\mu$. If $n$ independent constraints are active, \emph{all} eigenvalues grow and the ratio stays bounded.
+
+\paragraph{SQP is Newton's method on the KKT system.} For equality constraints, Newton's method applied to $\nabla\mathcal L=0$, $h=0$ solves
+\begin{equation}
+\begin{pmatrix}W&J^T\\J&0\end{pmatrix}\begin{pmatrix}s\\\nu_+\end{pmatrix}=-\begin{pmatrix}\nabla f\\h\end{pmatrix},\qquad W=\nabla^2_{xx}\mathcal L .
+\end{equation}
+These are the KKT conditions of the quadratic program $\min\nabla f^Ts+\frac12s^TWs$ subject to $Js+h=0$. Inequalities are added as $\nabla g_i^Ts+g_i\le0$. Once
+the QP has identified the right active set, the iteration \emph{is} Newton's method. It converges quadratically under LICQ, second-order sufficiency and
+strict complementarity. The curvature term must be that of $\mathcal L$, not of $f$: for a linear objective all curvature comes from the constraints.
+
+\paragraph{Convexification that does no harm.} $W$ may be indefinite although the solution is a strict minimizer. On $Js=-h$ the term $s^TJ^TJs=\|h\|^2$ is constant. Replacing
+$W$ by $W+qJ^TJ$ therefore leaves the step unchanged and shifts the multipliers by $q\,h$, which is undone afterwards. Adding $\tau I$, as in
+Phase~1, would change the step and destroy the quadratic rate.
+
+\paragraph{The Maratos effect.} Minimize $2(x_1^2+x_2^2-1)-x_1$ on the unit circle. From $x=(\cos\theta,\sin\theta)$ the exact SQP step with $W=I$ is
+$s=(\sin^2\theta,-\sin\theta\cos\theta)$. It is an excellent step: the error falls from $2|\sin\frac\theta2|$ to $2\sin^2\frac\theta2$. Yet
+\begin{equation}
+\|x+s\|^2-1=\sin^2\theta>0,\qquad f(x+s)-f(x)=\sin^2\theta>0 .
+\end{equation}
+Objective \emph{and} violation increase, so every merit function that combines them rejects the step, however close $x$ is to the solution. The cure is a
+second-order correction: solve the QP once more with the constraint values measured at $x+s$, which reduces the violation to third order.
+
+\paragraph{Active sets.} For a strictly convex QP, the dual method of Goldfarb and Idnani \cite{goldfarb1983} starts at the unconstrained minimizer, which is optimal for the empty active set.
+It adds one violated constraint at a time and moves along $z$, the projection of its normal in the metric $G^{-1}$, while the multipliers change by $-r$.
+A multiplier that reaches zero leaves the set. The dual value increases with every full step, so no active set repeats and the method is finite. If $z=0$ and
+no multiplier decreases, then the violated normal is a combination of active normals with coefficients $r\le0$ on the inequalities: this is Farkas' certificate.
+
+\subsection{T8. Interior points and feasibility restoration}
+
+\paragraph{Primal--dual steps.} With slacks $s=-g\ge0$, apply Newton's method to $\nabla\mathcal L=0$, $g+s=0$, $h=0$ and $\lambda_is_i=\mu$, treating $\lambda$ as an
+independent variable. In the pure barrier method $\lambda=\mu/s$ is computed by division, and its relative error grows as $s\to0$. The primal--dual system
+avoids this. Its reduced matrix $G+C^T(\Lambda/S)C$ still becomes ill-conditioned, but the error this causes lies mostly in directions that do not
+affect the step \cite{nocedal2006}. Mehrotra's method \cite{mehrotra1992} first computes a step with $\mu=0$, uses its success to choose $\mu$, and corrects for the neglected
+product $\Delta\lambda_i\Delta s_i$. It is a heuristic without a global convergence proof.
+
+\paragraph{Infeasible stationary points.} Let $v(x)=\frac12\|\max(0,g)\|^2+\frac12\|h\|^2$. Then $\nabla v=J^Tr$ with the violation vector $r$. A point with $\nabla v=0$
+and $r\ne0$ is an \emph{infeasible stationary point}: no first-order step reduces the violation. If the constraints are convex, $v$ is convex and the
+point minimizes it, so the problem is proven infeasible. Otherwise the conclusion is local. The function $x^3-3x+3$ has the feasible set $x\le-2.104$, but a local
+minimum with value $1$ at $x=1$. A solver starting at $x=2$ can only report failure.
+
+\paragraph{Restoration.} If the linearized constraints of the QP contradict each other, or the merit function cannot be reduced at an infeasible point, SQP leaves
+the objective aside and minimizes $v$. It returns to the QP when the violation has dropped to a tenth, and stops with ``infeasible'' when $\nabla v$ vanishes first.
+The filter idea \cite{fletcher2002} replaces the merit function: a point is acceptable if it improves the objective or the violation compared with every earlier
+point. IPOPT uses it. It is described here and not implemented.

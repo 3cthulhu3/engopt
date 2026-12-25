@@ -1,0 +1,25 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # a folder with a space and non-ASCII letters, on purpose
+      - uses: actions/checkout@v4
+        with: { path: "klasör ş ü" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}" }
+      - run: pip install -e ".[dev]"
+        working-directory: "klasör ş ü"
+      - run: python -m pytest -q
+        working-directory: "klasör ş ü"
+      # one quick phase from run to table, to test the rebuild on both systems
+      - run: python experiments/phase4/run.py && python experiments/phase4/report_numbers.py && python experiments/phase4/figures.py
+        working-directory: "klasör ş ü"

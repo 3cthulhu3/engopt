@@ -1,0 +1,18 @@
+\section{Directions not implemented}
+\label{sec:directions}
+The brief names twelve research directions. Three were built in this part, global optimization runs through Parts~III to VI as branch and bound, and large-scale and sparse optimization is touched where IPOPT solves the transcribed flight problems. The others are placed here in relation to what was found. \textbf{This section reports
+no experiments.}
+
+\textbf{Stochastic optimization and training of neural networks.} In machine learning the objective is an average over data, and its gradient is estimated from a few samples. The founding result \cite{robbins1951} needs step sizes that sum to infinity while their squares do not. With noisy gradients the
+line searches and curvature updates of Part~I lose their footing, and high accuracy on the training average has no value once it is below the statistical error \cite{bottou2018}. This explains why methods that are poor by the standards of Part~I dominate there. The training in this part is the opposite case: ten parameters, 100 starts,
+exact gradients. There a quasi-Newton method is the natural choice.
+
+\textbf{Physics-constrained learning.} Physics-informed networks put the residual of a differential equation into the training loss \cite{raissi2019}. In the language of Part~II this is a quadratic penalty method with fixed weights: the equations hold approximately, and the conditioning grows with the weight. The alternatives of Part~II, multipliers or
+exact elimination, carry over. The MPC example eliminates the dynamics exactly and learns only what physics does not fix, the terminal cost.
+
+\textbf{Optimal control.} Differentiating backwards through the closed loop is the adjoint method of Part~V, and backpropagation is the same recursion. What differs is what is optimized: a control sequence there, the parameters of a feedback law here.
+
+\textbf{Bayesian and surrogate-based optimization.} They fit a cheap model to a few expensive evaluations and choose the next one by a trade-off between low prediction and high uncertainty \cite{jones1998}. Every model in this report costs milliseconds or less and has exact gradients, so they would be an unjustified complication. They would become reasonable if the
+truss were analysed by a commercial finite-element program without derivatives.
+
+\textbf{Multi-objective optimization.} Several conflicting goals give a set of efficient designs instead of one \cite{marler2004}. Investment against heat loss is such a pair: the optimal designs for all heat prices in Section~\ref{sec:results6} trace the part of that set which weighted sums can reach.

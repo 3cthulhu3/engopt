@@ -1,0 +1,153 @@
+\section{Software for Phase 2}
+The interfaces of Part~I were extended, not replaced. A problem may now carry $g$, $h$ and bounds. Its derivatives come from own second-order forward
+differentiation and are checked against differences and SymPy. One evaluation of all constraints costs 1 work unit, a Jacobian the
+smaller of its number of rows and $n$, a Hessian of the Lagrangian $n$.
+
+Own solvers: a dual active-set and a primal--dual interior-point method for convex QPs, the quadratic penalty and augmented Lagrangian methods, a log-barrier
+method for inequalities, and SQP with an $\ell_1$ merit function, second-order correction and restoration. Library adapters: SciPy's SLSQP and
+trust-constr, and IPOPT \cite{waechter2005} through CasADi.
+
+The constrained verifier takes a problem and a point, and trusts nothing else. It differentiates $f$, $g$ and $h$ itself, computes \emph{its own} multipliers by nonnegative
+least squares, tests LICQ and MFCQ, and evaluates the curvature on critical directions. It also checks infeasibility certificates by substitution.
+
+\section{Results of Phase 2}
+\label{sec:results2}
+
+\begin{table}[h]\centering\small
+\caption{Outcome of every statement registered before the runs.}\label{tab:verdicts2}
+\begin{tabular}{llp{96mm}}
+\toprule
+Statement & Outcome & Content\\\midrule
+P5 & \VPFive & Barrier Hessians become ill-conditioned like $1/\mu$, unless $n$ constraints are active\\
+P6 & \VPSix & Penalty violation falls like $1/r$ while conditioning grows like $r$; the augmented Lagrangian needs only a moderate $r$\\
+P7 & \VPSeven & The $\ell_1$ penalty is exact above the largest multiplier and not below\\
+P8 & \VPEight & Multipliers equal the measured price of each constraint\\
+P9a & \VPNinea & SQP with exact Hessians: $\|e_{k+1}\|/\|e_k\|^2$ stays bounded\\
+P9b & \VPNineb & Without second-order correction SQP needs at least 1.5 times the iterations on Maratos' problem\\
+P10 & \VPTen & SQP reports infeasible problems, and the report is only a local statement\\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Barrier and penalty paths (P5, P6)}
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{geometry}
+\caption{(a) HS12: barrier minimizers approach the solution from inside the feasible set, penalty minimizers from outside. Dashed lines are contours of $f$. (b) The trap problem has
+feasible points on the left, but its constraint has a local minimum above zero at $x_1=1$. Markers show what SQP reports from each start.}
+\label{fig:geometry}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{conditioning}
+\caption{(a) Condition number of the barrier Hessian at its minimizer. (b) Violation at the minimizers of the quadratic penalty function, and along the iterations of the augmented
+Lagrangian method, which moves down at an almost constant $r$.}
+\label{fig:cond2}\end{figure}
+
+The log-log slopes of the barrier condition number are \BarOne{} on HS12 and \BarTwo{} on HS43. On HS22, where as many constraints are active as there are variables, the slope is
+\BarThree{} and the condition number stays at \BarFlat. So ``barrier methods are ill-conditioned'' is not a general truth. It depends on the geometry of the solution.
+
+The quadratic penalty behaves as~\eqref{eq:penalty} says: slopes \PenSevenV{} and \PenFortyV{} for the violation, \PenSevenC{} and \PenFortyC{} for the condition number, and
+$r\,h(x_r)$ matches the multiplier to \PenSevenM{} and \PenFortyM{} at $r=10^7$. There the violation is still \PenSevenLast{} and \PenFortyLast. The augmented Lagrangian reaches
+\ALSevenV{} with $r=\ALSevenR$ on HS7 and \ALFortyV{} with $r=\ALFortyR$ on HS40.
+
+\subsection{What multipliers mean (P7, P8)}
+\begin{table}[h]\centering\small
+\caption{Distance between the minimizer of the $\ell_1$ penalty function and the constrained solution (larger value of own SQP and IPOPT above the threshold, smaller value
+below).}\label{tab:l1}\input{generated/thresholds}\end{table}
+
+The threshold in Table~\ref{tab:l1} is sharp: 10\,\% above the largest multiplier the penalty problem has the constrained solution, 10\,\% below it a clearly different one. For
+\PriceN{} active constraints on six problems, each problem was solved again with the limit loosened and tightened by $10^{-4}$. The measured slope of the optimal value matches the
+multiplier to a relative \PriceWorst{} or better.
+
+\textbf{Consequence for the engineering cases.} The multiplier of a stress or temperature limit is the saving per unit of relaxation. It is available from one solution, without a
+parameter study, as long as the set of active constraints does not change.
+
+\subsection{SQP (P9)}
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{sqp}
+\caption{(a) Convergence of SQP with exact Hessians (filled) and with damped BFGS (open). (b) Iterations on Maratos' problem from 100 starts on the constraint.}
+\label{fig:sqp}\end{figure}
+\begin{table}[h]\centering\small
+\caption{Convergence of SQP with exact Hessians from the standard starts. Ratios are taken where $\|e_k\|<0.1$ and $\|e_{k+1}\|>10^{-12}$.}\label{tab:order2}
+\input{generated/ratios2}\end{table}
+
+Table~\ref{tab:order2} shows bounded ratios, the test that Phase~1 should have used. Double precision leaves only two usable ratios per problem, so this supports quadratic convergence but cannot
+establish it. On Maratos' problem the median is \MarWithout{} iterations without the correction and \MarWith{} with it; with BFGS, \MarBWithout{} and \MarBWith. The effect does not fade
+near the solution (Figure~\ref{fig:sqp}b), as the theory predicts.
+
+\subsection{Infeasible problems (P10)}
+\begin{table}[h]\centering\small
+\caption{Runs out of 100 that ended with the message ``infeasible'' on three infeasible problems. No solver claimed success in any of the other runs.}\label{tab:inf}
+\input{generated/infeasible}\end{table}
+
+SLSQP and trust-constr have no such message (Table~\ref{tab:inf}): they stop with an iteration limit or a line-search error, which a user cannot tell apart from a numerical failure.
+
+On the trap problem (Figure~\ref{fig:geometry}b), SQP reported ``infeasible'' from \TrapSQP{} of \TrapN{} starts and IPOPT from \TrapIPOPT, although feasible points exist. From the
+other \TrapSolved{} starts SQP found the solution. For a non-convex design problem, ``infeasible'' therefore means: try other starts before relaxing the requirements. Only for convex constraints is
+it a proof.
+
+\subsection{A problem without multipliers}
+\begin{table}[h]\centering\small
+\caption{HS13 from its standard start. The solution $(1,0)$ is a cusp, and no multipliers exist there.}\label{tab:cusp}\input{generated/cusp}\end{table}
+
+HS13 was excluded from the gate in advance, because its solution violates the assumption of every method here. No solver reached an accuracy of $10^{-6}$ from any of 100 starts.
+In Table~\ref{tab:cusp}, IPOPT and the own barrier report success. IPOPT's value lies \emph{below} the true minimum: its constraint violation of $10^{-8}$ corresponds to an error of about
+$2\times10^{-3}$ in $x$, as computed in Section~\ref{sec:theory2}. The symptom is visible in the last column. Multipliers that are many orders of magnitude larger than the gradients mean
+that the active constraints are nearly dependent. The verifier now flags such points instead of calling them minima.
+
+\subsection{Quadratic programs}
+\begin{table}[h]\centering\small
+\caption{Iterations of the two QP methods, medians over 10 random problems with $2n$ inequalities.}\label{tab:qpsize}\input{generated/qpsize}\end{table}
+
+The active-set method needs somewhat more steps than there are active constraints, while the interior-point count hardly grows (Table~\ref{tab:qpsize}). The steps are not equally expensive, and time was
+not measured. The active-set method in exchange returns the exact active set and proofs of infeasibility.
+
+\emph{Follow-up.} Mehrotra's method has no convergence proof, and this showed: on \CycleNo{} of \CycleN{} random problems it repeated the same duality gaps forever. Such behaviour is known for
+linear programs \cite{cartis2009}. With a safeguard that switches to plain path-following steps when the gap stagnates, the count is \CycleYes.
+
+\subsection{Comparison from shared starts}
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{reliability2}
+\caption{Starts solved out of 100: violation and relative error of the optimal value below $10^{-6}$ at the returned point. ``Mar.'' is Maratos' problem. The barrier method does not
+accept equality constraints (--).}
+\label{fig:rel2}\end{figure}
+\begin{table}[h]\centering\small
+\caption{Median work over the solved starts. A dash means not applicable.}\label{tab:work2}\setlength{\tabcolsep}{4.5pt}\input{generated/work2}\end{table}
+
+Over the 14 regular problems, own SQP solved \TotSQP{} of \TotAll{} runs, SLSQP \TotSLSQP, trust-constr \TotTC{} and IPOPT \TotIPOPT. None of the \PairedN{} paired comparisons is
+significant. \textbf{This is a tie, not a win.} The problems are small and smooth, and the own solvers were developed on them, although with other
+random starts. Own SQP was not changed after the first gate run. The adapters, the barrier method and the verifier were, for the reasons given in Section~\ref{sec:failed2}.
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Most failures are other local minima.} HS40 and HS71 have several, and the verifier confirms most of these end points as minima. The solver is right and the start was unlucky.
+\item \textbf{The augmented Lagrangian method solved all runs} at 5 to 50 times the work of SQP. It is slow but robust.
+\item \textbf{SLSQP is the most economical} on most problems (Table~\ref{tab:work2}). For small smooth design problems it remains the sensible default.
+\item \textbf{The own barrier method solved only \BarHundred{} starts on HS100.} It spends its budget in the search for an interior point. The cause was found in Phase~7: the first barrier parameter was badly chosen (Table~\ref{tab:barrier7}).
+\end{itemize}
+
+\section{Gate of Phase 2}
+\begin{description}\setlength\itemsep{1pt}
+\item[G1 \VHOne.] On \QPN{} fresh random QPs, \QPInf{} of them infeasible, both own solvers agreed with CVXPY and Clarabel on feasibility in every case and on the optimal value to
+\QPWorst. All \QPCert{} infeasibility certificates of the active-set method passed the independent check.
+\item[G2 \VHTwo.] From the standard starts own SQP reached the known optimum on all 14 regular problems.
+\item[G3 \VHThree.] Own SQP is not significantly less reliable than SLSQP or IPOPT in any of \PairedN{} exact paired tests.
+\item[G4 \VHFour.] Own SQP reported all three infeasible problems from every start.
+\item[G5 held.] P5 to P9 have been run and are reported above.
+\end{description}
+
+\section{What failed in Phase 2}
+\label{sec:failed2}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{A false victory over SLSQP.} The first comparison showed own SQP far ahead on HS7 and Maratos' problem (development observation: 45 and 14 of 100 runs). The fault was in the adapter. Its tolerance
+of $10^{-12}$ made SLSQP circle at the exact solution until the budget was spent, and the adapter then returned the starting point. A run of plain SciPy exposed the error. All numbers here are from
+after the fix.
+\item \textbf{A false failure of trust-constr.} With its default test, SciPy's method stopped on HS10 at a barrier parameter of $1.6\times10^{-4}$, an error of the same size, and reported success. The test
+does not look at complementarity. The adapter now disables it for problems with inequalities.
+\item \textbf{The verifier was fooled near the cusp of HS13.} It accepted a few points as minima because their constraints were active within its tolerance. It now also measures $\sum\lambda_i|g_i|$, which
+by~\eqref{eq:gap} bounds the error in $f$ for convex problems, and flags huge multipliers.
+\item \textbf{SQP took enormous steps for linear objectives}, because without multipliers the Lagrangian has no curvature. A curvature estimate from the gradient replaces it now.
+\item \textbf{The barrier's first phase declared a feasible problem infeasible}, because it used the gap bound~\eqref{eq:gap} at a point that was not a minimizer. The bound holds only on the central path. The
+code now checks this.
+\end{itemize}
+
+\section{Reproducibility of Phase 2}
+The suite was repeated from a fresh install with a newer NumPy (2.5.5), in a folder whose name contains spaces and non-ASCII letters. All verdicts, the infeasibility reports, the
+QP results and the counts of own SQP with exact Hessians, SLSQP and IPOPT came out the same. Three other success counts changed by one run: trust-constr on HS10 and HS22, and own SQP with BFGS on HS40. Median
+work changed by at most 8\,\%.
+
+
+\section{Limits of Phase 2}
+The constrained problems have at most seven variables, the QPs at most 160. All linear algebra is dense. Problems with many more constraints than variables, noisy functions and
+non-smooth constraints were not tested. The own nonlinear interior-point method and a filter are described but not implemented, as the specification foresaw. Work counts depend on the cost
+convention. Prediction~4 on large dimensions was tried in Phase~7 (Table~\ref{tab:dimension}).

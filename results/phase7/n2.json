@@ -1,0 +1,25 @@
+{
+ "rows": {
+  "64 bit": {
+   "tolerance": 100,
+   "error": 2.106270713397862e-11,
+   "worst": 1.1888238615753721e-08,
+   "gradient": 4.5139469940076573e-10,
+   "stops": {
+    "GRADIENT": 100
+   }
+  },
+  "32 bit": {
+   "tolerance": 88,
+   "error": 2.8369225635316297e-08,
+   "worst": 6.572521653591679e-07,
+   "gradient": 0.0,
+   "stops": {
+    "LINE_SEARCH": 12,
+    "GRADIENT": 88
+   }
+  }
+ },
+ "dtype": "float32",
+ "n2": false
+}

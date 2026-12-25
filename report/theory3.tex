@@ -1,0 +1,79 @@
+\section{Structural models and their mathematics}
+\label{sec:theory3}
+
+\subsection{The cantilever}
+A steel cantilever of length $L$ carries a load $P$ at its tip and its own weight $\rho g b h$ per unit length. The rectangular section has width $b$ and height $h$. \emph{Assume
+linear elasticity, small displacements and plane sections (Euler--Bernoulli).} With $I=bh^3/12$, the tip deflection and the stress at the root are
+\begin{equation}
+\delta=\frac{4PL^3}{Eb h^3}+\frac{3\rho gL^4}{2Eh^2},\qquad \sigma=\frac{6PL}{bh^2}+\frac{3\rho gL^2}{h}.
+\label{eq:beam}
+\end{equation}
+
+\paragraph{Hidden convexity.} In $u=\log b$, $v=\log h$, the mass $\rho Lbh$ and every term of~\eqref{eq:beam} have the form $c\,e^{\alpha u+\beta v}$ with $c>0$. Such a term is convex, and
+so is a sum of them. The limits $\delta\le\delta_{\max}$, $\sigma\le\sigma_{\max}$ and $h/b\le3$ therefore define a convex problem (a geometric program \cite{boyd2007}). By the sufficiency part of
+the KKT theorem in Section~\ref{sec:theory2}, a KKT point is a \emph{proven} global minimum of the model. In $b$ and $h$ themselves the problem is not convex. The choice of variables decides
+what can be proven.
+
+\paragraph{Lateral buckling.} A tall narrow beam can fail by tipping sideways. Let $s$ be the distance from the tip, $M(s)=Ps+\frac12\rho gbh\,s^2$ the bending moment and $\beta$ the twist. With loads on
+the centroid axis and warping neglected,
+\begin{equation}
+GJ\,\beta''+\frac{\lambda^2M(s)^2}{EI_y}\,\beta=0,\qquad \beta'(0)=0,\quad\beta(L)=0,
+\label{eq:ltb}
+\end{equation}
+where $\lambda$ is the factor on both loads at which buckling starts, $I_y=hb^3/12$ and $J\approx\frac13hb^3(1-0.63\,b/h)$. For a tip load alone the smallest eigenvalue is
+$P_{cr}=4.0126\sqrt{EI_yGJ}/L^2$, for an even load $W_{cr}=12.85\sqrt{EI_yGJ}/L^2$. A separate collocation solver for~\eqref{eq:ltb} confirms both constants in the tests.
+
+For both loads together, Dunkerley's rule $1/\lambda\le P/P_{cr}+W/W_{cr}$ is cautious, and this has a short proof. The eigenvalue problem says that $1/\lambda$ is the maximum of
+$\|M\beta\|/\sqrt{EI_y}$ over all admissible $\beta$ with $GJ\|\beta'\|^2=1$. Since $M=M_1+M_2$ and $\|M\beta\|\le\|M_1\beta\|+\|M_2\beta\|$, the maximum of the sum is at most the sum of the maxima.
+The rule also keeps the problem convex in $(u,v)$ for $b/h<1/0.63$, because $(1-0.63\,b/h)^{-1/2}$ is a power series in $b/h$ with positive coefficients.
+
+\subsection{Trusses}
+Bars with areas $a_e$, lengths $L_e$ and a common modulus $E$ are joined by hinges. $B$ is the equilibrium matrix, one row per free displacement, so that forces $q$ balance the load $f$ when $Bq=f$, and
+displacements $u$ stretch the bars by $v=B^Tu$. With $q_e=(E/L_e)a_ev_e$ this gives
+\begin{equation}
+K(a)\,u=f,\qquad K(a)=\sum_e\frac{E}{L_e}a_e\,b_eb_e^T,\qquad \sigma_e=\frac{E}{L_e}b_e^Tu .
+\label{eq:truss}
+\end{equation}
+The design problem is to minimize $\sum_e\rho L_ea_e$ subject to $|\sigma_e|\le\bar\sigma$, $|u_j|\le\bar u$ and $a_e\ge a_{\min}$.
+
+\paragraph{Two formulations.} The \emph{nested} form keeps only $a$ as variables and solves~\eqref{eq:truss} inside each evaluation. Differentiating $K(a)u=f$ gives
+$K\,\partial u/\partial a_e=\partial f/\partial a_e-(E/L_e)b_eb_e^Tu$, so all derivatives reuse one factorization. The \emph{simultaneous} form treats $a$ and $u$ as variables and~\eqref{eq:truss} as a constraint. It is
+larger, but every function is a polynomial of degree two and exact second derivatives are cheap. Both have the same solutions. Neither is convex.
+
+\paragraph{Buckling and self-weight.} A hinged bar buckles at $q_e=-\pi^2EI_e/L_e^2$. For thin tubes with a fixed ratio $\kappa$ of radius to wall thickness, $I=\frac{\kappa}{4\pi}a^2$, and the
+constraint becomes $\sigma_e\ge-\frac{\pi\kappa E}{4L_e^2}a_e$. Self-weight puts half of each bar's weight on each of its ends, so $f$ depends on $a$.
+
+\paragraph{Independent check.} The verifier uses the force method and shares no code with the model. Among all forces with $Bq=f$, the true ones minimize the complementary energy
+$\frac12\sum q_e^2L_e/(Ea_e)$. This is a least-norm problem and needs no stiffness matrix. Displacements then follow from $B^Tu=v$.
+
+\subsection{A proven lower bound}
+\label{sec:bnb}
+A solver returns a feasible design, hence an upper bound. To prove that nothing better exists, a lower bound is needed. Phase~0 used a relaxation that drops compatibility and keeps only a limit on the
+external work. It leaves a gap of more than 20\,\%. The following construction closes it.
+
+\paragraph{Where the non-convexity sits.} Let $s_e=1/a_e$. Then
+\begin{equation}
+b_e^Tu=\frac{L_e}{E}\,q_es_e,\qquad \sum_e\rho L_ea_e=\sum_e\frac{\rho L_e}{s_e}.
+\label{eq:product}
+\end{equation}
+The mass is convex in $s$ and all limits are linear in $(u,s)$. The only non-convex terms are the products $q_es_e$. \emph{For fixed forces $q$ the whole design problem is convex.} Equilibrium leaves little
+freedom in $q$: all solutions of $Bq=f$ are $q=q_0+Nr$ with as many parameters $r$ as the truss has redundant bars. The ten-bar truss has two. So the global search needs to branch
+in two dimensions, not in ten.
+
+\paragraph{Bound on a box.} Let $r$ lie in a box. Interval arithmetic gives $q_e\in[\underline q,\overline q]$, and $s_e\in[\underline s,\overline s]$ follows from the minimum area, from the stress limit, and from the
+fact that no bar of a lighter design can exceed a known maximal area. The product $z=qs$ satisfies McCormick's inequalities \cite{mccormick1976}, for example
+$(q-\underline q)(s-\underline s)\ge0$, that is $z\ge\underline q s+\underline s q-\underline q\,\underline s$. Replacing $z=qs$ by these four inequalities enlarges the feasible set and makes it convex. Its minimum is a lower
+bound for all designs in the box. The error is at most $\frac14(\overline q-\underline q)(\overline s-\underline s)$ and vanishes as the boxes shrink. The buckling limit
+$s\le\sqrt{c/(-q)}$ has a convex right-hand side, which a chord bounds from above.
+
+\paragraph{Certificate.} The bound need not trust the solver that computed it. For \emph{any} multipliers $y\ge0$ of the inequalities, weak duality gives a lower bound, namely the minimum of
+$\sum_e w_e/s_e+y^T(Ax-b)$ over simple intervals, which separates into terms with closed-form solutions. The certificate is the tree of boxes with one vector $y$ per leaf. A separate checker rebuilds the
+inequalities from the truss, confirms that the leaves cover all possible $r$, and recomputes the bound without a solver. Floating-point rounding remains, so this is strong numerical evidence with a proof
+structure, not a formal proof.
+
+\paragraph{Limits.} The cost grows exponentially with the number of redundant bars. The method covers one load case, a positive minimum area and loads that do not depend on the areas.
+
+\subsection{Why units matter}
+SLSQP and BFGS start with the curvature estimate $I$. If the variable is measured in units $k$ times larger and the objective in units $c$ times smaller, the numbers change by
+$\tilde x=x/k$ and $\tilde f=cf$, and the same start means a curvature of $1/(ck^2)$ in the old units. Measuring areas in m$^2$ instead of $0.01$\,m$^2$ ($k=100$) and mass in kg instead of tonnes ($c=1000$)
+reduces it by a factor of $10^7$. The first steps are then far too long. Rescaling a \emph{constraint}, in contrast, leaves the direction of an SQP step unchanged, because the multiplier absorbs the factor.

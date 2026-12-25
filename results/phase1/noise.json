@@ -1,0 +1,131 @@
+{
+ "rows": [
+  {
+   "delta": 1e-08,
+   "random": 6.823577960703859e-10,
+   "worst": 1.000000000000007e-08,
+   "bound": 9.999999999999942e-09
+  },
+  {
+   "delta": 1e-07,
+   "random": 5.293898975281979e-09,
+   "worst": 1.0000000000000075e-07,
+   "bound": 9.999999999999941e-08
+  },
+  {
+   "delta": 1e-06,
+   "random": 6.871499218175085e-08,
+   "worst": 1.0000000000000078e-06,
+   "bound": 9.999999999999942e-07
+  },
+  {
+   "delta": 9.999999999999999e-06,
+   "random": 6.224797198385477e-07,
+   "worst": 1.0000000000000069e-05,
+   "bound": 9.999999999999942e-06
+  },
+  {
+   "delta": 0.0001,
+   "random": 5.471396634169482e-06,
+   "worst": 0.00010000000000000072,
+   "bound": 9.999999999999942e-05
+  },
+  {
+   "delta": 0.001,
+   "random": 5.061888313804606e-05,
+   "worst": 0.0010000000000000078,
+   "bound": 0.0009999999999999942
+  },
+  {
+   "delta": 0.01,
+   "random": 0.0007236454826678945,
+   "worst": 0.010000000000000077,
+   "bound": 0.009999999999999943
+  },
+  {
+   "delta": 0.1,
+   "random": 0.007501102264772785,
+   "worst": 0.10000000000000067,
+   "bound": 0.09999999999999942
+  }
+ ],
+ "slopes": {
+  "random": 1.006098782070553,
+  "worst": 0.9999999999999998
+ },
+ "holds": true,
+ "difference_gradients": [
+  {
+   "n": 2,
+   "gradient": "analytic",
+   "stop": "GRADIENT",
+   "iterations": 39,
+   "work": 94.0,
+   "true_gradient": 2.5590640717609644e-12,
+   "distance": 2.3092638912203256e-14
+  },
+  {
+   "n": 2,
+   "gradient": "complex",
+   "stop": "GRADIENT",
+   "iterations": 39,
+   "work": 141.0,
+   "true_gradient": 2.5590640717609644e-12,
+   "distance": 2.3092638912203256e-14
+  },
+  {
+   "n": 2,
+   "gradient": "central",
+   "stop": "GRADIENT",
+   "iterations": 39,
+   "work": 235.0,
+   "true_gradient": 1.4664841563335489e-08,
+   "distance": 1.4667423720027273e-08
+  },
+  {
+   "n": 2,
+   "gradient": "forward",
+   "stop": "GRADIENT",
+   "iterations": 39,
+   "work": 188.0,
+   "true_gradient": 5.975310467219223e-06,
+   "distance": 8.962961805747405e-06
+  },
+  {
+   "n": 10,
+   "gradient": "analytic",
+   "stop": "GRADIENT",
+   "iterations": 35,
+   "work": 86.0,
+   "true_gradient": 5.193179219986756e-12,
+   "distance": 1.9029222642075183e-13
+  },
+  {
+   "n": 10,
+   "gradient": "complex",
+   "stop": "GRADIENT",
+   "iterations": 35,
+   "work": 473.0,
+   "true_gradient": 5.236255873342336e-12,
+   "distance": 1.438849039914203e-13
+  },
+  {
+   "n": 10,
+   "gradient": "central",
+   "stop": "GRADIENT",
+   "iterations": 36,
+   "work": 924.0,
+   "true_gradient": 1.4699929274786322e-08,
+   "distance": 1.4829037109365117e-08
+  },
+  {
+   "n": 10,
+   "gradient": "forward",
+   "stop": "LINE_SEARCH",
+   "iterations": 34,
+   "work": 1164.0,
+   "true_gradient": 6.005702971901265e-06,
+   "distance": 9.151429242848508e-06
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "engopt"
+version = "1.0.0"
+description = "Numerical optimization for engineering: instrumented educational solvers, library adapters and an independent verifier."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "3cthulhu3" }]
+keywords = ["optimization", "numerical analysis", "structural design", "optimal control", "verification"]
+dependencies = ["numpy>=1.26", "scipy>=1.11"]
+
+[project.optional-dependencies]
+experiments = ["matplotlib>=3.8", "casadi>=3.6", "sympy>=1.12", "cvxpy>=1.5", "clarabel>=0.9", "highspy>=1.7", "threadpoolctl>=3",
+               "pyomo>=6.7", "jax>=0.4.30", "mpmath>=1.3"]          # the last three only for one comparison in phase 7
+dev = ["pytest>=7", "hypothesis>=6", "sympy>=1.12", "matplotlib>=3.8", "casadi>=3.6", "cvxpy>=1.5", "clarabel>=0.9", "highspy>=1.7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

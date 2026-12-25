@@ -1,0 +1,46 @@
+{
+ "rows": [
+  {
+   "problem": "quadratic",
+   "n": 30,
+   "scaled once": 199.5,
+   "not scaled": 31.0,
+   "L-BFGS": 547.0
+  },
+  {
+   "problem": "quadratic",
+   "n": 100,
+   "scaled once": 496.5,
+   "not scaled": 88.0,
+   "L-BFGS": 740.0
+  },
+  {
+   "problem": "quadratic",
+   "n": 300,
+   "scaled once": 843.0,
+   "not scaled": 201.0,
+   "L-BFGS": 814.0
+  },
+  {
+   "problem": "Rosenbrock",
+   "n": 30,
+   "scaled once": 54.0,
+   "not scaled": 48.0,
+   "L-BFGS": 42.0
+  },
+  {
+   "problem": "Rosenbrock",
+   "n": 100,
+   "scaled once": 64.0,
+   "not scaled": 137.5,
+   "L-BFGS": 45.0
+  },
+  {
+   "problem": "Rosenbrock",
+   "n": 300,
+   "scaled once": 66.0,
+   "not scaled": 387.5,
+   "L-BFGS": 45.0
+  }
+ ]
+}

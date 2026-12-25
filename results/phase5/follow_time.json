@@ -1,0 +1,81 @@
+{
+ "rows": [
+  {
+   "time": 26,
+   "energy": 7841.418001418095,
+   "length": 400.0,
+   "status": "KKT",
+   "mean_speed": 15.384615384615385
+  },
+  {
+   "time": 26.5,
+   "energy": 7770.448142113293,
+   "length": 400.0,
+   "status": "KKT",
+   "mean_speed": 15.09433962264151
+  },
+  {
+   "time": 27.5,
+   "energy": 7674.163086123065,
+   "length": 400.0,
+   "status": "KKT",
+   "mean_speed": 14.545454545454545
+  },
+  {
+   "time": 29.2,
+   "energy": 7618.526909337691,
+   "length": 400.0,
+   "status": "KKT",
+   "mean_speed": 13.698630136986301
+  },
+  {
+   "time": 32,
+   "energy": 7733.115629697893,
+   "length": 400.0,
+   "status": "KKT",
+   "mean_speed": 12.5
+  },
+  {
+   "time": 36,
+   "energy": 8183.286537523053,
+   "length": 400.0,
+   "status": "KKT",
+   "mean_speed": 11.11111111111111
+  },
+  {
+   "time": 40,
+   "energy": 8849.425768173292,
+   "length": 400.0,
+   "status": "KKT",
+   "mean_speed": 10.0
+  },
+  {
+   "time": 45,
+   "energy": 9875.93410336383,
+   "length": 413.6063926730229,
+   "status": "KKT",
+   "mean_speed": 9.19125317051162
+  },
+  {
+   "time": 50,
+   "energy": 10949.423603924944,
+   "length": 462.6207836318856,
+   "status": "KKT",
+   "mean_speed": 9.252415672637712
+  },
+  {
+   "time": 60,
+   "energy": 13093.530993450717,
+   "length": 560.98734636434,
+   "status": "KKT",
+   "mean_speed": 9.349789106072334
+  },
+  {
+   "time": 70,
+   "energy": 15235.879207378146,
+   "length": 659.1315904944825,
+   "status": "KKT",
+   "mean_speed": 9.416165578492606
+  }
+ ]
+}
